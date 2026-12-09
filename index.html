@@ -1,0 +1,6551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090B0F">
+
+<title>Quil — The Design Engineering Studio</title>
+
+<meta name="description" content="Design with intention. Build without compromise. Quil is an intelligent design engineering environment for products that evolve.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090B0F'/%3E%3Ccircle cx='29' cy='28' r='16' fill='none' stroke='%23F1F0EB' stroke-width='6'/%3E%3Cpath d='M36 36L50 50' stroke='%238BA7FF' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js"></script>
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+
+<style>
+
+/* =========================================================
+   QUIL — THE DESIGN ENGINEERING STUDIO
+   Premium Engineering Standard
+   ========================================================= */
+
+:root {
+  --obsidian: #090B0F;
+  --graphite: #141820;
+  --slate: #202733;
+  --periwinkle: #8BA7FF;
+  --porcelain: #F1F0EB;
+  --mist: #A5A9B4;
+  --carbon: #101114;
+
+  --bg: var(--obsidian);
+  --surface: var(--graphite);
+  --elevated: var(--slate);
+  --text: var(--porcelain);
+  --muted: var(--mist);
+  --accent: var(--periwinkle);
+
+  --line: rgba(241,240,235,.11);
+  --line-strong: rgba(241,240,235,.20);
+
+  --success: #8BC9A9;
+  --warning: #EAC482;
+  --danger: #F29B9B;
+
+  --display: "Space Grotesk", "Arial", sans-serif;
+  --sans: "Geist", "Segoe UI", sans-serif;
+  --mono: "Geist Mono", monospace;
+
+  --ease: cubic-bezier(.22,1,.36,1);
+  --radius: 8px;
+  --container: 1360px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+button {
+  transition:
+    background .2s,
+    color .2s,
+    border-color .2s,
+    transform .25s var(--ease);
+}
+
+button:active:not(:disabled) {
+  transform: scale(.97);
+}
+
+button svg, a svg {
+  flex-shrink: 0;
+}
+
+h1,h2,h3,h4,p {
+  margin: 0;
+}
+
+svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--obsidian);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  max-width: var(--container);
+  padding-inline: 64px;
+  margin-inline: auto;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(139,167,255,.3);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -.075em;
+}
+
+.logo-mark {
+  position: relative;
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+}
+
+.logo-mark::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 3px;
+  bottom: -1px;
+  right: -6px;
+  border-radius: 4px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  padding: 13px 20px;
+  min-height: 46px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  color: var(--obsidian);
+  background: var(--porcelain);
+}
+
+.btn-primary:hover {
+  background: #fff;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--obsidian);
+}
+
+.btn-accent:hover {
+  background: #a9bcff;
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--graphite);
+  border-color: var(--muted);
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  background: rgba(255,255,255,.045);
+}
+
+.btn-danger {
+  background: #562e35;
+  color: #ffd9d9;
+}
+
+.btn-small {
+  padding: 8px 12px;
+  min-height: 34px;
+  font-size: 12px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 6px;
+}
+
+.icon-btn:hover,
+.icon-btn.active {
+  color: var(--text);
+  background: var(--elevated);
+}
+
+.icon-btn.active {
+  color: var(--accent);
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  padding: 14px 15px;
+  color: var(--text);
+  min-height: 48px;
+  font-size: 14px;
+  transition: border-color .2s;
+}
+
+.field:focus {
+  border-color: var(--accent);
+}
+
+.field::placeholder {
+  color: #858b99;
+}
+
+textarea.field {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.65;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  min-width: 23px;
+  height: 23px;
+  padding-inline: 5px;
+  border-radius: 4px;
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  background: rgba(255,255,255,.03);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  padding: 12px;
+  z-index: 100;
+  color: var(--obsidian);
+  background: var(--porcelain);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* =========================================================
+   PUBLIC NAVIGATION
+   ========================================================= */
+
+.marketing-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(9,11,15,.96);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  max-width: var(--container);
+  margin: auto;
+  height: 78px;
+  padding: 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+/* =========================================================
+   HERO — EDITORIAL COMPOSITION
+   ========================================================= */
+
+.hero {
+  position: relative;
+  padding-top: 80px;
+  padding-bottom: 50px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 75% 70%,
+      rgba(139,167,255,.055),
+      transparent 58%);
+}
+
+.hero-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 32px;
+  position: relative;
+}
+
+.hero-index-right {
+  font-family: var(--mono);
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.hero-head {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: end;
+  gap: 56px;
+  padding-bottom: 44px;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(50px,6.2vw,99px);
+  line-height: .99;
+  letter-spacing: -.08em;
+}
+
+.hero h1 span {
+  color: var(--muted);
+}
+
+.hero-copy p {
+  font-size: 17px;
+  max-width: 390px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  margin-top: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.hero-word {
+  display: block;
+}
+
+/* =========================================================
+   LIVE PRODUCT DEMONSTRATION
+   ========================================================= */
+
+.studio {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--carbon);
+  box-shadow:
+    0 36px 100px rgba(0,0,0,.38),
+    0 0 90px rgba(139,167,255,.045);
+}
+
+.studio-top {
+  height: 58px;
+  padding: 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: var(--graphite);
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-project {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.studio-project .mini-logo {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: var(--slate);
+  color: var(--porcelain);
+  border-radius: 6px;
+}
+
+.studio-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.studio-tab {
+  border: 0;
+  background: none;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 9px 13px;
+  border-radius: 5px;
+}
+
+.studio-tab.active {
+  background: var(--slate);
+  color: var(--text);
+}
+
+.studio-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.studio-body {
+  display: grid;
+  grid-template-columns: 165px minmax(0,1fr) 240px;
+  min-height: 430px;
+}
+
+.studio-left {
+  background: var(--graphite);
+  border-right: 1px solid var(--line);
+  padding: 20px 11px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px 15px;
+  color: var(--muted);
+  font-size: 10px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.layer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 11px;
+  color: var(--muted);
+  border-radius: 5px;
+}
+
+.layer svg {
+  width: 13px;
+  height: 13px;
+}
+
+.layer:hover,
+.layer.selected {
+  background: var(--slate);
+  color: var(--text);
+}
+
+.layer.selected {
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+.layer-indent {
+  padding-left: 23px;
+}
+
+.panel-divider {
+  margin: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.canvas {
+  position: relative;
+  min-width: 0;
+  min-height: 430px;
+  overflow: hidden;
+  background-color: var(--carbon);
+  background-image:
+    radial-gradient(rgba(165,169,180,.15) .7px,transparent .7px);
+  background-size: 19px 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-meta {
+  position: absolute;
+  top: 17px;
+  left: 19px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.canvas-content {
+  width: 100%;
+  padding: 36px 20px 60px;
+}
+
+.artboards {
+  display: grid;
+  grid-template-columns: 1.2fr .9fr .9fr;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+  transform-origin: center center;
+  transition: transform .3s var(--ease);
+}
+
+.frame {
+  position: relative;
+  min-width: 0;
+  transition: transform .45s var(--ease);
+}
+
+.frame.active .frame-document {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.frame-name {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.frame-document {
+  overflow: hidden;
+  color: #172019;
+  background: #f0eee5;
+  min-height: 240px;
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.24);
+  --project-accent: #45654f;
+}
+
+.frame-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid rgba(0,0,0,.1);
+}
+
+.frame-brand {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -.07em;
+}
+
+.frame-nav {
+  font-size: 6px;
+}
+
+.frame-copy {
+  padding: 15px 12px;
+}
+
+.frame-copy h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(13px,1.6vw,25px);
+  letter-spacing: -.06em;
+  line-height: 1.05;
+  font-weight: 400;
+}
+
+.frame-copy p {
+  font-size: 8px;
+  line-height: 1.6;
+  margin-top: 10px;
+  color: #4b594f;
+}
+
+.frame-cta {
+  display: inline-block;
+  background: var(--project-accent);
+  color: white;
+  border-radius: 3px;
+  border: 0;
+  padding: 6px 10px;
+  font-size: 7px;
+  margin-top: 12px;
+  transition: background .4s;
+}
+
+.frame-image {
+  margin: 0 10px 10px;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #b5bcaa;
+}
+
+.frame-image.short {
+  aspect-ratio: 5/3;
+}
+
+.frame-list {
+  padding: 0 10px 10px;
+}
+
+.frame-list div {
+  border-top: 1px solid #c6c9bb;
+  padding: 8px 0;
+  font-size: 8px;
+}
+
+.connection-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.connection-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: .25;
+  stroke-dasharray: 5 6;
+}
+
+.canvas-toolbar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+  padding: 6px;
+  background: var(--graphite);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.3);
+  z-index: 4;
+}
+
+.canvas-toolbar button {
+  width: 31px;
+  height: 31px;
+}
+
+.canvas-toolbar svg {
+  width: 14px;
+  height: 14px;
+}
+
+.studio-right {
+  background: var(--graphite);
+  border-left: 1px solid var(--line);
+  padding: 19px 15px;
+}
+
+.inspector-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.proposal {
+  background: var(--carbon);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 14px;
+}
+
+.proposal h4 {
+  margin: 12px 0 8px;
+  font-size: 13px;
+}
+
+.proposal p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 11px;
+}
+
+.proposal-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.proposal-label svg {
+  width: 13px;
+  height: 13px;
+}
+
+.color-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 17px 0;
+}
+
+.color-sample {
+  flex: 1;
+  text-align: center;
+}
+
+.color-chip {
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 4px;
+  margin-bottom: 7px;
+}
+
+.color-sample span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8px;
+}
+
+.scope-select {
+  background: var(--graphite);
+  border: 1px solid var(--line);
+  width: 100%;
+  padding: 9px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.proposal .btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.decision-result {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+  min-height: 30px;
+  margin-top: 14px;
+}
+
+.studio-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.studio-caption span:first-child {
+  font-family: var(--mono);
+}
+
+.pulse-active .connection-path {
+  animation: propagation 1.2s linear;
+}
+
+@keyframes propagation {
+  0% {
+    stroke-dashoffset: 80;
+    opacity: .2;
+  }
+  35% {
+    opacity: 1;
+    stroke-width: 3;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: .3;
+  }
+}
+
+/* =========================================================
+   EDITORIAL MARKETING SECTIONS
+   ========================================================= */
+
+.principle {
+  padding-top: 100px;
+  padding-bottom: 100px;
+  border-bottom: 1px solid var(--line);
+}
+
+.principle-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.principle h2 {
+  font-family: var(--display);
+  font-size: clamp(39px,4.5vw,67px);
+  letter-spacing: -.065em;
+  line-height: 1.07;
+  font-weight: 500;
+}
+
+.principle h2 em {
+  color: var(--muted);
+  font-style: normal;
+}
+
+.principle p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 540px;
+  margin-top: 24px;
+  font-size: 16px;
+}
+
+.workflow {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.section-header h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(36px,4.7vw,65px);
+  letter-spacing: -.07em;
+  line-height: 1;
+  margin-top: 18px;
+}
+
+.section-header p {
+  max-width: 310px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.workflow-item {
+  padding: 25px 28px 30px 0;
+  min-width: 0;
+}
+
+.workflow-item + .workflow-item {
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+}
+
+.workflow-number {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.workflow-art {
+  height: 190px;
+  margin: 25px 0;
+  border-radius: 6px;
+  background: var(--graphite);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.workflow-item h3 {
+  font-family: var(--display);
+  font-size: 25px;
+  letter-spacing: -.045em;
+  font-weight: 500;
+}
+
+.workflow-item p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.prompt-mini {
+  background: var(--carbon);
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+.prompt-caret {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background: var(--accent);
+}
+
+.blueprint-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 9px;
+}
+
+.blueprint-mini div {
+  padding: 12px 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--carbon);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.blueprint-mini div:first-child {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.rule-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  padding: 12px;
+  background: var(--carbon);
+  margin-bottom: 9px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.feature-paper {
+  color: var(--obsidian);
+  background: var(--porcelain);
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.paper-grid {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.feature-paper .eyebrow {
+  color: #555e6a;
+}
+
+.feature-paper .eyebrow::before {
+  background: #465c99;
+}
+
+.feature-paper h2 {
+  font-family: var(--display);
+  font-size: clamp(42px,5.2vw,74px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.075em;
+  margin-top: 25px;
+}
+
+.feature-paper p {
+  color: #555b65;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-top: 25px;
+  max-width: 420px;
+}
+
+.paper-link {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #545963;
+  padding-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 26px;
+}
+
+.decision-diagram {
+  background: #e5e4dd;
+  border: 1px solid #cecec6;
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.diagram-source {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--text);
+  background: var(--graphite);
+  padding: 20px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.diagram-source .sample {
+  width: 35px;
+  height: 35px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.diagram-branches {
+  height: 50px;
+  width: 100%;
+}
+
+.diagram-targets {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 13px;
+}
+
+.diagram-screen {
+  background: #f8f8f3;
+  border: 1px solid #b9bbc2;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+.diagram-screen span {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: #555b65;
+}
+
+.diagram-screen div {
+  height: 11px;
+  background: #cdd0d9;
+  margin: 12px 0 7px;
+  width: 75%;
+  border-radius: 2px;
+}
+
+.diagram-screen div:nth-child(3) {
+  width: 50%;
+}
+
+.diagram-screen strong {
+  display: block;
+  width: 70%;
+  height: 16px;
+  background: var(--accent);
+  margin-top: 16px;
+  border-radius: 3px;
+}
+
+.diagram-caption {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: center;
+  color: #626976;
+  margin-top: 20px;
+}
+
+.final-cta {
+  padding-top: 120px;
+  padding-bottom: 120px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta h2 {
+  position: relative;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(48px,8vw,112px);
+  letter-spacing: -.085em;
+  line-height: .95;
+  max-width: 950px;
+  margin: 28px auto;
+}
+
+.final-cta h2 span {
+  color: var(--muted);
+}
+
+.final-cta p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 460px;
+  margin: 0 auto 28px;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding-top: 42px;
+  padding-bottom: 30px;
+}
+
+.footer-top,
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-bottom {
+  margin-top: 38px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   AUTHENTICATION
+   ========================================================= */
+
+.auth-page {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.auth-main {
+  display: flex;
+  flex-direction: column;
+  padding: 45px 60px 25px;
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-content {
+  width: min(100%,410px);
+  margin: auto;
+  padding: 55px 0;
+}
+
+.auth-content h1 {
+  font-family: var(--display);
+  font-size: clamp(37px,4vw,52px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.065em;
+  margin: 20px 0 15px;
+}
+
+.auth-description {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 35px;
+}
+
+.auth-content .btn-primary,
+.auth-content .btn-accent {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 28px;
+}
+
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  gap: 10px;
+}
+
+.auth-visual {
+  background: var(--graphite);
+  border-left: 1px solid var(--line);
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+  padding: 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-image:
+    radial-gradient(rgba(165,169,180,.12) .7px,transparent .7px);
+  background-size: 24px 24px;
+}
+
+.auth-art {
+  position: relative;
+  width: min(100%,430px);
+  aspect-ratio: 1;
+  margin: 30px auto;
+  display: grid;
+  place-items: center;
+}
+
+.auth-orbit {
+  position: absolute;
+  border: 1px solid rgba(165,169,180,.18);
+  border-radius: 50%;
+}
+
+.auth-orbit:nth-child(1) {
+  inset: 0;
+}
+
+.auth-orbit:nth-child(2) {
+  inset: 12%;
+}
+
+.auth-orbit:nth-child(3) {
+  inset: 25%;
+}
+
+.auth-glyph {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 15px solid var(--porcelain);
+  position: relative;
+}
+
+.auth-glyph::after {
+  content: "";
+  height: 15px;
+  width: 65px;
+  position: absolute;
+  background: var(--accent);
+  right: -35px;
+  bottom: -7px;
+  border-radius: 20px;
+  transform: rotate(45deg);
+}
+
+.orbit-point {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  top: 10%;
+  right: 20%;
+  box-shadow: 0 0 20px rgba(139,167,255,.5);
+}
+
+.auth-coordinate {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.auth-visual h2 {
+  font-family: var(--display);
+  font-size: clamp(30px,4vw,56px);
+  line-height: 1.05;
+  letter-spacing: -.065em;
+  font-weight: 500;
+  max-width: 490px;
+}
+
+.auth-visual h2 span {
+  color: var(--muted);
+}
+
+.otp-inputs {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 8px;
+}
+
+.otp-inputs input {
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 0;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 24px;
+}
+
+.otp-inputs input:focus {
+  border-color: var(--accent);
+}
+
+.prototype-note {
+  border-left: 2px solid var(--accent);
+  padding: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  margin-top: 20px;
+  background: rgba(139,167,255,.035);
+}
+
+/* =========================================================
+   APPLICATION SHELL
+   ========================================================= */
+
+.app-shell {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 224px minmax(0,1fr);
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  background: var(--graphite);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 15px 16px;
+}
+
+.app-sidebar .logo {
+  font-size: 25px;
+  margin: 0 10px 45px;
+}
+
+.app-sidebar .logo-mark {
+  height: 22px;
+  width: 22px;
+}
+
+.sidebar-label {
+  padding: 0 10px;
+  margin-bottom: 10px;
+  font-size: 10px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+
+.sidebar-link {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 12px 10px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.sidebar-link.active {
+  background: var(--slate);
+  color: var(--text);
+}
+
+.sidebar-link:hover {
+  background: rgba(255,255,255,.045);
+  color: var(--text);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.account {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  padding: 18px 5px 0;
+  gap: 10px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--porcelain);
+  color: var(--obsidian);
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.account-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.account-info strong {
+  font-size: 12px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-info span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.app-main {
+  min-width: 0;
+}
+
+.app-top {
+  height: 65px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 34px;
+  gap: 20px;
+}
+
+.app-top p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.app-top-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dashboard {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding: 55px 42px;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.dashboard h1 {
+  font-family: var(--display);
+  font-size: clamp(36px,4vw,55px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.065em;
+  margin: 16px 0 12px;
+}
+
+.dashboard-heading p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.dashboard-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+  gap: 14px;
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%,310px);
+}
+
+.search-field svg {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+}
+
+.search-field input {
+  padding-left: 39px;
+  min-height: 40px;
+  font-size: 13px;
+  background: transparent;
+}
+
+.view-switcher {
+  display: flex;
+  gap: 4px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 28px 22px;
+}
+
+.project-card {
+  position: relative;
+  min-width: 0;
+}
+
+.project-preview {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--graphite);
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 1.45;
+  position: relative;
+}
+
+.project-preview:hover {
+  border-color: var(--line-strong);
+}
+
+.project-preview-inner {
+  position: absolute;
+  inset: 18% 9% -20%;
+  border-radius: 5px;
+  padding: 15px;
+  color: #1c2720;
+  background: #e5e6d9;
+  box-shadow: 0 10px 35px rgba(0,0,0,.3);
+  text-align: left;
+  transition: transform .45s var(--ease);
+}
+
+.project-preview:hover .project-preview-inner {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.project-preview-inner h3 {
+  font-family: Georgia,serif;
+  letter-spacing: -.05em;
+  font-size: clamp(17px,2vw,30px);
+  font-weight: 400;
+  line-height: 1.05;
+  max-width: 90%;
+  margin-top: 15px;
+}
+
+.project-preview-inner small {
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.preview-image {
+  aspect-ratio: 2/1;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 13px;
+}
+
+.project-name {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: 0;
+}
+
+.project-name strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-name small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.projects-grid.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.projects-grid.list .project-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.projects-grid.list .project-preview {
+  width: 115px;
+  flex-shrink: 0;
+}
+
+.projects-grid.list .project-meta {
+  flex: 1;
+  padding: 0;
+}
+
+.projects-grid.list .project-preview-inner {
+  padding: 7px;
+}
+
+.projects-grid.list .project-preview-inner h3 {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.projects-grid.list .preview-image {
+  display: none;
+}
+
+.empty-state {
+  padding: 85px 20px;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+}
+
+.empty-state > svg {
+  width: 35px;
+  height: 35px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  font-family: var(--display);
+  font-size: 25px;
+  letter-spacing: -.045em;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.skeleton {
+  background: var(--graphite);
+  border-radius: 7px;
+  aspect-ratio: 1.45;
+  animation: skeleton 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes skeleton {
+  to { opacity: .45; }
+}
+
+.context-menu {
+  position: absolute;
+  top: auto;
+  bottom: -95px;
+  right: 0;
+  z-index: 12;
+  background: var(--graphite);
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  width: 185px;
+  padding: 5px;
+  box-shadow: 0 15px 30px rgba(0,0,0,.35);
+}
+
+.context-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 12px;
+  text-align: left;
+}
+
+.context-menu button:hover {
+  background: var(--slate);
+}
+
+/* =========================================================
+   GUIDED PRODUCT INTAKE
+   ========================================================= */
+
+.intake {
+  max-width: 780px;
+  margin: auto;
+  padding: 70px 35px;
+}
+
+.intake-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 50px;
+}
+
+.intake-progress span {
+  height: 3px;
+  background: var(--slate);
+  flex: 1;
+  border-radius: 4px;
+}
+
+.intake-progress span.complete {
+  background: var(--accent);
+}
+
+.intake h1 {
+  font-family: var(--display);
+  font-size: clamp(38px,5vw,60px);
+  letter-spacing: -.065em;
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 20px 0 18px;
+}
+
+.intake > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.intake-field {
+  margin-bottom: 22px;
+}
+
+.intake-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intake-option {
+  background: var(--graphite);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 18px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.intake-option.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.intake-actions {
+  margin-top: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.blueprint-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.blueprint-row strong {
+  font-size: 14px;
+}
+
+.blueprint-row p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* =========================================================
+   PROFESSIONAL EDITOR
+   ========================================================= */
+
+.editor {
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--carbon);
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+  background: var(--graphite);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 17px;
+  flex-shrink: 0;
+}
+
+.editor-name,
+.editor-actions,
+.editor-statuses {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.editor-name strong {
+  font-size: 13px;
+}
+
+.editor-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.editor-status svg {
+  width: 14px;
+  height: 14px;
+}
+
+.editor-status.good {
+  color: var(--success);
+}
+
+.editor-status.warn {
+  color: var(--warning);
+}
+
+.editor-status.bad {
+  color: var(--danger);
+}
+
+.editor-modes {
+  display: flex;
+  gap: 6px;
+  padding: 8px 17px;
+  background: var(--graphite);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.editor-modes button {
+  background: transparent;
+  border: 0;
+  padding: 9px 15px;
+  font-size: 12px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+
+.editor-modes button.active {
+  color: var(--text);
+  background: var(--slate);
+}
+
+.editor-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns:
+    var(--left-width,220px)
+    minmax(0,1fr)
+    var(--right-width,280px);
+  position: relative;
+}
+
+.editor-left,
+.editor-right {
+  overflow-y: auto;
+  background: var(--graphite);
+  min-width: 0;
+  position: relative;
+}
+
+.editor-left {
+  padding: 22px 12px;
+  border-right: 1px solid var(--line);
+}
+
+.editor-right {
+  padding: 23px 18px;
+  border-left: 1px solid var(--line);
+}
+
+.editor-body .canvas {
+  min-height: 0;
+  overflow: auto;
+  align-items: center;
+}
+
+.editor-body .canvas-content {
+  min-width: 570px;
+  max-width: 1000px;
+}
+
+.editor-body .frame-document {
+  min-height: 310px;
+}
+
+.editor-body .frame-copy h3 {
+  font-size: 26px;
+}
+
+.editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--graphite);
+  border-top: 1px solid var(--line);
+  padding: 8px 15px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.editor-footer select {
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--carbon);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.editor-banner {
+  background: #2d2820;
+  color: #f0d7af;
+  padding: 13px 18px;
+  border-bottom: 1px solid #63533b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.editor-banner button {
+  flex-shrink: 0;
+}
+
+.inspector-field {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.inspector-field .field {
+  font-size: 12px;
+  min-height: 36px;
+  padding: 8px 10px;
+}
+
+.editor-right h3 {
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.editor-surface {
+  min-width: 0;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.editor-surface h2 {
+  font-family: var(--display);
+  font-size: 34px;
+  letter-spacing: -.055em;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.editor-surface > p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  z-index: 8;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resize-handle.left {
+  right: 0;
+}
+
+.resize-handle.right {
+  left: 0;
+}
+
+.resize-handle:hover {
+  background: var(--accent);
+}
+
+/* =========================================================
+   DIALOGS, COMMAND PALETTE AND FEEDBACK
+   ========================================================= */
+
+dialog {
+  max-width: min(92vw,470px);
+  width: 100%;
+  background: var(--graphite);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 35px 100px rgba(0,0,0,.55);
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,.72);
+}
+
+dialog h2 {
+  font-family: var(--display);
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -.045em;
+  margin-bottom: 14px;
+}
+
+dialog p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.dialog-actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.command-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 17px;
+}
+
+.command-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  padding: 12px 10px;
+  text-align: left;
+  border-radius: 5px;
+  color: var(--muted);
+}
+
+.command-result:hover,
+.command-result:focus-visible {
+  background: var(--slate);
+  color: var(--text);
+}
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  max-width: min(380px,calc(100vw - 48px));
+  background: var(--graphite);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  color: var(--text);
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+.restore-screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.restore-screen p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 24px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+[data-hh-form-msg] {
+  border-radius: 7px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+[data-hh-form-msg][data-state="success"] {
+  color: var(--success);
+  background: rgba(139,201,169,.09);
+}
+
+[data-hh-form-msg][data-state="error"] {
+  color: var(--danger);
+  background: rgba(242,155,155,.09);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media(max-width: 1150px) {
+  .container {
+    padding-inline: 40px;
+  }
+
+  .nav-inner {
+    padding-inline: 40px;
+  }
+
+  .hero-head {
+    gap: 30px;
+  }
+
+  .studio-body {
+    grid-template-columns: 138px minmax(0,1fr) 200px;
+  }
+
+  .studio-right {
+    padding-inline: 11px;
+  }
+
+  .frame-document {
+    min-height: 210px;
+  }
+
+  .app-shell {
+    grid-template-columns: 190px minmax(0,1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .paper-grid {
+    gap: 40px;
+  }
+}
+
+@media(max-width: 900px) {
+  .hero-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-copy p {
+    max-width: 560px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .studio-body {
+    grid-template-columns: minmax(0,1fr) 210px;
+  }
+
+  .studio-left {
+    display: none;
+  }
+
+  .principle-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .workflow-item {
+    padding-right: 16px;
+  }
+
+  .workflow-item + .workflow-item {
+    padding-left: 16px;
+  }
+
+  .workflow-art {
+    padding: 12px;
+  }
+
+  .paper-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .decision-diagram {
+    max-width: 650px;
+  }
+
+  .auth-main {
+    padding: 32px;
+  }
+
+  .auth-visual {
+    padding: 35px;
+  }
+
+  .app-shell {
+    grid-template-columns: 67px minmax(0,1fr);
+  }
+
+  .app-sidebar {
+    padding-inline: 9px;
+  }
+
+  .app-sidebar .logo {
+    margin: 5px auto 45px;
+  }
+
+  .app-sidebar .logo-text,
+  .app-sidebar .sidebar-link span,
+  .sidebar-label,
+  .account-info,
+  .account .icon-btn {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+  }
+
+  .account {
+    justify-content: center;
+  }
+
+  .editor-header {
+    flex-wrap: wrap;
+  }
+
+  .editor-body {
+    grid-template-columns: 160px minmax(0,1fr) 230px;
+  }
+}
+
+@media(max-width: 650px) {
+  .container {
+    padding-inline: 21px;
+  }
+
+  .nav-inner {
+    height: 66px;
+    padding-inline: 21px;
+    gap: 10px;
+  }
+
+  .nav-actions .btn-ghost {
+    display: none;
+  }
+
+  .nav-actions .btn {
+    padding: 10px 13px;
+    min-height: 40px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 48px;
+    padding-bottom: 30px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px,11.5vw,70px);
+    letter-spacing: -.075em;
+  }
+
+  .hero-index {
+    padding-bottom: 23px;
+  }
+
+  .hero-index-right {
+    display: none;
+  }
+
+  .hero-copy p {
+    font-size: 15px;
+  }
+
+  .hero-head {
+    padding-bottom: 32px;
+  }
+
+  .hero-actions .btn {
+    padding-inline: 13px;
+  }
+
+  .studio-top {
+    height: 48px;
+    padding-inline: 12px;
+  }
+
+  .studio-tabs {
+    display: none;
+  }
+
+  .studio-body {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-right {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 17px;
+  }
+
+  .canvas {
+    min-height: 320px;
+  }
+
+  .canvas-content {
+    padding: 35px 16px 60px;
+  }
+
+  .artboards {
+    gap: 9px;
+  }
+
+  .frame-document {
+    min-height: 190px;
+  }
+
+  .frame-header {
+    padding: 8px 6px;
+  }
+
+  .frame-brand {
+    font-size: 11px;
+  }
+
+  .frame-nav {
+    display: none;
+  }
+
+  .frame-copy {
+    padding: 10px 7px;
+  }
+
+  .frame-copy h3 {
+    font-size: 15px;
+  }
+
+  .frame-copy p {
+    font-size: 7px;
+  }
+
+  .frame-image {
+    margin-inline: 6px;
+  }
+
+  .frame-cta {
+    font-size: 6px;
+    padding: 5px;
+  }
+
+  .studio-caption {
+    font-size: 9px;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .principle,
+  .workflow,
+  .feature-paper,
+  .final-cta {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .workflow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-item,
+  .workflow-item + .workflow-item {
+    padding: 25px 0;
+    border-left: 0;
+  }
+
+  .workflow-item + .workflow-item {
+    border-top: 1px solid var(--line);
+  }
+
+  .workflow-art {
+    height: 180px;
+    padding: 20px;
+  }
+
+  .decision-diagram {
+    padding: 15px;
+  }
+
+  .diagram-screen {
+    padding: 8px;
+  }
+
+  .diagram-targets {
+    gap: 7px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .auth-page {
+    display: block;
+  }
+
+  .auth-main {
+    min-height: 100svh;
+    padding: 25px 23px;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .auth-content {
+    padding: 45px 0;
+  }
+
+  .auth-footer {
+    font-size: 9px;
+  }
+
+  .app-shell {
+    display: block;
+    padding-bottom: 72px;
+  }
+
+  .app-sidebar {
+    position: fixed;
+    height: 63px;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding: 7px;
+    border-top: 1px solid var(--line-strong);
+    border-right: 0;
+  }
+
+  .app-sidebar .logo,
+  .app-sidebar .account {
+    display: none;
+  }
+
+  .sidebar-link {
+    flex: 1;
+    width: auto;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 9px;
+    padding: 8px 5px;
+    margin: 0;
+  }
+
+  .app-sidebar .sidebar-link span {
+    display: block;
+  }
+
+  .sidebar-bottom {
+    display: contents;
+  }
+
+  .app-top {
+    padding-inline: 20px;
+  }
+
+  .app-top-actions .kbd {
+    display: none;
+  }
+
+  .dashboard {
+    padding: 35px 20px;
+  }
+
+  .dashboard-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-heading .btn {
+    width: 100%;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-preview-inner h3 {
+    font-size: 30px;
+  }
+
+  .intake {
+    padding: 40px 20px;
+  }
+
+  .editor {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .editor-header {
+    padding: 9px;
+    gap: 8px;
+  }
+
+  .editor-name strong {
+    max-width: 160px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .editor-statuses {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 7px;
+  }
+
+  .editor-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .editor-left {
+    display: none;
+  }
+
+  .editor-body .canvas {
+    min-height: 390px;
+    overflow: auto;
+    justify-content: flex-start;
+  }
+
+  .editor-body .canvas-content {
+    min-width: 510px;
+  }
+
+  .editor-right {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .editor-surface {
+    padding: 25px;
+    min-height: 350px;
+  }
+
+  .editor-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .resize-handle {
+    display: none;
+  }
+
+  .editor-banner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div id="app"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="modal"></dialog>
+<dialog id="command-palette"></dialog>
+
+<script>
+
+/* =========================================================
+   QUIL PROTOTYPE
+   All authentication, projects, sync and AI results are
+   simulated. No credentials are transmitted.
+
+   This is a design prototype, not production authorization.
+   HTMLHost form submission is intentionally not used because
+   no real authentication information should be collected.
+
+   CDN animations are progressively enhanced with CSS fallbacks.
+   Browser acceptance, WCAG conformance and production
+   performance budgets require separate verification.
+   ========================================================= */
+
+window.addEventListener("DOMContentLoaded", () => {
+
+const app = document.getElementById("app");
+const modal = document.getElementById("modal");
+const palette = document.getElementById("command-palette");
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+const escapeHTML = value => String(value ?? "")
+  .replaceAll("&","&amp;")
+  .replaceAll("<","&lt;")
+  .replaceAll(">","&gt;")
+  .replaceAll('"',"&quot;")
+  .replaceAll("'","&#39;");
+
+const icon = name =>
+  `<i data-lucide="${name}" aria-hidden="true"></i>`;
+
+const logo = () => `
+  <a href="#/" class="logo" aria-label="Quil home">
+    <span class="logo-mark" aria-hidden="true"></span>
+    <span class="logo-text">quil.</span>
+  </a>
+`;
+
+function readStorage(key, fallback) {
+  try {
+    const value = sessionStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key,value) {
+  try {
+    sessionStorage.setItem(key,JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const defaultProjects = () => [
+  {
+    id: "forma",
+    name: "Forma Studio",
+    description: "An independent architecture and interiors studio.",
+    title: "Space for a slower life.",
+    audience: "Creative professionals",
+    accent: "#45654f",
+    revision: 4,
+    page: "Home",
+    theme: "forma",
+    updated: "Sample project",
+    rules: []
+  },
+  {
+    id: "atlas",
+    name: "Atlas",
+    description: "A thoughtful digital publication about travel.",
+    title: "A different way to discover.",
+    audience: "Independent travellers",
+    accent: "#45576c",
+    revision: 2,
+    page: "Home",
+    theme: "atlas",
+    updated: "Sample project",
+    rules: []
+  },
+  {
+    id: "objects",
+    name: "Objects & Co.",
+    description: "A curated collection of everyday objects.",
+    title: "Ordinary objects. Considered design.",
+    audience: "Design-conscious consumers",
+    accent: "#79583d",
+    revision: 1,
+    page: "Home",
+    theme: "objects",
+    updated: "Sample project",
+    rules: []
+  }
+];
+
+const state = {
+  session: readStorage("quil-demo-session",null),
+  restoring: true,
+  intended: "/projects",
+  pendingEmail: "",
+  otpDeadline: 0,
+  resendAt: 0,
+  projects: [],
+  search: "",
+  view: "grid",
+  dashboardStatus: "ready",
+  menu: null,
+  currentId: null,
+  selectedPage: "Home",
+  mode: "Design",
+  selectedTool: "pointer",
+  zoom: 100,
+  localStatus: "saved",
+  cloudStatus: "synced",
+  scenario: "normal",
+  history: [],
+  future: [],
+  proposal: null,
+  demoAccent: "#45654f",
+  demoApproved: false,
+  demoPage: "Home",
+  intakeStep: 0,
+  intake: {
+    name: "",
+    description: "",
+    audience: "Creative professionals"
+  }
+};
+
+let toastTimer;
+let syncTimer;
+let otpTimer;
+let observer;
+let renderVersion = 0;
+
+const pageNames = ["Home","About","Collection"];
+
+function refreshIcons() {
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+function toast(message) {
+  const node = document.getElementById("toast");
+
+  clearTimeout(toastTimer);
+  node.textContent = message;
+  node.hidden = false;
+
+  if (window.gsap && !reducedMotion.matches) {
+    gsap.fromTo(node,
+      { opacity:0,y:15 },
+      { opacity:1,y:0,duration:.32,ease:"power3.out" }
+    );
+  }
+
+  toastTimer = setTimeout(() => {
+    node.hidden = true;
+  },4500);
+}
+
+function animateEntry() {
+  if (reducedMotion.matches) return;
+
+  if (window.gsap) {
+    gsap.fromTo(
+      app.querySelectorAll(".enter"),
+      { opacity:0,y:15 },
+      {
+        opacity:1,
+        y:0,
+        duration:.65,
+        stagger:.07,
+        ease:"power3.out",
+        clearProps:"transform,opacity"
+      }
+    );
+  }
+
+  observer?.disconnect();
+
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      if (window.gsap) {
+        gsap.fromTo(
+          entry.target,
+          { opacity:.3,y:24 },
+          {
+            opacity:1,
+            y:0,
+            duration:.75,
+            ease:"power3.out",
+            clearProps:"transform,opacity"
+          }
+        );
+      }
+
+      observer.unobserve(entry.target);
+    });
+  },{threshold:.12});
+
+  app.querySelectorAll(".reveal")
+    .forEach(node => observer.observe(node));
+
+  app.querySelectorAll(".magnetic").forEach(node => {
+    node.addEventListener("pointermove",event => {
+      if (
+        reducedMotion.matches ||
+        event.pointerType === "touch" ||
+        !window.gsap
+      ) return;
+
+      const box = node.getBoundingClientRect();
+
+      gsap.to(node,{
+        x:(event.clientX-box.left-box.width/2)*.13,
+        y:(event.clientY-box.top-box.height/2)*.13,
+        duration:.3
+      });
+    });
+
+    node.addEventListener("pointerleave",() => {
+      if (window.gsap) {
+        gsap.to(node,{
+          x:0,y:0,duration:.6,ease:"elastic.out(1,.45)"
+        });
+      }
+    });
+  });
+}
+
+function route() {
+  const hash = location.hash.slice(1) || "/";
+  return hash.startsWith("/") ? hash : "/";
+}
+
+function go(destination, replace = false) {
+  if (replace) {
+    location.replace("#"+destination);
+  } else if (route() === destination) {
+    render();
+  } else {
+    location.hash = destination;
+  }
+}
+
+function authenticated() {
+  return Boolean(
+    state.session &&
+    typeof state.session.email === "string" &&
+    state.session.expires > Date.now()
+  );
+}
+
+function isProtected(path) {
+  return [
+    "/projects",
+    "/new",
+    "/settings"
+  ].includes(path) || path.startsWith("/p/");
+}
+
+function safeDestination(path) {
+  if (
+    ["/projects","/new","/settings"].includes(path) ||
+    /^\/p\/[a-zA-Z0-9-]+$/.test(path)
+  ) return path;
+
+  return "/projects";
+}
+
+function projectKey() {
+  return "quil-demo-projects:" + state.session?.email;
+}
+
+function loadProjects() {
+  state.projects = readStorage(projectKey(),defaultProjects());
+}
+
+function saveProjects() {
+  if (!authenticated()) return false;
+  return writeStorage(projectKey(),state.projects);
+}
+
+function currentProject() {
+  return state.projects.find(p => p.id === state.currentId);
+}
+
+function ensureSession() {
+  if (authenticated()) return true;
+
+  expireSession();
+  return false;
+}
+
+/* =========================================================
+   MARKETING COMPONENTS
+   ========================================================= */
+
+function marketingNav() {
+  return `
+    <header class="marketing-nav">
+      <div class="nav-inner">
+        ${logo()}
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#product" data-scroll="product">Product</a>
+          <a href="#workflow" data-scroll="workflow">How it works</a>
+          <a href="#decisions" data-scroll="decisions">Design decisions</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="#/sign-in">Sign in</a>
+          <a class="btn btn-primary" href="#/sign-up">
+            Start designing ${icon("arrow-up-right")}
+          </a>
+        </div>
+      </div>
+    </header>
+  `;
+}
+
+const photo = {
+  forma:
+    "https://htmlhost.co/photo/landscape/minimal-concrete-architecture-soft-daylight",
+  atlas:
+    "https://htmlhost.co/photo/landscape/coastal-road-mountains-overlooking-sea",
+  objects:
+    "https://htmlhost.co/photo/landscape/ceramic-vases-warm-modern-interior",
+  collection:
+    "https://htmlhost.co/photo/landscape/quiet-interior-stone-wood-linen",
+  about:
+    "https://htmlhost.co/photo/landscape/modernist-building-geometric-facade"
+};
+
+function artboards(project, marketing = false) {
+  const accent = marketing ? state.demoAccent : project.accent;
+  const selected = marketing ? state.demoPage : state.selectedPage;
+  const theme = project.theme || "forma";
+
+  return `
+    <div class="artboards" id="artboards"
+      style="transform:scale(${marketing ? 1 : state.zoom/100})">
+
+      ${pageNames.map((name,index) => `
+        <div class="frame ${selected===name?"active":""}"
+          data-frame="${name}">
+
+          <div class="frame-name">
+            <span>${name}</span>
+            <span>0${index+1}</span>
+          </div>
+
+          <article class="frame-document"
+            style="--project-accent:${escapeHTML(accent)}">
+
+            <div class="frame-header">
+              <span class="frame-brand">
+                ${escapeHTML(project.name.split(" ")[0])}.
+              </span>
+              <span class="frame-nav">Studio &nbsp; Work</span>
+            </div>
+
+            <div class="frame-copy">
+              <h3>
+                ${escapeHTML(
+                  index===0 ? project.title :
+                  index===1 ? "A considered approach." :
+                  "Spaces with meaning."
+                )}
+              </h3>
+
+              <p>
+                ${index===0
+                  ? "Thoughtful design for the way we live."
+                  : index===1
+                  ? "Materials, people and the spaces between."
+                  : "A collection of our selected work."
+                }
+              </p>
+
+              <span class="frame-cta">
+                ${index===0 ? "Explore our work" :
+                  index===1 ? "Our philosophy" : "View collection"}
+              </span>
+            </div>
+
+            <div class="frame-image ${index?"short":""}">
+              <img
+                src="${index===0 ? photo[theme] || photo.forma :
+                  index===1 ? photo.about : photo.collection}"
+                alt="${index===0
+                  ? "Architectural concept"
+                  : index===1
+                  ? "Geometric architecture"
+                  : "Considered interior materials"}"
+                loading="lazy"
+              >
+            </div>
+
+            ${index===2 ? `
+              <div class="frame-list">
+                <div>01 — Residential</div>
+                <div>02 — Interiors</div>
+              </div>
+            ` : ""}
+
+          </article>
+        </div>
+      `).join("")}
+
+      <svg class="connection-lines"
+        viewBox="0 0 600 280"
+        preserveAspectRatio="none"
+        aria-hidden="true">
+
+        <path class="connection-path"
+          d="M180 120 H230 V70 H365 V120 H430"/>
+
+        <path class="connection-path"
+          d="M180 170 H230 V220 H365 V170 H430"/>
+
+      </svg>
+    </div>
+  `;
+}
+
+function canvasToolbar(marketing = false) {
+  const tools = [
+    ["mouse-pointer-2","pointer","Select"],
+    ["hand","hand","Pan"],
+    ["frame","frame","Select artboard"],
+    ["type","text","Text"],
+    ["minus","zoom-out","Zoom out"],
+    ["plus","zoom-in","Zoom in"]
+  ];
+
+  return `
+    <div class="canvas-toolbar" aria-label="Canvas tools">
+      ${tools.map(([symbol,value,label]) => `
+        <button
+          class="icon-btn ${state.selectedTool===value?"active":""}"
+          data-action="${marketing?"demo-tool":"editor-tool"}"
+          data-value="${value}"
+          title="${label}"
+          aria-label="${label}">
+          ${icon(symbol)}
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+function proposalCard(marketing = false) {
+  const approved = marketing ? state.demoApproved : false;
+  const project = currentProject();
+
+  const oldAccent = marketing
+    ? "#45654f"
+    : project?.accent || "#45654f";
+
+  return `
+    <div class="proposal">
+      <div class="proposal-label">
+        ${icon("sparkles")}
+        ${approved ? "Approved decision" : "Design proposal"}
+      </div>
+
+      <h4>Refine the visual identity</h4>
+
+      <p>
+        Introduce a quieter accent that brings consistency
+        to primary actions across the product.
+      </p>
+
+      <div class="color-pair">
+        <div class="color-sample">
+          <div class="color-chip"
+            style="background:${escapeHTML(oldAccent)}"></div>
+          <span>${escapeHTML(oldAccent)}</span>
+        </div>
+
+        ${icon("arrow-right")}
+
+        <div class="color-sample">
+          <div class="color-chip"
+            style="background:#465C99"></div>
+          <span>#465C99</span>
+        </div>
+      </div>
+
+      <label class="label muted"
+        for="${marketing?"demo-scope":"editor-scope"}">
+        Decision scope
+      </label>
+
+      <select class="scope-select"
+        id="${marketing?"demo-scope":"editor-scope"}">
+        <option value="global">Entire product</option>
+        ${marketing ? "" : `
+          <option value="page">Current page</option>
+        `}
+      </select>
+
+      <button class="btn btn-accent btn-small"
+        data-action="${marketing?"approve-demo":"approve-proposal"}">
+        ${icon(approved?"check":"check-circle-2")}
+        ${approved?"Replay decision":"Approve decision"}
+      </button>
+
+      ${marketing ? "" : `
+        <button class="btn btn-ghost btn-small"
+          data-action="reject-proposal">
+          Reject proposal
+        </button>
+      `}
+
+      <div class="decision-result" aria-live="polite"
+        id="${marketing?"demo-result":"proposal-result"}">
+        ${approved
+          ? "Decision approved. All three screens updated."
+          : "Review before applying to your design system."}
+      </div>
+    </div>
+  `;
+}
+
+function landing() {
+  const demoProject = defaultProjects()[0];
+
+  return `
+    ${marketingNav()}
+
+    <main id="main-content">
+
+      <section class="hero container">
+
+        <div class="hero-index enter">
+          <div class="eyebrow">The design engineering studio</div>
+          <div class="hero-index-right">
+            INDEPENDENT THINKING. COHERENT SYSTEMS.
+          </div>
+        </div>
+
+        <div class="hero-head">
+
+          <h1 class="enter">
+            <span class="hero-word" style="color:var(--text)">
+              Design with
+            </span>
+            <span class="hero-word" style="color:var(--text)">
+              intention.
+            </span>
+            <span class="hero-word">
+              Build without
+            </span>
+            <span class="hero-word">
+              compromise.
+            </span>
+          </h1>
+
+          <div class="hero-copy enter">
+            <p>
+              An intelligent environment for designing products
+              that grow. Turn ideas into interfaces, and design
+              decisions into systems that stay coherent.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#/sign-up"
+                class="btn btn-primary magnetic">
+                Start designing ${icon("arrow-up-right")}
+              </a>
+
+              <button class="btn btn-secondary"
+                data-action="scroll" data-value="product">
+                ${icon("play")} See how it works
+              </button>
+            </div>
+
+            <div class="hero-note">
+              YOUR INTENT. YOUR APPROVAL. YOUR PRODUCT.
+            </div>
+          </div>
+        </div>
+
+        <div class="studio enter" id="product">
+
+          <div class="studio-top">
+            <div class="studio-project">
+              <span class="mini-logo">${icon("layers")}</span>
+              <span>Forma Studio</span>
+              <span class="muted">/</span>
+              <span class="muted">Workspace</span>
+            </div>
+
+            <div class="studio-tabs">
+              <span class="studio-tab active">Design</span>
+              <span class="studio-tab">Rules</span>
+            </div>
+
+            <div class="studio-status">
+              <span class="status-dot"></span>
+              Interactive preview
+            </div>
+          </div>
+
+          <div class="studio-body">
+
+            <aside class="studio-left">
+              <div class="panel-heading">
+                Pages ${icon("layers")}
+              </div>
+
+              ${pageNames.map(name => `
+                <button class="layer ${state.demoPage===name?"selected":""}"
+                  data-action="demo-page" data-value="${name}">
+                  ${icon("file")} ${name}
+                </button>
+              `).join("")}
+
+              <div class="panel-divider"></div>
+
+              <div class="panel-heading">Layers</div>
+
+              <div class="layer">
+                ${icon("chevron-down")} Main frame
+              </div>
+              <div class="layer layer-indent">
+                ${icon("type")} Headline
+              </div>
+              <div class="layer layer-indent">
+                ${icon("image")} Image
+              </div>
+              <div class="layer layer-indent">
+                ${icon("square")} Primary action
+              </div>
+
+              <div class="panel-divider"></div>
+
+              <div class="panel-heading">Design system</div>
+              <div class="layer">
+                ${icon("palette")} Colour
+              </div>
+              <div class="layer">
+                ${icon("type")} Typography
+              </div>
+              <div class="layer">
+                ${icon("component")} Components
+              </div>
+            </aside>
+
+            <div class="canvas">
+              <div class="canvas-meta">
+                PRODUCT / 03 SCREENS
+              </div>
+
+              <div class="canvas-content">
+                ${artboards(demoProject,true)}
+              </div>
+
+              ${canvasToolbar(true)}
+            </div>
+
+            <aside class="studio-right">
+
+              <div class="inspector-title">
+                Design intelligence
+                ${icon("sparkles")}
+              </div>
+
+              ${proposalCard(true)}
+
+              <button
+                class="btn btn-ghost btn-small"
+                style="margin-top:10px;width:100%"
+                data-action="reset-demo">
+                ${icon("rotate-ccw")} Reset demonstration
+              </button>
+
+            </aside>
+
+          </div>
+        </div>
+
+        <div class="studio-caption">
+          <span>FIG. 01 — A CONNECTED DESIGN SYSTEM</span>
+          <span>Try approving the design decision above.</span>
+        </div>
+
+      </section>
+
+      <section class="principle container reveal">
+
+        <div class="principle-grid">
+
+          <div class="eyebrow">01 / Our philosophy</div>
+
+          <div>
+            <h2>
+              Great products aren't designed once.
+              <em>They're designed continuously.</em>
+            </h2>
+
+            <p>
+              Your product changes. Your design intent shouldn't
+              disappear with every new screen. Quil gives every
+              approved decision a place, a purpose and a scope.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="workflow container" id="workflow">
+
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">02 / The process</div>
+            <h2>From thought<br>to system.</h2>
+          </div>
+
+          <p>
+            A connected workflow that keeps you in control,
+            from the first idea to the next hundred decisions.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+
+          <article class="workflow-item reveal">
+            <span class="workflow-number">01 / INTENT</span>
+
+            <div class="workflow-art">
+              <div class="label muted">Describe your product</div>
+
+              <div class="prompt-mini">
+                A digital studio for thoughtful architecture,
+                with an editorial approach to showcasing work.
+                <span class="prompt-caret"></span>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;
+                margin-top:12px;color:var(--accent)">
+                ${icon("arrow-up-right")}
+              </div>
+            </div>
+
+            <h3>Start with intent.</h3>
+
+            <p>
+              Give Quil the context behind your idea.
+              Establish what you're building and why.
+            </p>
+          </article>
+
+          <article class="workflow-item reveal">
+            <span class="workflow-number">02 / STRUCTURE</span>
+
+            <div class="workflow-art">
+              <div class="label muted">Product blueprint</div>
+
+              <div class="blueprint-mini">
+                <div>01 — Home</div>
+                <div>02 — About</div>
+                <div>03 — Collection</div>
+                <div>04 — Contact</div>
+              </div>
+            </div>
+
+            <h3>Build with structure.</h3>
+
+            <p>
+              Review your product's architecture before
+              committing to a visual direction.
+            </p>
+          </article>
+
+          <article class="workflow-item reveal">
+            <span class="workflow-number">03 / DECISION</span>
+
+            <div class="workflow-art">
+              <div class="label muted"
+                style="margin-bottom:13px">
+                Approved decisions
+              </div>
+
+              <div class="rule-mini">
+                Primary colour
+                <span style="color:var(--success)">
+                  ${icon("check-circle-2")}
+                </span>
+              </div>
+
+              <div class="rule-mini">
+                Display typography
+                <span style="color:var(--success)">
+                  ${icon("check-circle-2")}
+                </span>
+              </div>
+
+              <div class="rule-mini">
+                Component spacing
+                <span style="color:var(--success)">
+                  ${icon("check-circle-2")}
+                </span>
+              </div>
+            </div>
+
+            <h3>Make decisions count.</h3>
+
+            <p>
+              Approve a design choice once. Carry its intent
+              into the rest of your product.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="feature-paper" id="decisions">
+        <div class="container paper-grid">
+
+          <div class="reveal">
+            <div class="eyebrow">03 / Design continuity</div>
+
+            <h2>
+              Decide once.<br>
+              Design forward.
+            </h2>
+
+            <p>
+              Change a component, a page or an entire product.
+              Quil applies approved decisions within their
+              intended scope, without silently changing
+              everything else.
+            </p>
+
+            <a href="#/sign-up" class="paper-link">
+              Establish your design system
+              ${icon("arrow-up-right")}
+            </a>
+          </div>
+
+          <div class="decision-diagram reveal">
+
+            <div class="diagram-source">
+              <div class="sample"></div>
+              <div>
+                <strong>Primary action</strong>
+                <div class="mono"
+                  style="font-size:10px;color:var(--muted);
+                  margin-top:7px">
+                  GLOBAL · APPROVED
+                </div>
+              </div>
+              <span style="margin-left:auto;color:var(--success)">
+                ${icon("check-circle-2")}
+              </span>
+            </div>
+
+            <svg class="diagram-branches"
+              viewBox="0 0 300 50"
+              preserveAspectRatio="none" aria-hidden="true">
+
+              <path d="M150 0V25H50V50
+                M150 25V50
+                M150 25H250V50"
+                fill="none"
+                stroke="#59678c"
+                stroke-width="1.2"/>
+            </svg>
+
+            <div class="diagram-targets">
+              ${pageNames.map(name => `
+                <div class="diagram-screen">
+                  <span>${name}</span>
+                  <div></div>
+                  <div></div>
+                  <strong></strong>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="diagram-caption">
+              ONE DECISION / MULTIPLE SURFACES
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta container reveal">
+
+        <div class="eyebrow">Your next product starts here</div>
+
+        <h2>
+          Make something<br>
+          <span>that lasts.</span>
+        </h2>
+
+        <p>
+          A creative environment for deliberate design,
+          intelligent iteration and products that evolve.
+        </p>
+
+        <a class="btn btn-primary magnetic" href="#/sign-up">
+          Enter the studio ${icon("arrow-up-right")}
+        </a>
+
+      </section>
+
+    </main>
+
+    <footer class="footer container">
+
+      <div class="footer-top">
+        ${logo()}
+
+        <div class="footer-links">
+          <a href="#product" data-scroll="product">Product</a>
+          <a href="#workflow" data-scroll="workflow">Workflow</a>
+          <a href="#decisions" data-scroll="decisions">Design system</a>
+          <a href="#/sign-in">Sign in</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ${new Date().getFullYear()} QUIL</span>
+        <span>DESIGNED WITH INTENTION.</span>
+        <span>INTERACTIVE PRODUCT CONCEPT</span>
+      </div>
+
+    </footer>
+  `;
+}
+
+/* =========================================================
+   AUTHENTICATION SCREENS
+   ========================================================= */
+
+function authVisual() {
+  return `
+    <aside class="auth-visual" aria-hidden="true">
+      <div class="label muted">Quil / Design engineering</div>
+
+      <div class="auth-art">
+        <div class="auth-orbit"></div>
+        <div class="auth-orbit"></div>
+        <div class="auth-orbit"></div>
+        <div class="auth-glyph"></div>
+        <div class="orbit-point"></div>
+        <span class="auth-coordinate">01 / INTENT</span>
+      </div>
+
+      <h2>
+        Every great product begins
+        <span>with a decision.</span>
+      </h2>
+    </aside>
+  `;
+}
+
+function authPage(signup = false) {
+  return `
+    <main class="auth-page" id="main-content">
+
+      <div class="auth-main">
+
+        <header class="auth-header">
+          ${logo()}
+          <a class="btn btn-ghost btn-small" href="#/">
+            ${icon("arrow-left")} Home
+          </a>
+        </header>
+
+        <div class="auth-content">
+
+          <div class="eyebrow enter">
+            ${signup ? "Begin your journey" : "Your design environment"}
+          </div>
+
+          <h1 class="enter">
+            ${signup ? "Create with intention." : "Welcome back."}
+          </h1>
+
+          <p class="auth-description enter">
+            ${signup
+              ? "Establish your workspace and start designing products that grow."
+              : "Return to your projects and continue where you left off."
+            }
+          </p>
+
+          <div class="enter">
+
+            <label class="field-label" for="email">
+              Email address
+            </label>
+
+            <input
+              class="field"
+              id="email"
+              type="email"
+              autocomplete="off"
+              placeholder="designer@example.com"
+              value="${escapeHTML(state.pendingEmail)}"
+              aria-describedby="auth-note auth-error">
+
+            <div class="error-text" id="auth-error"
+              role="alert" hidden></div>
+
+            <button class="btn btn-primary"
+              data-action="request-otp" id="auth-submit">
+              Continue with email ${icon("arrow-right")}
+            </button>
+
+            <div class="auth-switch">
+              ${signup
+                ? `Already have an account?
+                  <a href="#/sign-in" class="text-button">Sign in</a>`
+                : `New to Quil?
+                  <a href="#/sign-up" class="text-button">Create an account</a>`
+              }
+            </div>
+
+            <div class="prototype-note" id="auth-note">
+              Interactive prototype. Use a fictional email
+              address. No email will be sent and no real
+              account will be created.
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="auth-footer">
+          <span>QUIL / STUDIO ACCESS</span>
+          <span>PROTOTYPE</span>
+        </footer>
+
+      </div>
+
+      ${authVisual()}
+
+    </main>
+  `;
+}
+
+function otpPage() {
+  return `
+    <main class="auth-page" id="main-content">
+
+      <div class="auth-main">
+
+        <header class="auth-header">
+          ${logo()}
+          <a class="btn btn-ghost btn-small" href="#/sign-in">
+            ${icon("arrow-left")} Back
+          </a>
+        </header>
+
+        <div class="auth-content enter">
+
+          <div class="eyebrow">Identity verification</div>
+
+          <h1>One last detail.</h1>
+
+          <p class="auth-description">
+            Enter the six-digit verification code for
+            <strong>${escapeHTML(state.pendingEmail)}</strong>.
+          </p>
+
+          <div class="otp-inputs" id="otp-inputs">
+            ${Array.from({length:6},(_,i) => `
+              <input
+                type="text"
+                maxlength="1"
+                inputmode="numeric"
+                autocomplete="${i===0?"one-time-code":"off"}"
+                aria-label="Verification digit ${i+1}"
+                aria-describedby="otp-error">
+            `).join("")}
+          </div>
+
+          <div class="error-text" role="alert"
+            id="otp-error" hidden></div>
+
+          <button class="btn btn-primary"
+            id="verify-button" data-action="verify-otp">
+            Verify and continue ${icon("arrow-right")}
+          </button>
+
+          <div class="auth-switch">
+            Didn't receive a code?
+            <button class="text-button"
+              id="resend-button"
+              data-action="resend-otp">Resend code</button>
+          </div>
+
+          <div class="prototype-note">
+            Demo verification code: <strong>123456</strong>.
+            <br>
+            Codes expire after five minutes.
+            <br>
+            <button class="text-button"
+              data-action="expire-otp"
+              style="margin-top:8px">
+              Simulate expired code
+            </button>
+          </div>
+
+        </div>
+
+        <footer class="auth-footer">
+          <span>QUIL / VERIFICATION</span>
+          <span>PROTOTYPE</span>
+        </footer>
+
+      </div>
+
+      ${authVisual()}
+
+    </main>
+  `;
+}
+
+function requestOTP() {
+  const email = document.getElementById("email");
+  const value = email.value.trim();
+
+  if (!value || !email.validity.valid || value.length>160) {
+    showError("auth-error","Enter a valid fictional email address.");
+    email.focus();
+    return;
+  }
+
+  state.pendingEmail = value.toLowerCase();
+
+  const submit = document.getElementById("auth-submit");
+  submit.disabled = true;
+  submit.innerHTML = `<span class="spinner"></span> Preparing verification`;
+
+  const version = renderVersion;
+
+  setTimeout(() => {
+    if (version !== renderVersion) return;
+
+    state.otpDeadline = Date.now() + 300000;
+    state.resendAt = Date.now() + 30000;
+
+    go("/verify-email");
+  },350);
+}
+
+function showError(id,message) {
+  const element = document.getElementById(id);
+  if (!element) return;
+
+  element.textContent = message;
+  element.hidden = false;
+}
+
+function setupOTP() {
+  const inputs = Array.from(
+    document.querySelectorAll("#otp-inputs input")
+  );
+
+  inputs.forEach((input,index) => {
+
+    input.addEventListener("input",() => {
+      input.value = input.value.replace(/\D/g,"").slice(-1);
+
+      if (input.value && index<5) {
+        inputs[index+1].focus();
+      }
+    });
+
+    input.addEventListener("keydown",event => {
+      if (event.key==="Backspace" && !input.value && index>0) {
+        inputs[index-1].value = "";
+        inputs[index-1].focus();
+      }
+
+      if (event.key==="ArrowLeft" && index>0) {
+        inputs[index-1].focus();
+      }
+
+      if (event.key==="ArrowRight" && index<5) {
+        inputs[index+1].focus();
+      }
+
+      if (event.key==="Enter") verifyOTP();
+    });
+
+    input.addEventListener("paste",event => {
+      const digits = event.clipboardData
+        .getData("text")
+        .replace(/\D/g,"")
+        .slice(0,6);
+
+      if (!digits) return;
+
+      event.preventDefault();
+
+      digits.split("").forEach((digit,i) => {
+        inputs[i].value = digit;
+      });
+
+      inputs[Math.min(digits.length,5)].focus();
+    });
+  });
+
+  inputs[0]?.focus();
+
+  const updateResend = () => {
+    const button = document.getElementById("resend-button");
+    if (!button) return;
+
+    const remaining = Math.max(
+      0,Math.ceil((state.resendAt-Date.now())/1000)
+    );
+
+    button.disabled = remaining>0;
+
+    button.textContent = remaining
+      ? `Resend in ${remaining}s`
+      : "Resend code";
+  };
+
+  updateResend();
+  otpTimer = setInterval(updateResend,1000);
+}
+
+function verifyOTP() {
+  const button = document.getElementById("verify-button");
+
+  if (!button || button.disabled) return;
+
+  if (Date.now() > state.otpDeadline) {
+    showError("otp-error",
+      "This verification code has expired. Request a new code.");
+    return;
+  }
+
+  const digits = Array.from(
+    document.querySelectorAll("#otp-inputs input")
+  ).map(input => input.value).join("");
+
+  if (digits !== "123456") {
+    showError("otp-error",
+      "The verification code is incorrect. Please try again.");
+
+    if (window.gsap && !reducedMotion.matches) {
+      gsap.fromTo("#otp-inputs",
+        {x:-7},
+        {
+          x:7,duration:.07,repeat:4,yoyo:true,
+          onComplete:() => gsap.set("#otp-inputs",{x:0})
+        }
+      );
+    }
+
+    return;
+  }
+
+  button.disabled = true;
+  button.innerHTML = `<span class="spinner"></span> Verifying`;
+
+  const version = renderVersion;
+
+  setTimeout(() => {
+    if (version !== renderVersion) return;
+
+    if (Date.now() > state.otpDeadline) {
+      button.disabled = false;
+      button.textContent = "Verify and continue";
+      showError("otp-error","The verification code has expired.");
+      return;
+    }
+
+    state.session = {
+      email: state.pendingEmail,
+      expires: Date.now()+3600000
+    };
+
+    writeStorage("quil-demo-session",state.session);
+
+    loadProjects();
+
+    const destination = safeDestination(state.intended);
+    state.intended = "/projects";
+
+    go(destination,true);
+    toast("Demo session established.");
+  },400);
+}
+
+function resendOTP() {
+  if (Date.now()<state.resendAt) return;
+
+  state.otpDeadline = Date.now()+300000;
+  state.resendAt = Date.now()+30000;
+
+  document.querySelectorAll("#otp-inputs input")
+    .forEach(input => input.value="");
+
+  document.getElementById("otp-error").hidden=true;
+
+  document.querySelector("#otp-inputs input")?.focus();
+
+  toast("New demo code generated: 123456");
+}
+
+function expireSession() {
+  if (isProtected(route())) {
+    state.intended = safeDestination(route());
+  }
+
+  state.session = null;
+  state.projects = [];
+  state.currentId = null;
+  state.proposal = null;
+  state.history = [];
+  state.future = [];
+
+  clearTimeout(syncTimer);
+
+  writeStorage("quil-demo-session",null);
+
+  if (modal.open) modal.close();
+  if (palette.open) palette.close();
+
+  app.innerHTML = "";
+
+  go("/sign-in",true);
+
+  toast("Your demo session has expired. Sign in to continue.");
+}
+
+/* =========================================================
+   PROJECT DASHBOARD
+   ========================================================= */
+
+function sidebar(active) {
+  const username = state.session?.email?.split("@")[0] || "Designer";
+
+  return `
+    <aside class="app-sidebar" aria-label="Application navigation">
+
+      ${logo()}
+
+      <div class="sidebar-label">Workspace</div>
+
+      <a href="#/projects"
+        class="sidebar-link ${active==="projects"?"active":""}">
+        ${icon("layout-grid")} <span>Projects</span>
+      </a>
+
+      <a href="#/new"
+        class="sidebar-link ${active==="new"?"active":""}">
+        ${icon("plus")} <span>New project</span>
+      </a>
+
+      <button class="sidebar-link" data-action="command">
+        ${icon("command")} <span>Command menu</span>
+      </button>
+
+      <div class="sidebar-bottom">
+
+        <a href="#/settings"
+          class="sidebar-link ${active==="settings"?"active":""}">
+          ${icon("settings")} <span>Settings</span>
+        </a>
+
+        <button class="sidebar-link" data-action="sign-out">
+          ${icon("log-out")} <span>Sign out</span>
+        </button>
+
+        <div class="account">
+          <div class="avatar">
+            ${escapeHTML(username.charAt(0).toUpperCase())}
+          </div>
+
+          <div class="account-info">
+            <strong>${escapeHTML(username)}</strong>
+            <span>Personal workspace</span>
+          </div>
+
+          <a class="icon-btn" href="#/settings"
+            aria-label="Account settings">
+            ${icon("chevrons-up-down")}
+          </a>
+        </div>
+
+      </div>
+    </aside>
+  `;
+}
+
+function appTop(title) {
+  return `
+    <header class="app-top">
+
+      <p>Workspace / ${escapeHTML(title)}</p>
+
+      <div class="app-top-actions">
+
+        <button class="btn btn-ghost btn-small"
+          data-action="command">
+          ${icon("search")}
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <a class="icon-btn" href="#/settings"
+          aria-label="Account settings">
+          ${icon("user-circle")}
+        </a>
+
+      </div>
+
+    </header>
+  `;
+}
+
+function projectCard(project) {
+  return `
+    <article class="project-card">
+
+      <button class="project-preview"
+        aria-label="Open ${escapeHTML(project.name)}"
+        data-action="open-project"
+        data-id="${escapeHTML(project.id)}">
+
+        <div class="project-preview-inner"
+          style="border-top:4px solid ${escapeHTML(project.accent)}">
+
+          <small>${escapeHTML(project.name)}</small>
+
+          <h3>${escapeHTML(project.title)}</h3>
+
+          <div class="preview-image">
+            <img
+              src="${photo[project.theme] || photo.forma}"
+              alt=""
+              loading="lazy">
+          </div>
+
+        </div>
+      </button>
+
+      <div class="project-meta">
+
+        <button class="project-name"
+          data-action="open-project"
+          data-id="${escapeHTML(project.id)}">
+
+          <strong>${escapeHTML(project.name)}</strong>
+
+          <small>
+            3 screens · ${escapeHTML(project.updated)}
+          </small>
+
+        </button>
+
+        <button class="icon-btn"
+          aria-label="Options for ${escapeHTML(project.name)}"
+          aria-expanded="${state.menu===project.id}"
+          data-action="project-menu"
+          data-id="${escapeHTML(project.id)}">
+
+          ${icon("more-horizontal")}
+
+        </button>
+
+      </div>
+
+      ${state.menu===project.id ? `
+        <div class="context-menu">
+
+          <button data-action="open-project"
+            data-id="${escapeHTML(project.id)}">
+            ${icon("arrow-up-right")} Open project
+          </button>
+
+          <button data-action="rename-project"
+            data-id="${escapeHTML(project.id)}">
+            ${icon("pencil")} Rename (concept)
+          </button>
+
+          <button data-action="delete-project"
+            data-id="${escapeHTML(project.id)}"
+            style="color:var(--danger)">
+            ${icon("trash-2")} Delete project
+          </button>
+
+        </div>
+      ` : ""}
+
+    </article>
+  `;
+}
+
+function projectResults() {
+  if (state.dashboardStatus==="loading") {
+    return `
+      <div class="projects-grid" aria-busy="true">
+        ${Array.from({length:3},() =>
+          `<div class="skeleton"></div>`
+        ).join("")}
+      </div>
+    `;
+  }
+
+  if (state.dashboardStatus==="error") {
+    return `
+      <div class="empty-state" role="alert">
+        ${icon("alert-circle")}
+        <h3>Projects couldn't be loaded.</h3>
+        <p>Your projects have not been deleted.</p>
+        <button class="btn btn-primary"
+          data-action="retry-projects">
+          ${icon("refresh-cw")} Retry
+        </button>
+      </div>
+    `;
+  }
+
+  const filtered = state.projects.filter(project =>
+    project.name.toLowerCase()
+      .includes(state.search.toLowerCase())
+  );
+
+  if (!filtered.length) {
+    return `
+      <div class="empty-state">
+
+        ${icon(state.search?"search":"folder-open")}
+
+        <h3>
+          ${state.search ? "No matching projects." :
+            "Your studio is ready."}
+        </h3>
+
+        <p>
+          ${state.search
+            ? "Try searching for a different project."
+            : "Create your first project and establish its design intent."}
+        </p>
+
+        ${state.search ? `
+          <button class="btn btn-secondary"
+            data-action="clear-search">
+            Clear search
+          </button>
+        ` : `
+          <a href="#/new" class="btn btn-primary">
+            ${icon("plus")} Create a project
+          </a>
+        `}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="projects-grid ${state.view==="list"?"list":""}">
+      ${filtered.map(projectCard).join("")}
+    </div>
+  `;
+}
+
+function dashboard() {
+  return `
+    <div class="app-shell">
+
+      ${sidebar("projects")}
+
+      <main class="app-main" id="main-content">
+
+        ${appTop("Projects")}
+
+        <div class="dashboard">
+
+          <div class="dashboard-heading enter">
+
+            <div>
+              <div class="eyebrow">Personal studio</div>
+              <h1>Your projects.</h1>
+              <p>Good ideas deserve room to grow.</p>
+            </div>
+
+            <a href="#/new" class="btn btn-primary">
+              ${icon("plus")} New project
+            </a>
+
+          </div>
+
+          <div class="dashboard-toolbar">
+
+            <div class="search-field">
+              ${icon("search")}
+
+              <input class="field"
+                id="project-search"
+                type="search"
+                placeholder="Find a project..."
+                aria-label="Search projects"
+                value="${escapeHTML(state.search)}">
+            </div>
+
+            <div class="view-switcher">
+
+              <button
+                class="icon-btn ${state.view==="grid"?"active":""}"
+                data-action="view" data-value="grid"
+                aria-label="Grid view"
+                aria-pressed="${state.view==="grid"}">
+                ${icon("layout-grid")}
+              </button>
+
+              <button
+                class="icon-btn ${state.view==="list"?"active":""}"
+                data-action="view" data-value="list"
+                aria-label="List view"
+                aria-pressed="${state.view==="list"}">
+                ${icon("list")}
+              </button>
+
+            </div>
+
+          </div>
+
+          <div id="project-results" aria-live="polite">
+            ${projectResults()}
+          </div>
+
+          <div class="prototype-note" style="margin-top:45px">
+            Projects belong to the current simulated account.
+            Data is stored in this browser tab's session storage.
+            <br>
+            <button class="text-button"
+              data-action="simulate-project-error"
+              style="margin-top:7px">
+              Test project loading failure
+            </button>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  `;
+}
+
+function refreshProjects(animate = false) {
+  const results = document.getElementById("project-results");
+  if (!results) return;
+
+  results.innerHTML = projectResults();
+
+  refreshIcons();
+
+  if (
+    animate &&
+    window.Motion?.animate &&
+    !reducedMotion.matches
+  ) {
+    Motion.animate(
+      results.querySelectorAll(".project-card"),
+      {opacity:[.5,1],y:[8,0]},
+      {duration:.3}
+    );
+  }
+}
+
+function retryProjects() {
+  state.dashboardStatus = "loading";
+  refreshProjects();
+
+  const version = renderVersion;
+
+  setTimeout(() => {
+    if (
+      version!==renderVersion ||
+      !authenticated()
+    ) return;
+
+    loadProjects();
+
+    state.dashboardStatus = "ready";
+    refreshProjects(true);
+  },450);
+}
+
+function openModal(content) {
+  modal.innerHTML = content;
+  modal.showModal();
+  refreshIcons();
+
+  if (window.Motion?.animate && !reducedMotion.matches) {
+    Motion.animate(
+      modal,
+      {opacity:[0,1],scale:[.96,1]},
+      {type:"spring",stiffness:340,damping:28}
+    );
+  }
+}
+
+function deleteProjectDialog(id) {
+  if (!ensureSession()) return;
+
+  const project = state.projects.find(p=>p.id===id);
+  if (!project) return;
+
+  openModal(`
+    <h2>Delete project?</h2>
+
+    <p>
+      <strong>${escapeHTML(project.name)}</strong> and its
+      simulated design history will be removed from this account.
+      This action cannot be undone.
+    </p>
+
+    <div class="dialog-actions">
+
+      <button class="btn btn-secondary"
+        data-action="close-modal" autofocus>
+        Cancel
+      </button>
+
+      <button class="btn btn-danger"
+        data-action="confirm-delete"
+        data-id="${escapeHTML(id)}">
+        Delete project
+      </button>
+
+    </div>
+  `);
+}
+
+function renameProjectDialog(id) {
+  const project = state.projects.find(p=>p.id===id);
+  if (!project) return;
+
+  openModal(`
+    <h2>Rename project</h2>
+
+    <p style="margin-bottom:20px">
+      Prototype-only concept.
+    </p>
+
+    <label class="field-label" for="rename-input">
+      Project name
+    </label>
+
+    <input class="field" id="rename-input"
+      maxlength="70"
+      value="${escapeHTML(project.name)}">
+
+    <div class="dialog-actions">
+
+      <button class="btn btn-secondary"
+        data-action="close-modal">
+        Cancel
+      </button>
+
+      <button class="btn btn-primary"
+        data-action="confirm-rename"
+        data-id="${escapeHTML(id)}">
+        Save name
+      </button>
+
+    </div>
+  `);
+}
+
+/* =========================================================
+   NEW PROJECT INTAKE
+   ========================================================= */
+
+function intakePage() {
+  const step = state.intakeStep;
+
+  let content = "";
+
+  if (step===0) {
+    content = `
+      <div class="eyebrow">01 / Product intent</div>
+
+      <h1>What are we designing?</h1>
+
+      <p>
+        Start with an idea. Give Quil the context it needs
+        to help structure your product.
+      </p>
+
+      <div class="intake-field">
+
+        <label class="field-label" for="project-title">
+          Project name
+        </label>
+
+        <input class="field" id="project-title"
+          maxlength="70"
+          placeholder="e.g. Forma Studio"
+          value="${escapeHTML(state.intake.name)}">
+      </div>
+
+      <div class="intake-field">
+
+        <label class="field-label" for="project-description">
+          Describe your product
+        </label>
+
+        <textarea class="field" id="project-description"
+          maxlength="1000"
+          placeholder="I'm building a digital experience for..."
+        >${escapeHTML(state.intake.description)}</textarea>
+
+      </div>
+    `;
+  }
+
+  if (step===1) {
+    content = `
+      <div class="eyebrow">02 / Audience</div>
+
+      <h1>Who is it for?</h1>
+
+      <p>
+        Establish the primary audience for
+        ${escapeHTML(state.intake.name)}.
+      </p>
+
+      <div class="intake-options">
+
+        ${[
+          "Creative professionals",
+          "Founders and small teams",
+          "Design-conscious consumers",
+          "A general audience"
+        ].map(audience=>`
+          <button
+            class="intake-option
+              ${state.intake.audience===audience?"selected":""}"
+            data-action="audience"
+            data-value="${audience}">
+
+            ${audience}
+
+            ${icon(
+              state.intake.audience===audience
+                ? "check-circle-2" : "circle"
+            )}
+
+          </button>
+        `).join("")}
+
+      </div>
+    `;
+  }
+
+  if (step===2) {
+    content = `
+      <div class="eyebrow">03 / Blueprint</div>
+
+      <h1>Give your idea structure.</h1>
+
+      <p>
+        Review this sample blueprint before creating
+        your project.
+      </p>
+
+      <div class="prototype-note"
+        style="margin-bottom:25px">
+        This blueprint is generated from a deterministic
+        prototype fixture, not a live AI provider.
+      </div>
+
+      ${[
+        ["Home","Product introduction and primary action"],
+        ["About","Product story, purpose and approach"],
+        ["Collection","Core offerings and selected work"]
+      ].map(([name,description],i)=>`
+        <div class="blueprint-row">
+
+          <span class="label muted">0${i+1}</span>
+
+          ${icon("file")}
+
+          <div style="flex:1">
+            <strong>${name}</strong>
+            <p>${description}</p>
+          </div>
+
+          ${icon("check")}
+
+        </div>
+      `).join("")}
+    `;
+  }
+
+  return `
+    <div class="app-shell">
+
+      ${sidebar("new")}
+
+      <main class="app-main" id="main-content">
+
+        ${appTop("New project")}
+
+        <section class="intake">
+
+          <div class="intake-progress"
+            aria-label="Step ${step+1} of 3">
+
+            ${[0,1,2].map(i=>`
+              <span class="${i<=step?"complete":""}"></span>
+            `).join("")}
+
+          </div>
+
+          ${content}
+
+          <div class="error-text" id="intake-error"
+            role="alert" hidden></div>
+
+          <div class="intake-actions">
+
+            <button class="btn btn-ghost"
+              data-action="intake-back">
+              ${icon("arrow-left")}
+              ${step===0?"Cancel":"Back"}
+            </button>
+
+            <button class="btn btn-primary"
+              data-action="intake-next">
+              ${step===2?"Approve and create":"Continue"}
+              ${icon("arrow-right")}
+            </button>
+
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  `;
+}
+
+function intakeNext() {
+  if (!ensureSession()) return;
+
+  if (state.intakeStep===0) {
+    state.intake.name =
+      document.getElementById("project-title").value.trim();
+
+    state.intake.description =
+      document.getElementById("project-description").value.trim();
+
+    if (!state.intake.name || state.intake.description.length<15) {
+      showError("intake-error",
+        "Enter a project name and a description of at least 15 characters.");
+      return;
+    }
+  }
+
+  if (state.intakeStep<2) {
+    state.intakeStep++;
+    render();
+    return;
+  }
+
+  const project = {
+    id: window.crypto?.randomUUID?.() || "project-"+Date.now(),
+    name: state.intake.name,
+    description: state.intake.description,
+    audience: state.intake.audience,
+    title: state.intake.name + ". Designed with intention.",
+    accent: "#45654f",
+    theme: "forma",
+    revision: 1,
+    updated: "Just created",
+    rules: []
+  };
+
+  state.projects.unshift(project);
+
+  if (!saveProjects()) {
+    toast("Project created in memory. Browser storage is unavailable.");
+  }
+
+  state.intakeStep=0;
+  state.intake={
+    name:"",
+    description:"",
+    audience:"Creative professionals"
+  };
+
+  go("/p/"+project.id);
+  toast("Blueprint approved. Your workspace is ready.");
+}
+
+/* =========================================================
+   WORKSPACE AND PERSISTENCE
+   ========================================================= */
+
+function statusMarkup() {
+  const local = {
+    saved: ["check-circle-2","Saved locally","good"],
+    saving: ["loader-circle","Saving locally…",""],
+    error: ["alert-circle","Local save failed","bad"],
+    unsaved: ["circle","Unsaved changes","warn"]
+  }[state.localStatus];
+
+  const cloud = {
+    synced: ["cloud","Synced (demo)","good"],
+    syncing: ["refresh-cw","Syncing…",""],
+    offline: ["cloud-off","Offline","warn"],
+    error: ["alert-circle","Sync failed","bad"],
+    conflict: ["git-compare","Revision conflict","warn"],
+    pending: ["cloud-upload","Pending sync","warn"]
+  }[state.cloudStatus];
+
+  return `
+    <span class="editor-status ${local[2]}">
+      ${icon(local[0])} ${local[1]}
+    </span>
+
+    <span class="editor-status ${cloud[2]}">
+      ${icon(cloud[0])} ${cloud[1]}
+    </span>
+  `;
+}
+
+function bannerMarkup() {
+  if (state.localStatus==="error") {
+    return `
+      <div class="editor-banner" role="alert">
+        Local saving failed. Your edits remain in memory
+        while this page is open.
+        <button class="btn btn-secondary btn-small"
+          data-action="retry-sync">
+          Retry save
+        </button>
+      </div>
+    `;
+  }
+
+  if (state.cloudStatus==="conflict") {
+    return `
+      <div class="editor-banner" role="alert">
+
+        <span>
+          <strong>Another device has updated this project.</strong>
+          Your pending edits are preserved in the prototype.
+          No remote changes have been overwritten.
+        </span>
+
+        <button class="btn btn-secondary btn-small"
+          data-action="conflict-recovery">
+          Review recovery
+        </button>
+
+      </div>
+    `;
+  }
+
+  if (state.cloudStatus==="error") {
+    return `
+      <div class="editor-banner" role="alert">
+
+        Your local edits are retained. Cloud synchronization
+        could not be completed.
+
+        <button class="btn btn-secondary btn-small"
+          data-action="retry-sync">
+          ${icon("refresh-cw")} Retry sync
+        </button>
+
+      </div>
+    `;
+  }
+
+  if (state.cloudStatus==="offline") {
+    return `
+      <div class="editor-banner" role="status">
+        Offline. Changes remain local to this prototype.
+        They have not synchronized.
+      </div>
+    `;
+  }
+
+  return "";
+}
+
+function editorSurface(project) {
+  if (state.mode==="Design") {
+    return `
+      <div class="canvas" id="editor-canvas">
+
+        <div class="canvas-meta">
+          ${escapeHTML(state.selectedPage.toUpperCase())}
+          / REV ${String(project.revision).padStart(3,"0")}
+        </div>
+
+        <div class="canvas-content">
+          ${artboards(project)}
+        </div>
+
+        ${canvasToolbar()}
+
+      </div>
+    `;
+  }
+
+  if (state.mode==="Blueprint") {
+    return `
+      <section class="editor-surface">
+        <div class="eyebrow">Approved structure</div>
+        <h2>Product blueprint</h2>
+
+        <p>${escapeHTML(project.description)}</p>
+
+        ${pageNames.map((name,i)=>`
+          <div class="blueprint-row">
+            <span class="label muted">0${i+1}</span>
+            ${icon("file")}
+            <strong>${name}</strong>
+            <button class="btn btn-ghost btn-small"
+              style="margin-left:auto"
+              data-action="page" data-value="${name}">
+              Open ${icon("arrow-up-right")}
+            </button>
+          </div>
+        `).join("")}
+      </section>
+    `;
+  }
+
+  if (state.mode==="Review") {
+    return `
+      <section class="editor-surface">
+
+        <div class="eyebrow">Decision review</div>
+        <h2>Design proposals</h2>
+
+        <p>
+          Compare the proposed change with your current
+          visual identity. Nothing is approved automatically.
+        </p>
+
+        ${state.proposal
+          ? proposalCard()
+          : `
+            <div class="empty-state">
+              ${icon("sparkles")}
+              <h3>No pending proposals.</h3>
+              <p>Generate a sample proposal to review.</p>
+              <button class="btn btn-primary"
+                data-action="generate-proposal">
+                Generate proposal
+              </button>
+            </div>
+          `
+        }
+
+      </section>
+    `;
+  }
+
+  return `
+    <section class="editor-surface">
+
+      <div class="eyebrow">Design governance</div>
+      <h2>Approved rules</h2>
+
+      <p>
+        Design decisions are recorded with their intended
+        scope in this prototype.
+      </p>
+
+      ${(project.rules||[]).length
+        ? project.rules.map(rule=>`
+          <div class="blueprint-row">
+
+            <span style="color:var(--success)">
+              ${icon("check-circle-2")}
+            </span>
+
+            <div style="flex:1">
+              <strong>${escapeHTML(rule.name)}</strong>
+              <p>${escapeHTML(rule.scope)}</p>
+            </div>
+
+            <span class="mono muted" style="font-size:12px">
+              ${escapeHTML(rule.value)}
+            </span>
+
+          </div>
+        `).join("")
+        : `
+          <div class="empty-state">
+            <h3>No approved decisions yet.</h3>
+            <p>Approve a proposal to record your first rule.</p>
+          </div>
+        `
+      }
+
+    </section>
+  `;
+}
+
+function workspace(project) {
+  return `
+    <main class="editor" id="main-content">
+
+      <header class="editor-header">
+
+        <div class="editor-name">
+
+          <a class="icon-btn" href="#/projects"
+            aria-label="Back to projects">
+            ${icon("arrow-left")}
+          </a>
+
+          <strong>${escapeHTML(project.name)}</strong>
+
+        </div>
+
+        <div class="editor-statuses"
+          id="editor-statuses" aria-live="polite">
+          ${statusMarkup()}
+        </div>
+
+        <div class="editor-actions">
+
+          <button class="icon-btn"
+            data-action="undo"
+            aria-label="Undo"
+            title="Undo (Ctrl Z)">
+            ${icon("undo-2")}
+          </button>
+
+          <button class="icon-btn"
+            data-action="redo"
+            aria-label="Redo"
+            title="Redo (Ctrl Shift Z)">
+            ${icon("redo-2")}
+          </button>
+
+          <button class="icon-btn"
+            data-action="command"
+            aria-label="Open command palette">
+            ${icon("command")}
+          </button>
+
+          <button class="icon-btn"
+            data-action="sign-out"
+            aria-label="Sign out">
+            ${icon("log-out")}
+          </button>
+
+        </div>
+
+      </header>
+
+      <nav class="editor-modes" aria-label="Workspace mode">
+
+        ${["Blueprint","Design","Review","Rules"].map(mode=>`
+          <button class="${state.mode===mode?"active":""}"
+            data-action="editor-mode"
+            data-value="${mode}">
+            ${mode}
+          </button>
+        `).join("")}
+
+      </nav>
+
+      <div id="editor-banner">
+        ${bannerMarkup()}
+      </div>
+
+      <div class="editor-body" id="editor-body">
+
+        <aside class="editor-left">
+
+          <div class="panel-heading">
+            Screens
+            ${icon("layers")}
+          </div>
+
+          ${pageNames.map(name=>`
+            <button class="layer
+              ${state.selectedPage===name?"selected":""}"
+              data-action="page"
+              data-value="${name}">
+              ${icon("file")} ${name}
+            </button>
+          `).join("")}
+
+          <div class="panel-divider"></div>
+
+          <div class="panel-heading">Layers</div>
+
+          <button class="layer"
+            data-action="editor-tool" data-value="frame">
+            ${icon("frame")} Main frame
+          </button>
+
+          <button class="layer layer-indent"
+            data-action="focus-headline">
+            ${icon("type")} Headline
+          </button>
+
+          <div class="layer layer-indent">
+            ${icon("image")} Image
+          </div>
+
+          <div class="layer layer-indent">
+            ${icon("square")} Primary action
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <div class="panel-heading">Decisions</div>
+
+          <button class="layer"
+            data-action="editor-mode" data-value="Rules">
+            ${icon("check-circle-2")}
+            ${(project.rules||[]).length} approved rules
+          </button>
+
+          <div class="resize-handle left"
+            data-resize="left" aria-hidden="true"></div>
+
+        </aside>
+
+        ${editorSurface(project)}
+
+        <aside class="editor-right">
+
+          <h3>Inspector</h3>
+
+          <div class="inspector-field">
+
+            <label class="field-label" for="headline-input">
+              Home headline
+            </label>
+
+            <textarea class="field" id="headline-input"
+              maxlength="120"
+              style="min-height:76px"
+            >${escapeHTML(project.title)}</textarea>
+
+            <button class="btn btn-secondary btn-small"
+              style="width:100%;margin-top:9px"
+              data-action="apply-headline">
+              Apply edit
+            </button>
+
+          </div>
+
+          <div class="inspector-field">
+
+            <div class="flex items-center justify-between gap-3">
+
+              <span class="field-label" style="margin:0">
+                Primary colour
+              </span>
+
+              <input type="color"
+                id="project-accent"
+                aria-label="Product primary colour"
+                value="${escapeHTML(project.accent)}"
+                style="width:40px;height:30px;border:0;
+                  background:none;cursor:pointer">
+
+            </div>
+
+          </div>
+
+          <div class="inspector-field">
+
+            <div class="inspector-title">
+              Design intelligence ${icon("sparkles")}
+            </div>
+
+            ${state.proposal
+              ? state.mode==="Review"
+                ? `<p class="muted" style="font-size:12px">
+                    Review the current proposal in the main panel.
+                  </p>`
+                : proposalCard()
+              : `
+                <p class="muted"
+                  style="font-size:12px;line-height:1.7">
+                  Explore a new design direction without
+                  altering approved work.
+                </p>
+
+                <button class="btn btn-accent btn-small"
+                  style="width:100%;margin-top:14px"
+                  data-action="generate-proposal">
+                  ${icon("sparkles")} Generate proposal
+                </button>
+              `
+            }
+
+          </div>
+
+          <div class="prototype-note">
+            Design edits and sync operations are simulated.
+          </div>
+
+          <div class="resize-handle right"
+            data-resize="right" aria-hidden="true"></div>
+
+        </aside>
+
+      </div>
+
+      <footer class="editor-footer">
+
+        <span>
+          REVISION ${String(project.revision).padStart(3,"0")}
+          · ${state.zoom}%
+        </span>
+
+        <div class="flex items-center gap-3">
+
+          <label for="scenario-select">Demo state:</label>
+
+          <select id="scenario-select">
+
+            ${[
+              ["normal","Connected"],
+              ["offline","Offline"],
+              ["error","Sync failure"],
+              ["conflict","Revision conflict"],
+              ["local-error","Local save failure"],
+              ["expired","Session expired"]
+            ].map(([value,label])=>`
+              <option value="${value}"
+                ${state.scenario===value?"selected":""}>
+                ${label}
+              </option>
+            `).join("")}
+
+          </select>
+
+        </div>
+
+      </footer>
+
+    </main>
+  `;
+}
+
+function refreshStatus() {
+  const status = document.getElementById("editor-statuses");
+  const banner = document.getElementById("editor-banner");
+
+  if (status) status.innerHTML=statusMarkup();
+  if (banner) banner.innerHTML=bannerMarkup();
+
+  refreshIcons();
+}
+
+function mutateProject(changes) {
+  if (!ensureSession()) return;
+
+  const project = currentProject();
+  if (!project) return;
+
+  state.history.push(JSON.stringify(project));
+  state.future=[];
+
+  Object.assign(project,changes);
+
+  project.revision++;
+  project.updated="Just edited";
+
+  simulateSave();
+  render();
+}
+
+function simulateSave() {
+  clearTimeout(syncTimer);
+
+  state.localStatus="saving";
+
+  if (state.scenario!=="conflict") {
+    state.cloudStatus="pending";
+  }
+
+  refreshStatus();
+
+  const projectId = state.currentId;
+  const sessionEmail = state.session?.email;
+
+  syncTimer=setTimeout(()=>{
+
+    if (
+      !authenticated() ||
+      state.session?.email!==sessionEmail ||
+      state.currentId!==projectId
+    ) return;
+
+    if (state.scenario==="local-error") {
+      state.localStatus="error";
+      state.cloudStatus="pending";
+      refreshStatus();
+      return;
+    }
+
+    const saved = saveProjects();
+
+    state.localStatus=saved?"saved":"error";
+
+    if (!saved) {
+      state.cloudStatus="pending";
+      refreshStatus();
+      return;
+    }
+
+    if (state.scenario==="offline") {
+      state.cloudStatus="offline";
+    } else if (state.scenario==="error") {
+      state.cloudStatus="error";
+    } else if (state.scenario==="conflict") {
+      state.cloudStatus="conflict";
+    } else {
+
+      state.cloudStatus="syncing";
+
+      syncTimer=setTimeout(()=>{
+
+        if (
+          !authenticated() ||
+          state.session?.email!==sessionEmail ||
+          state.currentId!==projectId
+        ) return;
+
+        state.cloudStatus="synced";
+        refreshStatus();
+
+      },600);
+    }
+
+    refreshStatus();
+
+  },300);
+}
+
+function undoRedo(redo=false) {
+  if (!ensureSession()) return;
+
+  const project=currentProject();
+  const source=redo?state.future:state.history;
+  const target=redo?state.history:state.future;
+
+  if (!project || !source.length) {
+    toast(redo?"Nothing to redo.":"Nothing to undo.");
+    return;
+  }
+
+  target.push(JSON.stringify(project));
+
+  const previous=JSON.parse(source.pop());
+  const revision=project.revision+1;
+
+  Object.assign(project,previous,{revision});
+
+  simulateSave();
+  render();
+}
+
+function setScenario(value) {
+  if (!ensureSession()) return;
+
+  state.scenario=value;
+
+  if (value==="expired") {
+    expireSession();
+    return;
+  }
+
+  simulateSave();
+}
+
+function generateProposal() {
+  if (!ensureSession()) return;
+
+  state.proposal={
+    name:"Primary action colour",
+    value:"#465C99"
+  };
+
+  render();
+
+  toast("Sample design proposal is ready for review.");
+}
+
+function approveProposal() {
+  if (!ensureSession() || !state.proposal) return;
+
+  const project=currentProject();
+  if (!project) return;
+
+  const scope=document.getElementById("editor-scope")?.value
+    ||"global";
+
+  if (scope==="page") {
+    toast(
+      "Page-scoped rules require the real Quil resolver. " +
+      "Only global colour changes are simulated here."
+    );
+    return;
+  }
+
+  const rules=[
+    ...(project.rules||[]),
+    {
+      name:state.proposal.name,
+      value:state.proposal.value,
+      scope:"Entire product"
+    }
+  ];
+
+  const accent=state.proposal.value;
+
+  state.proposal=null;
+
+  mutateProject({accent,rules});
+
+  animatePropagation();
+
+  toast("Global design decision approved.");
+}
+
+function animatePropagation() {
+  const boards=document.getElementById("artboards");
+
+  if (!boards) return;
+
+  boards.classList.remove("pulse-active");
+  void boards.offsetWidth;
+  boards.classList.add("pulse-active");
+
+  if (window.gsap && !reducedMotion.matches) {
+    gsap.fromTo(
+      boards.querySelectorAll(".frame-document"),
+      {boxShadow:"0 0 0 0 rgba(139,167,255,.4)"},
+      {
+        boxShadow:"0 0 0 7px rgba(139,167,255,0)",
+        duration:.85,
+        stagger:.16,
+        ease:"power2.out"
+      }
+    );
+  }
+}
+
+function approveDemo() {
+  state.demoAccent="#465C99";
+  state.demoApproved=true;
+
+  document.querySelectorAll(".frame-document").forEach(node=>{
+    node.style.setProperty("--project-accent",state.demoAccent);
+  });
+
+  const result=document.getElementById("demo-result");
+
+  if(result) {
+    result.textContent=
+      "Decision approved. All three screens updated.";
+    result.style.color="var(--success)";
+  }
+
+  animatePropagation();
+  toast("One decision. Three connected screens.");
+}
+
+function editorTool(value) {
+  state.selectedTool=value;
+
+  if (value==="zoom-in") {
+    state.zoom=Math.min(150,state.zoom+10);
+  } else if (value==="zoom-out") {
+    state.zoom=Math.max(50,state.zoom-10);
+  } else if(value==="text") {
+    document.getElementById("headline-input")?.focus();
+    return;
+  } else if(value==="frame") {
+    const index=pageNames.indexOf(state.selectedPage);
+    state.selectedPage=pageNames[(index+1)%pageNames.length];
+  }
+
+  render();
+
+  if(value==="hand") {
+    enableCanvasPan();
+  }
+}
+
+function enableCanvasPan() {
+  const canvas=document.getElementById("editor-canvas");
+
+  if(!canvas) return;
+
+  canvas.style.cursor="grab";
+
+  let drag=null;
+
+  canvas.addEventListener("pointerdown",event=>{
+    if(event.target.closest("button")) return;
+
+    drag={
+      x:event.clientX,
+      y:event.clientY,
+      left:canvas.scrollLeft,
+      top:canvas.scrollTop
+    };
+
+    canvas.setPointerCapture(event.pointerId);
+    canvas.style.cursor="grabbing";
+  });
+
+  canvas.addEventListener("pointermove",event=>{
+    if(!drag) return;
+
+    canvas.scrollLeft=drag.left-(event.clientX-drag.x);
+    canvas.scrollTop=drag.top-(event.clientY-drag.y);
+  });
+
+  const end=()=>{
+    drag=null;
+    canvas.style.cursor="grab";
+  };
+
+  canvas.addEventListener("pointerup",end);
+  canvas.addEventListener("pointercancel",end);
+}
+
+function setupResize() {
+  document.querySelectorAll("[data-resize]").forEach(handle=>{
+
+    let start=null;
+
+    handle.addEventListener("pointerdown",event=>{
+
+      const side=handle.dataset.resize;
+      const panel=handle.parentElement;
+
+      start={
+        x:event.clientX,
+        width:panel.getBoundingClientRect().width,
+        side
+      };
+
+      handle.setPointerCapture(event.pointerId);
+    });
+
+    handle.addEventListener("pointermove",event=>{
+
+      if(!start || innerWidth<1000) return;
+
+      const delta=event.clientX-start.x;
+
+      const width=Math.max(
+        150,
+        Math.min(360,start.width+
+          (start.side==="left"?delta:-delta))
+      );
+
+      document.getElementById("editor-body")
+        ?.style.setProperty("--"+start.side+"-width",width+"px");
+    });
+
+    const stop=()=>{start=null;};
+
+    handle.addEventListener("pointerup",stop);
+    handle.addEventListener("pointercancel",stop);
+
+  });
+}
+
+/* =========================================================
+   SETTINGS AND COMMAND PALETTE
+   ========================================================= */
+
+function settingsPage() {
+  return `
+    <div class="app-shell">
+
+      ${sidebar("settings")}
+
+      <main class="app-main" id="main-content">
+
+        ${appTop("Settings")}
+
+        <section class="dashboard">
+
+          <div class="dashboard-heading">
+
+            <div>
+              <div class="eyebrow">Personal workspace</div>
+              <h1>Settings.</h1>
+              <p>Manage your simulated account and session.</p>
+            </div>
+
+          </div>
+
+          <div class="inspector-field">
+
+            <div class="field-label">Account</div>
+
+            <div class="muted" style="font-size:14px">
+              ${escapeHTML(state.session.email)}
+            </div>
+
+          </div>
+
+          <div class="inspector-field">
+
+            <div class="field-label">Appearance</div>
+
+            <div class="muted" style="font-size:13px">
+              Deep Obsidian — dark studio
+            </div>
+
+          </div>
+
+          <div class="inspector-field">
+
+            <div class="field-label">Motion preference</div>
+
+            <div class="muted" style="font-size:13px">
+              ${reducedMotion.matches
+                ?"Reduced motion enabled"
+                :"Following system preferences"}
+            </div>
+
+          </div>
+
+          <div class="inspector-field">
+
+            <div class="field-label">Session</div>
+
+            <p class="muted" style="font-size:13px;margin-bottom:16px">
+              Sign out to close the authenticated application.
+              Your locally saved prototype projects are retained.
+            </p>
+
+            <button class="btn btn-secondary"
+              data-action="sign-out">
+              ${icon("log-out")} Sign out
+            </button>
+
+            <button class="btn btn-ghost"
+              data-action="expire-session">
+              Simulate session expiry
+            </button>
+
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  `;
+}
+
+function commandPalette() {
+  if(!authenticated()) return;
+
+  const commands=[
+    ["layout-grid","Go to projects","/projects"],
+    ["plus","Create project","/new"],
+    ["settings","Account settings","/settings"]
+  ];
+
+  if(route().startsWith("/p/")) {
+    commands.push(
+      ["undo-2","Undo edit","undo"],
+      ["redo-2","Redo edit","redo"],
+      ["sparkles","Generate proposal","generate-proposal"]
+    );
+  }
+
+  palette.innerHTML=`
+    <input class="field" id="command-search"
+      placeholder="Type a command..."
+      aria-label="Search commands"
+      autocomplete="off">
+
+    <div class="command-results" id="command-results">
+      ${commands.map(([symbol,label,value])=>`
+        <button class="command-result"
+          data-action="run-command"
+          data-value="${value}">
+          ${icon(symbol)} ${label}
+        </button>
+      `).join("")}
+    </div>
+
+    <div style="display:flex;justify-content:space-between;
+      margin-top:20px;font-size:11px;color:var(--muted)">
+      <span>Choose a command</span>
+      <span class="kbd">Esc</span>
+    </div>
+  `;
+
+  palette.showModal();
+  refreshIcons();
+
+  const search=document.getElementById("command-search");
+
+  search.focus();
+
+  search.addEventListener("input",()=>{
+
+    palette.querySelectorAll(".command-result").forEach(button=>{
+      button.hidden=!button.textContent.toLowerCase()
+        .includes(search.value.toLowerCase());
+    });
+
+  });
+
+  search.addEventListener("keydown",event=>{
+
+    if(event.key==="ArrowDown") {
+      event.preventDefault();
+      palette.querySelector(".command-result:not([hidden])")?.focus();
+    }
+
+    if(event.key==="Enter") {
+      palette.querySelector(".command-result:not([hidden])")?.click();
+    }
+
+  });
+
+  if(window.Motion?.animate && !reducedMotion.matches) {
+    Motion.animate(
+      palette,
+      {opacity:[0,1],scale:[.95,1]},
+      {type:"spring",stiffness:350,damping:30}
+    );
+  }
+}
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+
+function render() {
+  renderVersion++;
+
+  clearInterval(otpTimer);
+  observer?.disconnect();
+
+  const path=route();
+
+  if(state.restoring) {
+
+    app.innerHTML=`
+      <main class="restore-screen" id="main-content">
+        <div>
+          ${logo()}
+          <p>
+            <span class="spinner"></span>
+            Restoring your demo session…
+          </p>
+        </div>
+      </main>
+    `;
+
+    refreshIcons();
+    return;
+  }
+
+  if(isProtected(path) && !authenticated()) {
+
+    state.intended=safeDestination(path);
+
+    app.innerHTML="";
+    go("/sign-in",true);
+    return;
+  }
+
+  if(path==="/") {
+
+    app.innerHTML=landing();
+
+  } else if(path==="/sign-in" || path==="/sign-up") {
+
+    if(authenticated()) {
+      go("/projects",true);
+      return;
+    }
+
+    app.innerHTML=authPage(path==="/sign-up");
+
+  } else if(path==="/verify-email") {
+
+    if(authenticated()) {
+      go("/projects",true);
+      return;
+    }
+
+    if(!state.pendingEmail) {
+      go("/sign-in",true);
+      return;
+    }
+
+    app.innerHTML=otpPage();
+    setupOTP();
+
+  } else if(path==="/projects") {
+
+    app.innerHTML=dashboard();
+
+  } else if(path==="/new") {
+
+    app.innerHTML=intakePage();
+
+  } else if(path==="/settings") {
+
+    app.innerHTML=settingsPage();
+
+  } else if(path.startsWith("/p/")) {
+
+    const id=path.slice(3);
+
+    const project=state.projects.find(item=>item.id===id);
+
+    if(!project) {
+
+      app.innerHTML=`
+        <main class="restore-screen" id="main-content">
+          <div class="empty-state">
+
+            ${icon("folder-x")}
+            <h3>Project unavailable.</h3>
+
+            <p>
+              This project does not exist in your simulated account.
+            </p>
+
+            <a href="#/projects" class="btn btn-primary">
+              Back to projects
+            </a>
+
+          </div>
+        </main>
+      `;
+
+      refreshIcons();
+      return;
+    }
+
+    if(state.currentId!==id) {
+
+      clearTimeout(syncTimer);
+
+      state.currentId=id;
+      state.mode="Design";
+      state.selectedPage="Home";
+      state.zoom=100;
+      state.history=[];
+      state.future=[];
+      state.scenario="normal";
+      state.localStatus="saved";
+      state.cloudStatus="synced";
+      state.proposal=null;
+
+    }
+
+    app.innerHTML=workspace(project);
+
+    setupResize();
+
+    if(state.selectedTool==="hand") {
+      enableCanvasPan();
+    }
+
+  } else {
+    go("/",true);
+    return;
+  }
+
+  refreshIcons();
+  animateEntry();
+}
+
+/* =========================================================
+   EVENT DELEGATION
+   ========================================================= */
+
+document.addEventListener("click",event=>{
+
+  const scrollLink=event.target.closest("[data-scroll]");
+
+  if(scrollLink) {
+    event.preventDefault();
+
+    document.getElementById(scrollLink.dataset.scroll)
+      ?.scrollIntoView({
+        behavior:reducedMotion.matches?"instant":"smooth"
+      });
+
+    return;
+  }
+
+  const button=event.target.closest("[data-action]");
+
+  if(!button) {
+
+    if(state.menu && !event.target.closest(".context-menu")) {
+      state.menu=null;
+      refreshProjects();
+    }
+
+    return;
+  }
+
+  if(button.disabled) return;
+
+  const action=button.dataset.action;
+  const value=button.dataset.value;
+  const id=button.dataset.id;
+
+  switch(action) {
+
+    case "scroll":
+      document.getElementById(value)?.scrollIntoView({
+        behavior:reducedMotion.matches?"instant":"smooth"
+      });
+      break;
+
+    case "approve-demo":
+      approveDemo();
+      break;
+
+    case "reset-demo":
+      state.demoAccent="#45654f";
+      state.demoApproved=false;
+      render();
+      break;
+
+    case "demo-page":
+      state.demoPage=value;
+      render();
+      break;
+
+    case "demo-tool":
+      if(value==="zoom-in" || value==="zoom-out") {
+
+        const boards=document.getElementById("artboards");
+
+        const current=Number(boards.dataset.scale || 1);
+
+        const scale=Math.max(.75,Math.min(
+          1.2,current+(value==="zoom-in"?.1:-.1)
+        ));
+
+        boards.dataset.scale=scale;
+        boards.style.transform=`scale(${scale})`;
+
+      } else if(value==="frame" || value==="pointer") {
+
+        const index=pageNames.indexOf(state.demoPage);
+        state.demoPage=pageNames[(index+1)%pageNames.length];
+        render();
+
+      } else {
+
+        toast("Sign in to explore editing tools in the sample workspace.");
+
+      }
+      break;
+
+    case "request-otp":
+      requestOTP();
+      break;
+
+    case "verify-otp":
+      verifyOTP();
+      break;
+
+    case "resend-otp":
+      resendOTP();
+      break;
+
+    case "expire-otp":
+      state.otpDeadline=0;
+      state.resendAt=0;
+      showError("otp-error",
+        "The demo code has expired. Request a new one.");
+      break;
+
+    case "view":
+
+      state.view=value;
+
+      document.querySelectorAll("[data-action='view']")
+        .forEach(node=>{
+          const active=node.dataset.value===value;
+
+          node.classList.toggle("active",active);
+          node.setAttribute("aria-pressed",String(active));
+        });
+
+      refreshProjects(true);
+      break;
+
+    case "open-project":
+      if(ensureSession()) {
+        state.menu=null;
+        go("/p/"+id);
+      }
+      break;
+
+    case "project-menu":
+      state.menu=state.menu===id?null:id;
+      refreshProjects();
+
+      if(state.menu) {
+        document.querySelector(".context-menu button")?.focus();
+      }
+
+      break;
+
+    case "delete-project":
+      deleteProjectDialog(id);
+      break;
+
+    case "confirm-delete": {
+
+      if(!ensureSession()) return;
+
+      const previous=[...state.projects];
+
+      state.projects=state.projects.filter(p=>p.id!==id);
+
+      if(!saveProjects()) {
+        state.projects=previous;
+        toast("Deletion could not be saved.");
+        return;
+      }
+
+      state.menu=null;
+
+      modal.close();
+      refreshProjects();
+
+      toast("Project deleted from the simulated account.");
+      break;
+    }
+
+    case "rename-project":
+      renameProjectDialog(id);
+      break;
+
+    case "confirm-rename": {
+
+      if(!ensureSession()) return;
+
+      const project=state.projects.find(p=>p.id===id);
+      const name=document.getElementById("rename-input")?.value.trim();
+
+      if(!project || !name) return;
+
+      const previous=project.name;
+
+      project.name=name;
+
+      if(!saveProjects()) {
+        project.name=previous;
+        toast("Name could not be saved.");
+        return;
+      }
+
+      state.menu=null;
+      modal.close();
+      refreshProjects();
+      toast("Project renamed.");
+      break;
+    }
+
+    case "close-modal":
+      modal.close();
+      break;
+
+    case "clear-search":
+      state.search="";
+      document.getElementById("project-search").value="";
+      refreshProjects();
+      break;
+
+    case "simulate-project-error":
+      state.dashboardStatus="error";
+      refreshProjects();
+      break;
+
+    case "retry-projects":
+      retryProjects();
+      break;
+
+    case "intake-next":
+      intakeNext();
+      break;
+
+    case "intake-back":
+
+      if(state.intakeStep===0) {
+        go("/projects");
+      } else {
+        state.intakeStep--;
+        render();
+      }
+
+      break;
+
+    case "audience":
+      state.intake.audience=value;
+      render();
+      break;
+
+    case "editor-mode":
+      state.mode=value;
+      render();
+      break;
+
+    case "page":
+      state.selectedPage=value;
+      state.mode="Design";
+      render();
+      break;
+
+    case "apply-headline": {
+
+      const title=document.getElementById("headline-input")
+        ?.value.trim();
+
+      if(!title) {
+        toast("A headline cannot be empty.");
+        return;
+      }
+
+      mutateProject({title});
+      break;
+    }
+
+    case "focus-headline":
+      document.getElementById("headline-input")?.focus();
+      break;
+
+    case "generate-proposal":
+      generateProposal();
+      break;
+
+    case "approve-proposal":
+      approveProposal();
+      break;
+
+    case "reject-proposal":
+      state.proposal=null;
+      render();
+      toast("Proposal rejected. Approved design unchanged.");
+      break;
+
+    case "editor-tool":
+      editorTool(value);
+      break;
+
+    case "undo":
+      undoRedo();
+      break;
+
+    case "redo":
+      undoRedo(true);
+      break;
+
+    case "retry-sync":
+      simulateSave();
+      break;
+
+    case "conflict-recovery":
+
+      openModal(`
+        <h2>Preserve your work.</h2>
+
+        <p>
+          Another device has advanced the remote revision.
+          Your local pending changes have not been discarded.
+        </p>
+
+        <p style="margin-top:15px">
+          Automatic merge and remote replacement require
+          an approved production engine contract.
+          This prototype will not simulate a successful merge.
+        </p>
+
+        <div class="dialog-actions">
+          <button class="btn btn-secondary"
+            data-action="close-modal">
+            Keep pending changes
+          </button>
+        </div>
+      `);
+
+      break;
+
+    case "sign-out":
+
+      openModal(`
+        <h2>Leave your studio?</h2>
+
+        <p>
+          Signing out closes the current workspace.
+          Pending edits are retained locally if browser storage
+          is available. Simulated cloud synchronization stops.
+        </p>
+
+        <div class="dialog-actions">
+
+          <button class="btn btn-secondary"
+            data-action="close-modal">
+            Cancel
+          </button>
+
+          <button class="btn btn-primary"
+            data-action="confirm-sign-out">
+            Sign out
+          </button>
+
+        </div>
+      `);
+
+      break;
+
+    case "confirm-sign-out":
+
+      if(authenticated() && !saveProjects()) {
+        toast("Local storage is unavailable. Sign-out paused to protect edits.");
+        return;
+      }
+
+      state.session=null;
+      state.projects=[];
+      state.currentId=null;
+      state.intended="/projects";
+      state.history=[];
+      state.future=[];
+      state.proposal=null;
+
+      clearTimeout(syncTimer);
+
+      writeStorage("quil-demo-session",null);
+
+      modal.close();
+
+      if(palette.open) palette.close();
+
+      app.innerHTML="";
+      go("/sign-in",true);
+      toast("Signed out of the simulated session.");
+
+      break;
+
+    case "expire-session":
+      expireSession();
+      break;
+
+    case "command":
+      commandPalette();
+      break;
+
+    case "run-command":
+
+      palette.close();
+
+      if(value.startsWith("/")) {
+        go(value);
+      } else if(value==="undo") {
+        undoRedo();
+      } else if(value==="redo") {
+        undoRedo(true);
+      } else if(value==="generate-proposal") {
+        generateProposal();
+      }
+
+      break;
+  }
+
+});
+
+document.addEventListener("input",event=>{
+
+  if(event.target.id==="project-search") {
+    state.search=event.target.value;
+    refreshProjects();
+  }
+
+});
+
+document.addEventListener("change",event=>{
+
+  if(event.target.id==="scenario-select") {
+    setScenario(event.target.value);
+  }
+
+  if(event.target.id==="project-accent") {
+
+    if(/^#[0-9a-f]{6}$/i.test(event.target.value)) {
+      mutateProject({accent:event.target.value});
+    }
+
+  }
+
+});
+
+document.addEventListener("keydown",event=>{
+
+  if(event.key==="Escape" && state.menu) {
+    state.menu=null;
+    refreshProjects();
+  }
+
+  if(event.key==="Enter" && event.target.id==="email") {
+    requestOTP();
+  }
+
+  if(
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase()==="k" &&
+    authenticated()
+  ) {
+
+    event.preventDefault();
+
+    if(palette.open) {
+      palette.close();
+    } else {
+      commandPalette();
+    }
+
+  }
+
+  if(
+    !route().startsWith("/p/") ||
+    event.target.matches("input,textarea,select") ||
+    modal.open ||
+    palette.open
+  ) return;
+
+  if(
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase()==="z"
+  ) {
+
+    event.preventDefault();
+    undoRedo(event.shiftKey);
+  }
+
+  if(event.key.toLowerCase()==="v") {
+    editorTool("pointer");
+  }
+
+  if(event.key.toLowerCase()==="h") {
+    editorTool("hand");
+  }
+
+});
+
+/* =========================================================
+   APPLICATION LIFECYCLE
+   ========================================================= */
+
+window.addEventListener("hashchange",()=>{
+
+  state.menu=null;
+
+  if(modal.open) modal.close();
+  if(palette.open) palette.close();
+
+  window.scrollTo(0,0);
+
+  render();
+
+});
+
+window.addEventListener("pagehide",()=>{
+
+  if(
+    authenticated() &&
+    state.scenario!=="local-error"
+  ) {
+    saveProjects();
+  }
+
+});
+
+window.addEventListener("offline",()=>{
+
+  if(authenticated() && route().startsWith("/p/")) {
+    state.scenario="offline";
+    simulateSave();
+  }
+
+});
+
+window.addEventListener("online",()=>{
+
+  if(
+    authenticated() &&
+    route().startsWith("/p/") &&
+    state.scenario==="offline"
+  ) {
+
+    toast("Connection restored. Select Connected to retry the simulation.");
+
+  }
+
+});
+
+setInterval(()=>{
+
+  if(state.session && !authenticated()) {
+    expireSession();
+  }
+
+},1000);
+
+render();
+
+setTimeout(()=>{
+
+  if(authenticated()) {
+    loadProjects();
+  } else {
+    state.session=null;
+    state.projects=[];
+  }
+
+  state.restoring=false;
+
+  render();
+
+},300);
+
+});
+
+</script>
+
+</body>
+</html>
