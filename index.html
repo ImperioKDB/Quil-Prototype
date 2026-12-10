@@ -3103,7 +3103,117 @@ dialog p {
   }
 }
 
+
+/* Signature hero: exploded decision architecture. Scoped to the marketing homepage. */
+.marketing-content .hero.architecture-hero {
+  padding-top: clamp(28px, 4.6vw, 70px);
+  padding-bottom: clamp(30px, 4vw, 60px);
+  background: none;
+  scroll-margin-top: 76px;
+}
+.marketing-content .architecture-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  align-items: center;
+  column-gap: clamp(22px, 3.4vw, 54px);
+  position: relative;
+}
+.marketing-content .architecture-copy { position: relative; min-width: 0; z-index: 1; }
+.marketing-content .hero h1.architecture-title {
+  font-family: var(--display);
+  font-size: clamp(45px, 5.2vw, 82px);
+  color: var(--porcelain);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.062em;
+  margin: 0 0 24px;
+}
+.marketing-content .architecture-title-line { display: block; color: inherit; }
+.marketing-content .architecture-title-line > span { display: block; color: inherit; }
+.marketing-content .architecture-title-line > em {
+  display: block; color: #C4D2FF;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400; font-style: italic;
+  letter-spacing: -.035em; line-height: 1.04;
+}
+.marketing-content .architecture-description {
+  color: #C4C9D3; font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.65; max-width: 440px; margin: 0 0 28px;
+}
+.marketing-content .architecture-actions { gap: 12px; }
+.marketing-content .architecture-actions .btn-primary {
+  background: #C4D2FF; color: #090B0F; min-height: 48px;
+}
+.marketing-content .architecture-actions .btn-primary:hover { background: #DDE5FF; }
+.marketing-content .architecture-actions .btn-secondary { min-height: 48px; }
+.marketing-content .architecture-art {
+  position: relative; min-width: 0; aspect-ratio: 640/530;
+  display: grid; place-items: center; isolation: isolate;
+  pointer-events: none;
+}
+.marketing-content .architecture-art::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 50% 48%, #18243B 0%, #10151F 40%, transparent 73%);
+}
+.marketing-content .architecture-sculpture { width: 100%; height: auto; display: block; overflow: visible; }
+.marketing-content .architecture-photo-band { padding-top: 0; padding-bottom: 12px; }
+.marketing-content .architecture-photography .hero-photo { height: clamp(250px, 28vw, 390px); }
+.marketing-content .architecture-layer, .marketing-content .architecture-key { transform-box: fill-box; transform-origin: center; }
+.marketing-content .architecture-guides { opacity: .85; }
+@keyframes quil-architecture-plate {
+  from { transform: translateY(var(--arrival, 42px)); opacity: .12; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes quil-architecture-core {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes quil-architecture-key {
+  from { translate: 0 -30px; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+@media(prefers-reduced-motion: no-preference) {
+  .marketing-content .architecture-title-line > * { animation: quil-line-arrival .72s var(--ease) backwards; }
+  .marketing-content .architecture-title-line:nth-child(2) > * { animation-delay: .13s; }
+  .marketing-content .architecture-title-line:nth-child(3) > * { animation-delay: .28s; }
+  .marketing-content .architecture-description { animation: quil-copy-arrival .6s var(--ease) .32s backwards; }
+  .marketing-content .architecture-actions { animation: quil-copy-arrival .55s var(--ease) .44s backwards; }
+  .marketing-content .architecture-layer { animation: quil-architecture-plate .85s var(--ease) backwards; }
+  .marketing-content .architecture-layer-1 { --arrival: 34px; animation-delay: .06s; }
+  .marketing-content .architecture-layer-2 { --arrival: -12px; animation-delay: .24s; }
+  .marketing-content .architecture-layer-3 { --arrival: -48px; animation-delay: .42s; }
+  .marketing-content .architecture-core { animation: quil-architecture-core .7s ease .48s backwards; }
+  .marketing-content .architecture-core-upper { animation-delay: .62s; }
+  .marketing-content .architecture-guides { animation: quil-architecture-core .7s ease .32s backwards; }
+  .marketing-content .architecture-key { animation: quil-architecture-key .8s var(--ease) .66s backwards; }
+}
+@media(max-width: 1100px) and (min-width: 901px) {
+  .marketing-content .hero h1.architecture-title { font-size: clamp(45px,5.1vw,61px); }
+}
+@media(max-width: 900px) {
+  .marketing-content .architecture-composition { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .marketing-content .hero h1.architecture-title { font-size: clamp(48px,8.6vw,76px); }
+  .marketing-content .architecture-description { max-width: 520px; }
+  .marketing-content .architecture-art { max-width: 580px; width: 100%; margin-inline: auto; }
+}
+@media(max-width: 650px) {
+  .marketing-content .hero.architecture-hero { padding-top: 32px; padding-bottom: 20px; }
+  .marketing-content .architecture-composition { gap: 8px; }
+  .marketing-content .hero h1.architecture-title { font-size: clamp(38px,10.6vw,64px); margin-bottom: 17px; }
+  .marketing-content .architecture-description { margin-bottom: 20px; }
+  .marketing-content .architecture-actions { gap: 8px; }
+  .marketing-content .architecture-actions .btn { min-height: 44px; }
+  .marketing-content .architecture-photography .hero-photo-main { height: clamp(200px,62vw,330px); }
+  .marketing-content .architecture-photography .hero-photo-detail { height: clamp(210px,76vw,370px); }
+}
+@media(prefers-reduced-motion: reduce) {
+  .marketing-content .architecture-hero *, .marketing-content .architecture-hero *::before {
+    animation: none !important; transition: none !important;
+  }
+}
+
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -3667,84 +3777,123 @@ function landing() {
 
     <main id="main-content" class="marketing-content">
 
-      <section class="hero container">
-        <div class="concept-art concept-hero" aria-hidden="true">
-          <svg viewBox="0 0 740 500" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <section class="hero container architecture-hero" id="product">
+        <div class="architecture-composition">
+          <div class="architecture-copy">
+            <h1 class="architecture-title">
+              <span class="architecture-title-line"><span>Design that</span></span>
+              <span class="architecture-title-line"><em>grows with</em></span>
+              <span class="architecture-title-line"><span>your product.</span></span>
+            </h1>
+            <p class="architecture-description">Turn your product brief into structured interfaces. Approve design decisions and carry them across the pages they belong to.</p>
+            <div class="hero-actions architecture-actions">
+              <a href="#/sign-up" class="btn btn-primary magnetic">Start designing ${icon("arrow-up-right")}</a>
+              <button class="btn btn-secondary" data-action="scroll" data-value="workflow">${icon("play")} See how it works</button>
+            </div>
+          </div>
+          <div class="architecture-art" aria-hidden="true">
+          <svg class="architecture-sculpture" viewBox="0 0 640 530" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
-              <linearGradient id="quil-trace-fade" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#8BA7FF" stop-opacity="0"/>
-                <stop offset=".48" stop-color="#8BA7FF" stop-opacity=".48"/>
-                <stop offset="1" stop-color="#8BA7FF" stop-opacity=".9"/>
-              </linearGradient>
-              <pattern id="quil-grid-art" width="36" height="36" patternUnits="userSpaceOnUse">
-                <path d="M36 0H0V36" fill="none" stroke="#8BA7FF" stroke-opacity=".095" stroke-width="1"/>
-              </pattern>
+              <radialGradient id="qa-halo"><stop stop-color="#8BA7FF" stop-opacity=".23"/><stop offset=".55" stop-color="#5069BA" stop-opacity=".09"/><stop offset="1" stop-color="#5069BA" stop-opacity="0"/></radialGradient>
+              <radialGradient id="qa-ground"><stop stop-color="#000" stop-opacity=".65"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+              <linearGradient id="qa-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E3EAFF"/><stop offset=".28" stop-color="#9DB4F9"/><stop offset=".58" stop-color="#526AA8"/><stop offset="1" stop-color="#26375F"/></linearGradient>
+              <linearGradient id="qa-middle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#97B0FF"/><stop offset=".35" stop-color="#4F69AC"/><stop offset="1" stop-color="#233458"/></linearGradient>
+              <linearGradient id="qa-base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#536EA8"/><stop offset=".5" stop-color="#30446E"/><stop offset="1" stop-color="#141D30"/></linearGradient>
+              <linearGradient id="qa-edge-top" x1="0" x2="1" y1="0" y2=".3"><stop stop-color="#304671"/><stop offset=".58" stop-color="#5D78C0"/><stop offset="1" stop-color="#1E2A48"/></linearGradient>
+              <linearGradient id="qa-edge-mid" x1="0" x2="1" y1="0" y2=".3"><stop stop-color="#233453"/><stop offset=".58" stop-color="#3B548C"/><stop offset="1" stop-color="#19243E"/></linearGradient>
+              <linearGradient id="qa-edge-base" x1="0" x2="1" y1="0" y2=".3"><stop stop-color="#1B2946"/><stop offset=".58" stop-color="#34476C"/><stop offset="1" stop-color="#121B2D"/></linearGradient>
+              <linearGradient id="qa-core" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5B79D0" stop-opacity=".15"/><stop offset=".5" stop-color="#DDE5FF" stop-opacity=".85"/><stop offset="1" stop-color="#8BA7FF" stop-opacity=".15"/></linearGradient>
             </defs>
-            <rect x="120" y="36" width="620" height="424" fill="url(#quil-grid-art)"/>
-            <g fill="none" stroke="url(#quil-trace-fade)" stroke-width="1.15" stroke-linejoin="round">
-              <path class="trace-draw" pathLength="1" d="M5 280H168L230 218H350L410 158H574L624 108H740"/>
-              <path class="trace-draw trace-delay" pathLength="1" d="M350 218V284L400 334H564L614 384H740"/>
-              <path class="trace-draw trace-delay" pathLength="1" d="M410 158V82L452 40H740"/>
-              <path class="trace-draw" pathLength="1" d="M180 408H292L338 362V308"/>
-              <path class="trace-draw trace-delay" pathLength="1" d="M564 334V270L604 230H740"/>
-              <path d="M474 75H662L704 117V258L672 290H474Z" stroke-opacity=".46"/>
-              <path d="M498 97H650L682 129V244L660 266H498Z" stroke-opacity=".28"/>
-              <path d="M514 118H624M514 132H590M514 246H646" stroke-opacity=".45"/>
-              <path d="M620 150h36v36h-36zM527 170h54v43h-54zM585 184h35" stroke-opacity=".7"/>
-              <path d="M548 364h112v77H548zM564 380h79M564 398h56M564 416h68" stroke-opacity=".48"/>
-              <path d="M370 28V48M360 38H380M718 454V474M708 464H728M246 102V122M236 112H256" stroke-opacity=".65"/>
+            <ellipse cx="320" cy="252" rx="315" ry="259" fill="url(#qa-halo)"/>
+            <ellipse cx="326" cy="475" rx="270" ry="45" fill="url(#qa-ground)"/>
+            <g fill="none" stroke="#8BA7FF" stroke-opacity=".12">
+              <ellipse cx="320" cy="463" rx="246" ry="42"/>
+              <ellipse cx="320" cy="463" rx="197" ry="33"/>
+              <path d="M75 463H565M320 421V505"/>
             </g>
-            <g class="trace-nodes" fill="#141820" stroke="#8BA7FF" stroke-width="1.4">
-              <circle cx="230" cy="218" r="4"/><circle cx="350" cy="218" r="5"/><circle cx="410" cy="158" r="5"/>
-              <circle cx="574" cy="158" r="4"/><circle cx="564" cy="334" r="5"/><circle cx="604" cy="230" r="4"/>
-              <rect x="449" y="37" width="6" height="6" transform="rotate(45 452 40)"/>
+            <g class="architecture-guides" fill="none" stroke="#8BA7FF" stroke-opacity=".32" stroke-width="1" stroke-dasharray="3 7">
+              <path d="M105 153V355M550 137V339M390 257V459M254 35V237"/>
+              <path d="M322 100V383"/>
             </g>
-            <g class="signal-markers" fill="#8BA7FF">
-              <circle cx="350" cy="218" r="2.3"/><circle cx="410" cy="158" r="2.3"/><circle cx="564" cy="334" r="2.3"/>
+            <g class="architecture-layer architecture-layer-1">
+  <g transform="translate(0 186)">
+    <g transform="translate(0 17)">
+      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" transform="matrix(1 .32 -.74 .48 254 35)" fill="url(#qa-edge-base)" fill-rule="evenodd" stroke="#647EBD" stroke-width="1.2"/>
+    </g>
+    <path d="M69 155L389 257L574 137V154L389 274L69 172Z" fill="url(#qa-edge-base)" stroke="#7389C8" stroke-opacity=".55" stroke-width="1"/>
+    <g transform="matrix(1 .32 -.74 .48 254 35)">
+      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" fill="url(#qa-base)" fill-rule="evenodd" stroke="#C4D2FF" stroke-opacity=".56" stroke-width="1.4"/>
+      <rect x="12" y="12" width="296" height="226" rx="12" fill="none" stroke="#DDE5FF" stroke-opacity=".27"/>
+      <rect x="108" y="75" width="104" height="100" rx="21" fill="none" stroke="#BFCFFF" stroke-opacity=".48" stroke-width="1.2"/>
+      <path d="M130 83H190Q204 83 204 97V153" stroke="#EFF4FF" stroke-opacity=".8" stroke-width="2" fill="none"/>
+      <g fill="none" stroke="#8BA7FF" stroke-opacity=".52"><path d="M30 45H95V110H30Z M225 45H288V110H225Z M30 140H95V205H30Z M225 140H288V205H225Z"/><path d="M42 61H83M42 74H72M237 61H276M42 155H83M237 155H276"/></g>
+      <g fill="#B7CAFF"><circle cx="22" cy="22" r="2.6"/><circle cx="298" cy="22" r="2.6"/><circle cx="22" cy="228" r="2.6"/><circle cx="298" cy="228" r="2.6"/></g>
+    </g>
+  </g>
+</g>
+            <g class="architecture-core">
+              <path d="M322 190L366 204V295L322 281Z" fill="url(#qa-core)" opacity=".46"/>
+              <path d="M322 190L279 211V302L322 281Z" fill="#8BA7FF" opacity=".13"/>
+              <path d="M322 190L366 204L323 225L279 211Z" fill="#C4D2FF" opacity=".56"/>
+              <path d="M322 190V281M366 204V295M279 211V302" fill="none" stroke="#B4C5FF" stroke-opacity=".55"/>
+            </g>
+            <g class="architecture-layer architecture-layer-2">
+  <g transform="translate(0 93)">
+    <g transform="translate(0 17)">
+      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" transform="matrix(1 .32 -.74 .48 254 35)" fill="url(#qa-edge-mid)" fill-rule="evenodd" stroke="#647EBD" stroke-width="1.2"/>
+    </g>
+    <path d="M69 155L389 257L574 137V154L389 274L69 172Z" fill="url(#qa-edge-mid)" stroke="#7389C8" stroke-opacity=".55" stroke-width="1"/>
+    <g transform="matrix(1 .32 -.74 .48 254 35)">
+      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" fill="url(#qa-middle)" fill-rule="evenodd" stroke="#C4D2FF" stroke-opacity=".56" stroke-width="1.4"/>
+      <rect x="12" y="12" width="296" height="226" rx="12" fill="none" stroke="#DDE5FF" stroke-opacity=".27"/>
+      <rect x="108" y="75" width="104" height="100" rx="21" fill="none" stroke="#BFCFFF" stroke-opacity=".48" stroke-width="1.2"/>
+      <path d="M130 83H190Q204 83 204 97V153" stroke="#EFF4FF" stroke-opacity=".8" stroke-width="2" fill="none"/>
+      <g fill="none" stroke="#DDE5FF" stroke-opacity=".56"><path d="M30 60H84L101 77V124H30Z M220 126H289V190H220Z M40 182H95M40 194H76M232 142H278M232 155H266"/><path d="M84 60H160V75M212 125H255V94H290M108 126H84V182"/></g><g fill="#C4D2FF" opacity=".76"><circle cx="84" cy="60" r="3.2"/><circle cx="255" cy="94" r="3.2"/><circle cx="84" cy="182" r="3.2"/></g>
+      <g fill="#B7CAFF"><circle cx="22" cy="22" r="2.6"/><circle cx="298" cy="22" r="2.6"/><circle cx="22" cy="228" r="2.6"/><circle cx="298" cy="228" r="2.6"/></g>
+    </g>
+  </g>
+</g>
+            <g class="architecture-core architecture-core-upper">
+              <path d="M322 97L366 111V202L322 188Z" fill="url(#qa-core)" opacity=".57"/>
+              <path d="M322 97L279 118V209L322 188Z" fill="#8BA7FF" opacity=".17"/>
+              <path d="M322 97L366 111L323 132L279 118Z" fill="#C4D2FF" opacity=".65"/>
+              <path d="M322 97V188M366 111V202M279 118V209" fill="none" stroke="#B4C5FF" stroke-opacity=".65"/>
+            </g>
+            <g class="architecture-layer architecture-layer-3">
+  <g transform="translate(0 0)">
+    <g transform="translate(0 17)">
+      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" transform="matrix(1 .32 -.74 .48 254 35)" fill="url(#qa-edge-top)" fill-rule="evenodd" stroke="#647EBD" stroke-width="1.2"/>
+    </g>
+    <path d="M69 155L389 257L574 137V154L389 274L69 172Z" fill="url(#qa-edge-top)" stroke="#7389C8" stroke-opacity=".55" stroke-width="1"/>
+    <g transform="matrix(1 .32 -.74 .48 254 35)">
+      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" fill="url(#qa-top)" fill-rule="evenodd" stroke="#C4D2FF" stroke-opacity=".85" stroke-width="1.4"/>
+      <rect x="12" y="12" width="296" height="226" rx="12" fill="none" stroke="#DDE5FF" stroke-opacity=".27"/>
+      <rect x="108" y="75" width="104" height="100" rx="21" fill="none" stroke="#BFCFFF" stroke-opacity=".48" stroke-width="1.2"/>
+      <path d="M130 83H190Q204 83 204 97V153" stroke="#EFF4FF" stroke-opacity=".8" stroke-width="2" fill="none"/>
+      <g fill="none" stroke="#E5EBFF" stroke-opacity=".66"><path d="M34 48H94V98H34Z M226 150H286V202H226Z"/><path d="M42 61H84M42 73H72M234 165H278M234 177H263"/><path d="M94 73H124M196 176H226M160 46V75M160 175V207"/></g><path d="M34 157H89M34 170H77M231 53H287M231 66H269" fill="none" stroke="#E7EDFF" stroke-opacity=".38"/>
+      <g fill="#B7CAFF"><circle cx="22" cy="22" r="2.6"/><circle cx="298" cy="22" r="2.6"/><circle cx="22" cy="228" r="2.6"/><circle cx="298" cy="228" r="2.6"/></g>
+    </g>
+  </g>
+</g>
+            <g class="architecture-key" transform="translate(322 103)">
+              <path d="M0 -20L36 -8L0 9L-36 -3Z" fill="#E0E8FF" stroke="#F0F4FF" stroke-width="1.2"/>
+              <path d="M-36 -3L0 9V24L-36 12Z" fill="#5775C8" stroke="#AFC3FF" stroke-width=".8"/>
+              <path d="M0 9L36 -8V7L0 24Z" fill="#8BA7FF" stroke="#C4D2FF" stroke-width=".8"/>
+              <path d="M-11 -5L-1 0L13 -8" stroke="#344B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </g>
           </svg>
         </div>
-
-        <div class="hero-head">
-
-          <h1 class="kinetic-title">
-            <span class="kinetic-phrase">
-              <span class="kinetic-line"><span>Design with</span></span>
-              <span class="kinetic-line"><span>intention.</span></span>
-            </span>
-            <span class="kinetic-phrase kinetic-phrase-next">
-              <span class="kinetic-line"><span>Build without</span></span>
-              <span class="kinetic-line"><span>compromise.</span></span>
-            </span>
-          </h1>
-
-          <div class="hero-copy kinetic-copy">
-            <p>
-              Turn a product idea into a structured design. Review each decision, approve the changes you want and keep your interfaces consistent as your product grows.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#/sign-up"
-                class="btn btn-primary magnetic">
-                Start designing ${icon("arrow-up-right")}
-              </a>
-
-              <button class="btn btn-secondary"
-                data-action="scroll" data-value="workflow">
-                ${icon("play")} See how it works
-              </button>
-            </div>
-
-          </div>
         </div>
+      </section>
 
+      <div class="container architecture-photo-band reveal">
         <!-- Photography: Christina Morillo (Pexels 1181472), Mizuno K (Pexels 12899161). -->
-        <div class="hero-photography kinetic-photos" id="product">
+        <div class="hero-photography architecture-photography">
           <figure class="hero-photo hero-photo-main">
             <img src="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280"
               srcset="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w"
               sizes="(max-width: 650px) 100vw, 68vw"
-              alt="Two women working together on a computer project in an office" width="1280" height="800" decoding="async" fetchpriority="high">
+              alt="Two women working together on a computer project in an office" width="1280" height="800" decoding="async" loading="lazy">
           </figure>
           <figure class="hero-photo hero-photo-detail">
             <img src="https://images.pexels.com/photos/12899161/pexels-photo-12899161.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640"
@@ -3754,7 +3903,7 @@ function landing() {
           </figure>
         </div>
 
-      </section>
+      </div>
 
       <section class="principle container reveal">
         <div class="concept-art concept-principle" aria-hidden="true">
