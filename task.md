@@ -1,27 +1,35 @@
-# Quil Prototype
+# Quil Prototype — Homepage Refinement
 
 ## Objective
-Develop and evaluate a premium frontend for Quil.
+Refine the original prototype preferred by the collaborator. Work in the prototype repository, not EO7dev/Quil. Follow the Premium Engineering Standard: visual precision, purposeful motion, accessibility, responsiveness, performance and restraint.
+
+## Working agreement
+- Implement requested changes directly on the active branch, rather than handing off code for manual editing.
+- Keep this file current with completed work, outstanding tasks and actual verification evidence.
+- Use PR #1 for review. Do not merge or deploy unapproved changes.
+- Preserve the four original brand colours, logo, routes, simulated application functionality and approved soft-blue design continuity section.
 
 ## Progress
-- [x] Initial design prototype
-- [ ] GitHub Pages deployment
-- [ ] Desktop and mobile visual audit
-- [ ] Typography refinement
-- [ ] Colour hierarchy refinement
-- [ ] Animation refinement
-- [ ] Workspace reconstruction
-- [ ] Design approval
-- [ ] Production React integration
+- [x] Original prototype and GitHub Pages baseline.
+- [x] Select original prototype over V2 as the refinement target.
+- [x] Homepage typography: Bricolage Grotesque, Archivo and IBM Plex Mono.
+- [x] Remove redundant decorative microcopy and homepage workspace demo.
+- [x] Add responsive real photography; replace the original images to improve representation.
+- [x] Refine design continuity surface to #C4D2FF with verified text contrast.
+- [x] Rewrite How Quil works around one coherent three-step example.
+- [ ] Replace static headline size/colour hierarchy with staged motion.
+- [ ] Add quiet conceptual tech art expressing the product's design-decision system.
+- [ ] Verify desktop and mobile rendering, photo loading and reduced-motion behavior.
+- [ ] Final collaborator review and approval.
+- [ ] React integration in the application repo, only after approval.
 
-## Design status
-V1 — Not approved.
-Current visual quality does not satisfy the Premium Engineering Standard.
+## Current iteration acceptance
+- Hero phrases have equal solid colour, size and weight; staggered motion directs attention.
+- Conceptual linework stays behind content, is decorative and noninteractive, and does not compromise readability.
+- Use lightweight inline SVG and CSS; no new dependencies, continuous animation loops or heavy canvas/WebGL.
+- Reduced-motion users see complete, static content.
+- Preserve approved photographs, workflow wording, soft-blue section, CTAs and section anchors.
+- Test what can be verified; distinguish source checks from runtime/visual checks.
 
 ## Constraints
-- Preserve Quil's four original brand colours.
-- Preserve existing operational functionality.
-- Authentication and persistence are simulated.
-- No production credentials.
-- No backend modifications.
-- No production integration before design approval.
+Authentication and persistence are simulated. No real credentials, backend modifications or production integration. Visual approval of the current iteration is outstanding.
