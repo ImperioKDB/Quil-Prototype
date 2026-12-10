@@ -2947,6 +2947,50 @@ dialog p {
   .marketing-content .diagram-screen span { font-size: 12px; overflow-wrap: anywhere; }
 }
 
+
+/* Public homepage: hierarchy through scale, weight and spacing, not faded display text. */
+.marketing-content .hero h1 { color: var(--porcelain); font-size: clamp(42px, 6vw, 94px); font-weight: 700; letter-spacing: -.062em; }
+.marketing-content .hero h1 .hero-title-primary,
+.marketing-content .hero h1 .hero-title-secondary { display: block; color: var(--porcelain); opacity: 1; }
+.marketing-content .hero h1 .hero-title-secondary { margin-top: .22em; font-size: .80em; font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
+.marketing-content .principle h2 { color: var(--porcelain); font-weight: 650; max-width: 900px; }
+.marketing-content .final-cta h2 .closing-emphasis { color: var(--porcelain); font-size: .82em; font-weight: 500; letter-spacing: -.04em; }
+.marketing-content .hero-copy p, .marketing-content .principle p,
+.marketing-content .section-header p, .marketing-content .workflow-item p,
+.marketing-content .final-cta p { color: #C4C9D3; }
+.marketing-content .hero-photo-main img { object-position: 50% 48%; }
+.marketing-content .hero-photo-detail img { object-position: 50% 45%; }
+.marketing-content .workflow-steps { list-style: none; padding: 0; margin: 0; }
+.marketing-content .workflow-steps .workflow-item { display: flex; flex-direction: column; gap: 18px; padding-top: 32px; padding-bottom: 32px; }
+.marketing-content .step-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.marketing-content .step-number { color: var(--accent); font-family: var(--display); font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -.045em; }
+.marketing-content .workflow-steps h3 { color: var(--porcelain); font-weight: 650; font-size: clamp(25px, 2.2vw, 32px); line-height: 1.15; }
+.marketing-content .workflow-steps p { margin: 0; line-height: 1.65; }
+.marketing-content .workflow-example { margin-top: auto; min-height: 200px; padding: 20px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--graphite); }
+.marketing-content .example-label { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--porcelain); margin-bottom: 16px; }
+.marketing-content .example-label i, .marketing-content .example-label svg { color: var(--accent); }
+.marketing-content .workflow-example blockquote { margin: 0; font-size: 16px; line-height: 1.6; color: var(--porcelain); border-left: 2px solid var(--accent); padding-left: 14px; }
+.marketing-content .example-pages { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.marketing-content .example-pages > div { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 14px; padding: 12px 8px; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--porcelain); }
+.marketing-content .example-pages svg { flex-shrink: 0; width: 15px; height: 15px; color: var(--accent); }
+.marketing-content .example-decision { display: flex; align-items: center; gap: 12px; color: var(--porcelain); font-size: 15px; }
+.marketing-content .example-swatch { background: var(--accent); flex: 0 0 34px; height: 34px; border-radius: 5px; }
+.marketing-content .example-decision strong, .marketing-content .example-decision div > span { display: block; }
+.marketing-content .example-decision div > span { margin-top: 5px; font-size: 14px; color: #C4C9D3; }
+.marketing-content .example-result { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line-strong); color: #C4C9D3; font-size: 14px; line-height: 1.5; }
+@media(max-width: 900px) {
+  .marketing-content .hero h1 { font-size: clamp(46px,8.8vw,82px); }
+  .marketing-content .step-heading { flex-direction: row; align-items: center; gap: 18px; }
+  .marketing-content .workflow-steps .workflow-item { padding: 28px 0; }
+  .marketing-content .workflow-example { min-height: 0; }
+}
+@media(max-width: 650px) {
+  .marketing-content .hero h1 { font-size: clamp(36px,10.5vw,68px); }
+  .marketing-content .hero h1 .hero-title-secondary { font-size: .86em; }
+  .marketing-content .step-number { font-size: 32px; }
+  .marketing-content .workflow-example { padding: 16px; }
+}
+
 </style>
 </head>
 
@@ -3509,25 +3553,13 @@ function landing() {
         <div class="hero-head">
 
           <h1 class="enter">
-            <span class="hero-word" style="color:var(--text)">
-              Design with
-            </span>
-            <span class="hero-word" style="color:var(--text)">
-              intention.
-            </span>
-            <span class="hero-word">
-              Build without
-            </span>
-            <span class="hero-word">
-              compromise.
-            </span>
+            <span class="hero-title-primary">Design with<br>intention.</span>
+            <span class="hero-title-secondary">Build without<br>compromise.</span>
           </h1>
 
           <div class="hero-copy enter">
             <p>
-              An intelligent environment for designing products
-              that grow. Turn ideas into interfaces, and design
-              decisions into systems that stay coherent.
+              Turn a product idea into a structured design. Review each decision, approve the changes you want and keep your interfaces consistent as your product grows.
             </p>
 
             <div class="hero-actions">
@@ -3545,19 +3577,19 @@ function landing() {
           </div>
         </div>
 
-        <!-- Real photography: cottonbro studio, Pexels 6804068 and 5473309. -->
+        <!-- Photography: Christina Morillo (Pexels 1181472), Mizuno K (Pexels 12899161). -->
         <div class="hero-photography enter" id="product">
           <figure class="hero-photo hero-photo-main">
-            <img src="https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280"
-              srcset="https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w"
+            <img src="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280"
+              srcset="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w"
               sizes="(max-width: 650px) 100vw, 68vw"
-              alt="Developers working together at computer monitors in a software studio" width="1280" height="800" decoding="async" fetchpriority="high">
+              alt="Two women working together on a computer project in an office" width="1280" height="800" decoding="async" fetchpriority="high">
           </figure>
           <figure class="hero-photo hero-photo-detail">
-            <img src="https://images.pexels.com/photos/5473309/pexels-photo-5473309.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640"
-              srcset="https://images.pexels.com/photos/5473309/pexels-photo-5473309.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400 400w, https://images.pexels.com/photos/5473309/pexels-photo-5473309.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w"
+            <img src="https://images.pexels.com/photos/12899161/pexels-photo-12899161.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640"
+              srcset="https://images.pexels.com/photos/12899161/pexels-photo-12899161.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400 400w, https://images.pexels.com/photos/12899161/pexels-photo-12899161.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w"
               sizes="(max-width: 650px) 100vw, 28vw"
-              alt="A developer working on code at her laptop in a dark room" width="640" height="800" decoding="async" loading="lazy">
+              alt="A man and woman collaborating at computer screens in a software workspace" width="640" height="800" decoding="async" loading="lazy">
           </figure>
         </div>
 
@@ -3568,10 +3600,7 @@ function landing() {
         <div class="principle-grid">
 
           <div>
-            <h2>
-              Great products aren't designed once.
-              <em>They're designed continuously.</em>
-            </h2>
+            <h2>Great products are designed continuously.</h2>
 
             <p>
               Your product changes. Your design intent shouldn't
@@ -3584,100 +3613,57 @@ function landing() {
       </section>
 
       <section class="workflow container" id="workflow">
-
         <div class="section-header reveal">
-          <div>
-
-            <h2>From thought<br>to system.</h2>
-          </div>
-
-          <p>
-            A connected workflow that keeps you in control,
-            from the first idea to the next hundred decisions.
-          </p>
+          <div><h2>How Quil works.</h2></div>
+          <p>From your first idea to an approved design, you stay in control of every step.</p>
         </div>
 
-        <div class="workflow-grid">
+        <ol class="workflow-grid workflow-steps">
+          <li class="workflow-item reveal">
+            <div class="step-heading">
+              <span class="step-number" aria-hidden="true">01</span>
+              <h3>Define your product</h3>
+            </div>
+            <p>Describe what you want to build, who will use it and what they need to accomplish.</p>
+            <div class="workflow-example">
+              <div class="example-label">${icon("message-square")} Your brief</div>
+              <blockquote>“A portfolio website for an architecture studio to showcase its work and attract new clients.”</blockquote>
+            </div>
+          </li>
 
-          <article class="workflow-item reveal">
-
-            <div class="workflow-art">
-
-              <div class="prompt-mini">
-                A digital studio for thoughtful architecture,
-                with an editorial approach to showcasing work.
-                <span class="prompt-caret"></span>
-              </div>
-
-              <div style="display:flex;justify-content:flex-end;
-                margin-top:12px;color:var(--accent)">
-                ${icon("arrow-up-right")}
+          <li class="workflow-item reveal">
+            <div class="step-heading">
+              <span class="step-number" aria-hidden="true">02</span>
+              <h3>Approve the structure</h3>
+            </div>
+            <p>Quil suggests the pages your product needs. Edit, reorder or approve them before designing.</p>
+            <div class="workflow-example">
+              <div class="example-label">${icon("layers")} Proposed pages</div>
+              <div class="example-pages">
+                <div>${icon("file")} Home</div>
+                <div>${icon("file")} Projects</div>
+                <div>${icon("file")} About</div>
+                <div>${icon("file")} Contact</div>
               </div>
             </div>
+          </li>
 
-            <h3>Start with intent.</h3>
-
-            <p>
-              Give Quil the context behind your idea.
-              Establish what you're building and why.
-            </p>
-          </article>
-
-          <article class="workflow-item reveal">
-
-            <div class="workflow-art">
-
-              <div class="blueprint-mini">
-                <div>01 — Home</div>
-                <div>02 — About</div>
-                <div>03 — Collection</div>
-                <div>04 — Contact</div>
-              </div>
+          <li class="workflow-item reveal">
+            <div class="step-heading">
+              <span class="step-number" aria-hidden="true">03</span>
+              <h3>Refine your design</h3>
             </div>
-
-            <h3>Build with structure.</h3>
-
-            <p>
-              Review your product's architecture before
-              committing to a visual direction.
-            </p>
-          </article>
-
-          <article class="workflow-item reveal">
-
-            <div class="workflow-art">
-
-              <div class="rule-mini">
-                Primary colour
-                <span style="color:var(--success)">
-                  ${icon("check-circle-2")}
-                </span>
+            <p>Review design suggestions, choose what to keep and decide whether a change affects one element, a page or the entire product.</p>
+            <div class="workflow-example">
+              <div class="example-label">${icon("check-circle-2")} Approved decision</div>
+              <div class="example-decision">
+                <span class="example-swatch" aria-hidden="true"></span>
+                <div><strong>Primary button colour</strong><span>Blue · entire product</span></div>
               </div>
-
-              <div class="rule-mini">
-                Display typography
-                <span style="color:var(--success)">
-                  ${icon("check-circle-2")}
-                </span>
-              </div>
-
-              <div class="rule-mini">
-                Component spacing
-                <span style="color:var(--success)">
-                  ${icon("check-circle-2")}
-                </span>
-              </div>
+              <div class="example-result">Every primary button follows the approved rule.</div>
             </div>
-
-            <h3>Make decisions count.</h3>
-
-            <p>
-              Approve a design choice once. Carry its intent
-              into the rest of your product.
-            </p>
-          </article>
-
-        </div>
+          </li>
+        </ol>
       </section>
 
       <section class="feature-paper" id="decisions">
@@ -3747,7 +3733,7 @@ function landing() {
 
         <h2>
           Make something<br>
-          <span>that lasts.</span>
+          <span class="closing-emphasis">that lasts.</span>
         </h2>
 
         <p>
