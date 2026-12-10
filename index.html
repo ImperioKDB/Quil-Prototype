@@ -3104,116 +3104,139 @@ dialog p {
 }
 
 
-/* Signature hero: exploded decision architecture. Scoped to the marketing homepage. */
-.marketing-content .hero.architecture-hero {
-  padding-top: clamp(28px, 4.6vw, 70px);
-  padding-bottom: clamp(30px, 4vw, 60px);
-  background: none;
-  scroll-margin-top: 76px;
+/* Aurora hero: Raycast-inspired atmospheric light, original Quil palette and one photograph.
+   No boxed image, no hero sculpture or circuit-board art. */
+.marketing-content .hero.aurora-hero {
+  --aurora-base: #090B0F;
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 0; margin: 0; max-width: none;
+  background: var(--aurora-base);
+  scroll-margin-top: 78px;
 }
-.marketing-content .architecture-composition {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
-  align-items: center;
-  column-gap: clamp(22px, 3.4vw, 54px);
-  position: relative;
+.marketing-content .aurora-hero::before { content: none; }
+.marketing-content .aurora-field {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 79% 24%, #253963 0%, transparent 48%),
+    radial-gradient(ellipse at 48% 0%, #192949 0%, transparent 52%),
+    radial-gradient(ellipse at 100% 75%, #1A2742 0%, transparent 49%),
+    #090B0F;
 }
-.marketing-content .architecture-copy { position: relative; min-width: 0; z-index: 1; }
-.marketing-content .hero h1.architecture-title {
-  font-family: var(--display);
-  font-size: clamp(45px, 5.2vw, 82px);
-  color: var(--porcelain);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -.062em;
-  margin: 0 0 24px;
+.marketing-content .aurora-field::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg,#090B0F 0%,transparent 19%,transparent 85%,rgba(9,11,15,.28) 100%);
 }
-.marketing-content .architecture-title-line { display: block; color: inherit; }
-.marketing-content .architecture-title-line > span { display: block; color: inherit; }
-.marketing-content .architecture-title-line > em {
-  display: block; color: #C4D2FF;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400; font-style: italic;
-  letter-spacing: -.035em; line-height: 1.04;
+.marketing-content .aurora-horizon {
+  position: absolute; width: 120%; height: 115%; top: -77%; left: 6%;
+  border-radius: 50%;
+  border-bottom: 1px solid rgba(181,201,255,.65);
+  box-shadow: 0 12px 30px -12px rgba(139,167,255,.35), 0 45px 110px -40px rgba(115,144,239,.36), inset 0 -24px 70px -28px rgba(139,167,255,.18);
+  transform: rotate(-16deg);
 }
-.marketing-content .architecture-description {
-  color: #C4C9D3; font-size: clamp(16px, 1.35vw, 19px);
-  line-height: 1.65; max-width: 440px; margin: 0 0 28px;
+.marketing-content .aurora-spectrum {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(132deg,transparent 37%,rgba(134,163,255,.05) 44%,rgba(173,194,255,.12) 48%,rgba(110,140,225,.05) 52%,transparent 62%),
+    radial-gradient(ellipse at 89% 12%,rgba(164,186,255,.17),transparent 39%);
+  mask-image: linear-gradient(90deg,transparent 3%,#000 58%,#000);
 }
-.marketing-content .architecture-actions { gap: 12px; }
-.marketing-content .architecture-actions .btn-primary {
+.marketing-content .aurora-grain {
+  position: absolute; inset: 0; opacity: .15; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h180v180H0z' opacity='.3' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.marketing-content .aurora-inner {
+  position: relative; isolation: isolate;
+  display: flex; align-items: center;
+  min-height: clamp(480px, calc(88svh - 78px), 680px);
+  padding-top: 56px; padding-bottom: 64px;
+}
+.marketing-content .aurora-photo {
+  position: absolute; z-index: -1; pointer-events: none;
+  width: 66%; height: 96%; top: 2%; right: -1.5%; margin: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg,transparent 0%,#000 30%,#000 83%,transparent 100%);
+  mask-image: linear-gradient(90deg,transparent 0%,#000 30%,#000 83%,transparent 100%);
+}
+.marketing-content .aurora-photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 55% 43%;
+  filter: brightness(.72) saturate(.72);
+}
+.marketing-content .aurora-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg,#090B0F 0%,rgba(9,11,15,.5) 11%,transparent 32%,transparent 75%,rgba(9,11,15,.45) 92%,#090B0F 100%),
+    linear-gradient(90deg,#090B0F 0%,rgba(9,11,15,.68) 15%,transparent 47%),
+    linear-gradient(130deg,rgba(49,72,130,.25),transparent 65%);
+}
+.marketing-content .aurora-copy {
+  position: relative; z-index: 1;
+  width: min(63%, 720px); min-width: 0;
+}
+.marketing-content .hero h1.aurora-title {
+  font-family: var(--display); font-size: clamp(42px,5.1vw,76px);
+  font-weight: 600; line-height: 1.04; letter-spacing: -.06em;
+  color: var(--porcelain); margin: 0 0 24px;
+}
+.marketing-content .aurora-line, .marketing-content .aurora-line > span {
+  display: block; color: inherit; font: inherit;
+}
+.marketing-content .aurora-copy p {
+  font-size: clamp(16px,1.35vw,19px); line-height: 1.65;
+  color: #D5DBE8; max-width: 450px; margin: 0 0 27px;
+}
+.marketing-content .aurora-actions { gap: 12px; }
+.marketing-content .aurora-actions .btn-primary {
   background: #C4D2FF; color: #090B0F; min-height: 48px;
 }
-.marketing-content .architecture-actions .btn-primary:hover { background: #DDE5FF; }
-.marketing-content .architecture-actions .btn-secondary { min-height: 48px; }
-.marketing-content .architecture-art {
-  position: relative; min-width: 0; aspect-ratio: 640/530;
-  display: grid; place-items: center; isolation: isolate;
-  pointer-events: none;
+.marketing-content .aurora-actions .btn-primary:hover { background: #DDE5FF; }
+.marketing-content .aurora-actions .btn-secondary {
+  background: #141820; border-color: #75829E; color: #F1F0EB; min-height: 48px;
 }
-.marketing-content .architecture-art::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(ellipse at 50% 48%, #18243B 0%, #10151F 40%, transparent 73%);
-}
-.marketing-content .architecture-sculpture { width: 100%; height: auto; display: block; overflow: visible; }
-.marketing-content .architecture-photo-band { padding-top: 0; padding-bottom: 12px; }
-.marketing-content .architecture-photography .hero-photo { height: clamp(250px, 28vw, 390px); }
-.marketing-content .architecture-layer, .marketing-content .architecture-key { transform-box: fill-box; transform-origin: center; }
-.marketing-content .architecture-guides { opacity: .85; }
-@keyframes quil-architecture-plate {
-  from { transform: translateY(var(--arrival, 42px)); opacity: .12; }
-  to { transform: translateY(0); opacity: 1; }
-}
-@keyframes quil-architecture-core {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes quil-architecture-key {
-  from { translate: 0 -30px; opacity: 0; }
-  to { translate: 0 0; opacity: 1; }
+.marketing-content .aurora-actions .btn-secondary:hover { background: #202733; }
+@keyframes quil-aurora-appear {
+  from { opacity: .1; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @media(prefers-reduced-motion: no-preference) {
-  .marketing-content .architecture-title-line > * { animation: quil-line-arrival .72s var(--ease) backwards; }
-  .marketing-content .architecture-title-line:nth-child(2) > * { animation-delay: .13s; }
-  .marketing-content .architecture-title-line:nth-child(3) > * { animation-delay: .28s; }
-  .marketing-content .architecture-description { animation: quil-copy-arrival .6s var(--ease) .32s backwards; }
-  .marketing-content .architecture-actions { animation: quil-copy-arrival .55s var(--ease) .44s backwards; }
-  .marketing-content .architecture-layer { animation: quil-architecture-plate .85s var(--ease) backwards; }
-  .marketing-content .architecture-layer-1 { --arrival: 34px; animation-delay: .06s; }
-  .marketing-content .architecture-layer-2 { --arrival: -12px; animation-delay: .24s; }
-  .marketing-content .architecture-layer-3 { --arrival: -48px; animation-delay: .42s; }
-  .marketing-content .architecture-core { animation: quil-architecture-core .7s ease .48s backwards; }
-  .marketing-content .architecture-core-upper { animation-delay: .62s; }
-  .marketing-content .architecture-guides { animation: quil-architecture-core .7s ease .32s backwards; }
-  .marketing-content .architecture-key { animation: quil-architecture-key .8s var(--ease) .66s backwards; }
+  .marketing-content .aurora-line > span { animation: quil-line-arrival .68s var(--ease) backwards; }
+  .marketing-content .aurora-line:nth-child(2) > span { animation-delay: .14s; }
+  .marketing-content .aurora-copy p { animation: quil-copy-arrival .55s var(--ease) .28s backwards; }
+  .marketing-content .aurora-actions { animation: quil-copy-arrival .55s var(--ease) .4s backwards; }
+  .marketing-content .aurora-photo { animation: quil-aurora-appear 1.05s var(--ease) .1s backwards; }
 }
-@media(max-width: 1100px) and (min-width: 901px) {
-  .marketing-content .hero h1.architecture-title { font-size: clamp(45px,5.1vw,61px); }
+@media (min-width: 761px) and (max-width: 1050px) {
+  .marketing-content .aurora-copy { width: 70%; }
+  .marketing-content .hero h1.aurora-title { font-size: clamp(42px,5.6vw,60px); }
+  .marketing-content .aurora-photo { width: 67%; right: -6%; }
 }
-@media(max-width: 900px) {
-  .marketing-content .architecture-composition { grid-template-columns: minmax(0,1fr); gap: 18px; }
-  .marketing-content .hero h1.architecture-title { font-size: clamp(48px,8.6vw,76px); }
-  .marketing-content .architecture-description { max-width: 520px; }
-  .marketing-content .architecture-art { max-width: 580px; width: 100%; margin-inline: auto; }
+@media(max-width: 760px) {
+  .marketing-content .aurora-inner { min-height: 0; flex-direction: column; align-items: stretch; padding-top: 50px; padding-bottom: 0; }
+  .marketing-content .aurora-copy { order: 0; width: 100%; }
+  .marketing-content .hero h1.aurora-title { font-size: clamp(39px,8.5vw,60px); }
+  .marketing-content .aurora-photo {
+    position: relative; order: 1; z-index: 0; width: 100%; right: auto; top: auto;
+    height: clamp(220px,59vw,420px); margin-top: 4px;
+    -webkit-mask-image: linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+    mask-image: linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  }
+  .marketing-content .aurora-photo::after {
+    background: linear-gradient(0deg,#090B0F 0%,transparent 27%,transparent 68%,#090B0F 100%),
+    linear-gradient(130deg,rgba(49,72,130,.18),transparent);
+  }
+  .marketing-content .aurora-horizon { height: 95%; top: -65%; left: -22%; width: 165%; }
+  .marketing-content .aurora-field { background: radial-gradient(ellipse at 95% 18%,#213456 0%,transparent 58%),#090B0F; }
 }
-@media(max-width: 650px) {
-  .marketing-content .hero.architecture-hero { padding-top: 32px; padding-bottom: 20px; }
-  .marketing-content .architecture-composition { gap: 8px; }
-  .marketing-content .hero h1.architecture-title { font-size: clamp(38px,10.6vw,64px); margin-bottom: 17px; }
-  .marketing-content .architecture-description { margin-bottom: 20px; }
-  .marketing-content .architecture-actions { gap: 8px; }
-  .marketing-content .architecture-actions .btn { min-height: 44px; }
-  .marketing-content .architecture-photography .hero-photo-main { height: clamp(200px,62vw,330px); }
-  .marketing-content .architecture-photography .hero-photo-detail { height: clamp(210px,76vw,370px); }
+@media(max-width: 400px) {
+  .marketing-content .aurora-inner { padding-top: 36px; }
+  .marketing-content .hero h1.aurora-title { font-size: clamp(33px,9.4vw,39px); margin-bottom: 18px; }
+  .marketing-content .aurora-copy p { margin-bottom: 21px; }
+  .marketing-content .aurora-actions { gap: 8px; }
+  .marketing-content .aurora-actions .btn { min-height: 44px; }
 }
 @media(prefers-reduced-motion: reduce) {
-  .marketing-content .architecture-hero *, .marketing-content .architecture-hero *::before {
-    animation: none !important; transition: none !important;
-  }
+  .marketing-content .aurora-hero *, .marketing-content .aurora-hero *::before { animation: none !important; transition: none !important; }
 }
 
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -3777,133 +3800,33 @@ function landing() {
 
     <main id="main-content" class="marketing-content">
 
-      <section class="hero container architecture-hero" id="product">
-        <div class="architecture-composition">
-          <div class="architecture-copy">
-            <h1 class="architecture-title">
-              <span class="architecture-title-line"><span>Design that</span></span>
-              <span class="architecture-title-line"><em>grows with</em></span>
-              <span class="architecture-title-line"><span>your product.</span></span>
+      <section class="hero aurora-hero" id="product">
+        <div class="aurora-field" aria-hidden="true">
+          <div class="aurora-grain"></div>
+          <div class="aurora-horizon"></div>
+          <div class="aurora-spectrum"></div>
+        </div>
+        <div class="container aurora-inner">
+          <!-- Christina Morillo, Pexels 1181472. Real photography, not generated. -->
+          <figure class="aurora-photo">
+            <img src="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280"
+              srcset="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=768 768w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w"
+              sizes="(max-width: 760px) 100vw, (max-width: 1440px) 61vw, 900px"
+              alt="Two women collaborating on a computer project" width="1280" height="853" decoding="async" fetchpriority="high">
+          </figure>
+          <div class="aurora-copy">
+            <h1 class="aurora-title">
+              <span class="aurora-line"><span>From product idea</span></span>
+              <span class="aurora-line"><span>to coherent design.</span></span>
             </h1>
-            <p class="architecture-description">Turn your product brief into structured interfaces. Approve design decisions and carry them across the pages they belong to.</p>
-            <div class="hero-actions architecture-actions">
+            <p>Shape your product with Quil. Approve design decisions and keep every interface connected as it evolves.</p>
+            <div class="hero-actions aurora-actions">
               <a href="#/sign-up" class="btn btn-primary magnetic">Start designing ${icon("arrow-up-right")}</a>
-              <button class="btn btn-secondary" data-action="scroll" data-value="workflow">${icon("play")} See how it works</button>
+              <button class="btn btn-secondary" data-action="scroll" data-value="workflow">See how it works ${icon("arrow-down")}</button>
             </div>
           </div>
-          <div class="architecture-art" aria-hidden="true">
-          <svg class="architecture-sculpture" viewBox="0 0 640 530" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <defs>
-              <radialGradient id="qa-halo"><stop stop-color="#8BA7FF" stop-opacity=".23"/><stop offset=".55" stop-color="#5069BA" stop-opacity=".09"/><stop offset="1" stop-color="#5069BA" stop-opacity="0"/></radialGradient>
-              <radialGradient id="qa-ground"><stop stop-color="#000" stop-opacity=".65"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-              <linearGradient id="qa-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E3EAFF"/><stop offset=".28" stop-color="#9DB4F9"/><stop offset=".58" stop-color="#526AA8"/><stop offset="1" stop-color="#26375F"/></linearGradient>
-              <linearGradient id="qa-middle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#97B0FF"/><stop offset=".35" stop-color="#4F69AC"/><stop offset="1" stop-color="#233458"/></linearGradient>
-              <linearGradient id="qa-base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#536EA8"/><stop offset=".5" stop-color="#30446E"/><stop offset="1" stop-color="#141D30"/></linearGradient>
-              <linearGradient id="qa-edge-top" x1="0" x2="1" y1="0" y2=".3"><stop stop-color="#304671"/><stop offset=".58" stop-color="#5D78C0"/><stop offset="1" stop-color="#1E2A48"/></linearGradient>
-              <linearGradient id="qa-edge-mid" x1="0" x2="1" y1="0" y2=".3"><stop stop-color="#233453"/><stop offset=".58" stop-color="#3B548C"/><stop offset="1" stop-color="#19243E"/></linearGradient>
-              <linearGradient id="qa-edge-base" x1="0" x2="1" y1="0" y2=".3"><stop stop-color="#1B2946"/><stop offset=".58" stop-color="#34476C"/><stop offset="1" stop-color="#121B2D"/></linearGradient>
-              <linearGradient id="qa-core" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5B79D0" stop-opacity=".15"/><stop offset=".5" stop-color="#DDE5FF" stop-opacity=".85"/><stop offset="1" stop-color="#8BA7FF" stop-opacity=".15"/></linearGradient>
-            </defs>
-            <ellipse cx="320" cy="252" rx="315" ry="259" fill="url(#qa-halo)"/>
-            <ellipse cx="326" cy="475" rx="270" ry="45" fill="url(#qa-ground)"/>
-            <g fill="none" stroke="#8BA7FF" stroke-opacity=".12">
-              <ellipse cx="320" cy="463" rx="246" ry="42"/>
-              <ellipse cx="320" cy="463" rx="197" ry="33"/>
-              <path d="M75 463H565M320 421V505"/>
-            </g>
-            <g class="architecture-guides" fill="none" stroke="#8BA7FF" stroke-opacity=".32" stroke-width="1" stroke-dasharray="3 7">
-              <path d="M105 153V355M550 137V339M390 257V459M254 35V237"/>
-              <path d="M322 100V383"/>
-            </g>
-            <g class="architecture-layer architecture-layer-1">
-  <g transform="translate(0 186)">
-    <g transform="translate(0 17)">
-      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" transform="matrix(1 .32 -.74 .48 254 35)" fill="url(#qa-edge-base)" fill-rule="evenodd" stroke="#647EBD" stroke-width="1.2"/>
-    </g>
-    <path d="M69 155L389 257L574 137V154L389 274L69 172Z" fill="url(#qa-edge-base)" stroke="#7389C8" stroke-opacity=".55" stroke-width="1"/>
-    <g transform="matrix(1 .32 -.74 .48 254 35)">
-      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" fill="url(#qa-base)" fill-rule="evenodd" stroke="#C4D2FF" stroke-opacity=".56" stroke-width="1.4"/>
-      <rect x="12" y="12" width="296" height="226" rx="12" fill="none" stroke="#DDE5FF" stroke-opacity=".27"/>
-      <rect x="108" y="75" width="104" height="100" rx="21" fill="none" stroke="#BFCFFF" stroke-opacity=".48" stroke-width="1.2"/>
-      <path d="M130 83H190Q204 83 204 97V153" stroke="#EFF4FF" stroke-opacity=".8" stroke-width="2" fill="none"/>
-      <g fill="none" stroke="#8BA7FF" stroke-opacity=".52"><path d="M30 45H95V110H30Z M225 45H288V110H225Z M30 140H95V205H30Z M225 140H288V205H225Z"/><path d="M42 61H83M42 74H72M237 61H276M42 155H83M237 155H276"/></g>
-      <g fill="#B7CAFF"><circle cx="22" cy="22" r="2.6"/><circle cx="298" cy="22" r="2.6"/><circle cx="22" cy="228" r="2.6"/><circle cx="298" cy="228" r="2.6"/></g>
-    </g>
-  </g>
-</g>
-            <g class="architecture-core">
-              <path d="M322 190L366 204V295L322 281Z" fill="url(#qa-core)" opacity=".46"/>
-              <path d="M322 190L279 211V302L322 281Z" fill="#8BA7FF" opacity=".13"/>
-              <path d="M322 190L366 204L323 225L279 211Z" fill="#C4D2FF" opacity=".56"/>
-              <path d="M322 190V281M366 204V295M279 211V302" fill="none" stroke="#B4C5FF" stroke-opacity=".55"/>
-            </g>
-            <g class="architecture-layer architecture-layer-2">
-  <g transform="translate(0 93)">
-    <g transform="translate(0 17)">
-      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" transform="matrix(1 .32 -.74 .48 254 35)" fill="url(#qa-edge-mid)" fill-rule="evenodd" stroke="#647EBD" stroke-width="1.2"/>
-    </g>
-    <path d="M69 155L389 257L574 137V154L389 274L69 172Z" fill="url(#qa-edge-mid)" stroke="#7389C8" stroke-opacity=".55" stroke-width="1"/>
-    <g transform="matrix(1 .32 -.74 .48 254 35)">
-      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" fill="url(#qa-middle)" fill-rule="evenodd" stroke="#C4D2FF" stroke-opacity=".56" stroke-width="1.4"/>
-      <rect x="12" y="12" width="296" height="226" rx="12" fill="none" stroke="#DDE5FF" stroke-opacity=".27"/>
-      <rect x="108" y="75" width="104" height="100" rx="21" fill="none" stroke="#BFCFFF" stroke-opacity=".48" stroke-width="1.2"/>
-      <path d="M130 83H190Q204 83 204 97V153" stroke="#EFF4FF" stroke-opacity=".8" stroke-width="2" fill="none"/>
-      <g fill="none" stroke="#DDE5FF" stroke-opacity=".56"><path d="M30 60H84L101 77V124H30Z M220 126H289V190H220Z M40 182H95M40 194H76M232 142H278M232 155H266"/><path d="M84 60H160V75M212 125H255V94H290M108 126H84V182"/></g><g fill="#C4D2FF" opacity=".76"><circle cx="84" cy="60" r="3.2"/><circle cx="255" cy="94" r="3.2"/><circle cx="84" cy="182" r="3.2"/></g>
-      <g fill="#B7CAFF"><circle cx="22" cy="22" r="2.6"/><circle cx="298" cy="22" r="2.6"/><circle cx="22" cy="228" r="2.6"/><circle cx="298" cy="228" r="2.6"/></g>
-    </g>
-  </g>
-</g>
-            <g class="architecture-core architecture-core-upper">
-              <path d="M322 97L366 111V202L322 188Z" fill="url(#qa-core)" opacity=".57"/>
-              <path d="M322 97L279 118V209L322 188Z" fill="#8BA7FF" opacity=".17"/>
-              <path d="M322 97L366 111L323 132L279 118Z" fill="#C4D2FF" opacity=".65"/>
-              <path d="M322 97V188M366 111V202M279 118V209" fill="none" stroke="#B4C5FF" stroke-opacity=".65"/>
-            </g>
-            <g class="architecture-layer architecture-layer-3">
-  <g transform="translate(0 0)">
-    <g transform="translate(0 17)">
-      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" transform="matrix(1 .32 -.74 .48 254 35)" fill="url(#qa-edge-top)" fill-rule="evenodd" stroke="#647EBD" stroke-width="1.2"/>
-    </g>
-    <path d="M69 155L389 257L574 137V154L389 274L69 172Z" fill="url(#qa-edge-top)" stroke="#7389C8" stroke-opacity=".55" stroke-width="1"/>
-    <g transform="matrix(1 .32 -.74 .48 254 35)">
-      <path d="M22 0H298Q320 0 320 22V228Q320 250 298 250H22Q0 250 0 228V22Q0 0 22 0Z M130 83H190Q204 83 204 97V153Q204 167 190 167H130Q116 167 116 153V97Q116 83 130 83Z" fill="url(#qa-top)" fill-rule="evenodd" stroke="#C4D2FF" stroke-opacity=".85" stroke-width="1.4"/>
-      <rect x="12" y="12" width="296" height="226" rx="12" fill="none" stroke="#DDE5FF" stroke-opacity=".27"/>
-      <rect x="108" y="75" width="104" height="100" rx="21" fill="none" stroke="#BFCFFF" stroke-opacity=".48" stroke-width="1.2"/>
-      <path d="M130 83H190Q204 83 204 97V153" stroke="#EFF4FF" stroke-opacity=".8" stroke-width="2" fill="none"/>
-      <g fill="none" stroke="#E5EBFF" stroke-opacity=".66"><path d="M34 48H94V98H34Z M226 150H286V202H226Z"/><path d="M42 61H84M42 73H72M234 165H278M234 177H263"/><path d="M94 73H124M196 176H226M160 46V75M160 175V207"/></g><path d="M34 157H89M34 170H77M231 53H287M231 66H269" fill="none" stroke="#E7EDFF" stroke-opacity=".38"/>
-      <g fill="#B7CAFF"><circle cx="22" cy="22" r="2.6"/><circle cx="298" cy="22" r="2.6"/><circle cx="22" cy="228" r="2.6"/><circle cx="298" cy="228" r="2.6"/></g>
-    </g>
-  </g>
-</g>
-            <g class="architecture-key" transform="translate(322 103)">
-              <path d="M0 -20L36 -8L0 9L-36 -3Z" fill="#E0E8FF" stroke="#F0F4FF" stroke-width="1.2"/>
-              <path d="M-36 -3L0 9V24L-36 12Z" fill="#5775C8" stroke="#AFC3FF" stroke-width=".8"/>
-              <path d="M0 9L36 -8V7L0 24Z" fill="#8BA7FF" stroke="#C4D2FF" stroke-width=".8"/>
-              <path d="M-11 -5L-1 0L13 -8" stroke="#344B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            </g>
-          </svg>
-        </div>
         </div>
       </section>
-
-      <div class="container architecture-photo-band reveal">
-        <!-- Photography: Christina Morillo (Pexels 1181472), Mizuno K (Pexels 12899161). -->
-        <div class="hero-photography architecture-photography">
-          <figure class="hero-photo hero-photo-main">
-            <img src="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280"
-              srcset="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w"
-              sizes="(max-width: 650px) 100vw, 68vw"
-              alt="Two women working together on a computer project in an office" width="1280" height="800" decoding="async" loading="lazy">
-          </figure>
-          <figure class="hero-photo hero-photo-detail">
-            <img src="https://images.pexels.com/photos/12899161/pexels-photo-12899161.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640"
-              srcset="https://images.pexels.com/photos/12899161/pexels-photo-12899161.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400 400w, https://images.pexels.com/photos/12899161/pexels-photo-12899161.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w"
-              sizes="(max-width: 650px) 100vw, 28vw"
-              alt="A man and woman collaborating at computer screens in a software workspace" width="640" height="800" decoding="async" loading="lazy">
-          </figure>
-        </div>
-
-      </div>
 
       <section class="principle container reveal">
         <div class="concept-art concept-principle" aria-hidden="true">
