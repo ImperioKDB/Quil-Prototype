@@ -2901,6 +2901,28 @@ dialog p {
 .marketing-content .principle h2, .marketing-content .section-header h2,
 .marketing-content .feature-paper h2, .marketing-content .final-cta h2 { font-weight: 600; letter-spacing: -.055em; }
 .marketing-content .section-header h2, .marketing-content .feature-paper h2 { margin-top: 0; }
+
+/* A softer, brand-derived periwinkle surface for design continuity. */
+.marketing-content .feature-paper {
+  --continuity-surface: #C4D2FF;
+  --continuity-ink: #202733;
+  background: var(--continuity-surface);
+  color: var(--obsidian);
+}
+.marketing-content .feature-paper p { color: var(--continuity-ink); }
+.marketing-content .feature-paper .paper-link { border-bottom-color: var(--continuity-ink); }
+.marketing-content .feature-paper .decision-diagram {
+  background: #ADBFF4;
+  border-color: #889DD9;
+}
+.marketing-content .feature-paper .diagram-screen {
+  background: #DDE5FF;
+  border-color: #889DD9;
+}
+.marketing-content .feature-paper .diagram-screen span { color: var(--continuity-ink); }
+.marketing-content .feature-paper .diagram-screen div { background: #A1B3E6; }
+.marketing-content .feature-paper .diagram-screen strong { background: #465C99; }
+
 .marketing-content .workflow-art { margin: 0 0 24px; height: auto; min-height: 190px; }
 .marketing-content .workflow-item h3 { font-size: 27px; }
 .marketing-content .workflow-item p, .marketing-content .section-header p { font-size: 16px; line-height: 1.6; }
