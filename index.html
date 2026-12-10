@@ -2991,6 +2991,118 @@ dialog p {
   .marketing-content .workflow-example { padding: 16px; }
 }
 
+
+/* Homepage atmosphere — a quiet visual language of traces, decisions and connections.
+   No external graphics, JS animation library additions, or permanent motion loops. */
+.marketing-content .hero,
+.marketing-content .principle,
+.marketing-content .workflow,
+.marketing-content .final-cta { position: relative; isolation: isolate; }
+.marketing-content .hero {
+  background: radial-gradient(ellipse at 88% 12%, #18233B 0%, #101722 24%, transparent 58%);
+}
+.marketing-content .hero::before { background: none; }
+.marketing-content .concept-art {
+  position: absolute; z-index: -1; pointer-events: none; overflow: hidden; user-select: none;
+}
+.marketing-content .concept-art svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.marketing-content .concept-hero {
+  top: 0; right: 0; width: 68%; height: min(550px, 64vw); opacity: .42;
+  mask-image: linear-gradient(to right, transparent, black 37%, black 93%, transparent);
+}
+.marketing-content .concept-principle {
+  right: 0; top: 0; width: 38%; height: 100%; opacity: .36;
+  mask-image: linear-gradient(to right, transparent, black 60%);
+}
+.marketing-content .concept-workflow { top: 56px; right: 0; width: 47%; height: 140px; opacity: .30; }
+.marketing-content .concept-closing { inset: 0; opacity: .32; }
+.marketing-content .hero-head, .marketing-content .hero-photography,
+.marketing-content .principle-grid, .marketing-content .section-header,
+.marketing-content .workflow-steps, .marketing-content .final-cta > :not(.concept-art) { position: relative; z-index: 1; }
+.marketing-content .hero h1.kinetic-title {
+  font-weight: 650; line-height: 1.04; letter-spacing: -.058em;
+  color: var(--porcelain);
+}
+.marketing-content .kinetic-title .kinetic-phrase { display: block; font: inherit; color: inherit; }
+.marketing-content .kinetic-phrase-next { margin-top: .15em; }
+.marketing-content .kinetic-line {
+  display: block; color: inherit !important; font: inherit; letter-spacing: inherit;
+  padding-bottom: .065em; margin-bottom: -.065em;
+}
+.marketing-content .kinetic-line > span { display: block; color: inherit; font: inherit; }
+.marketing-content .closing-kinetic .kinetic-line { color: var(--porcelain); }
+.marketing-content .kinetic-copy p { max-width: 410px; }
+.marketing-content .workflow-steps .workflow-item { transition: border-color 240ms ease; }
+.marketing-content .workflow-steps .workflow-example {
+  transition: border-color 240ms ease, background-color 240ms ease, transform 240ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .marketing-content .workflow-steps .workflow-item:hover .workflow-example {
+    transform: translateY(-3px); border-color: #657DBB; background: #182030;
+  }
+}
+@keyframes quil-line-arrival {
+  from { transform: translateY(.72em); clip-path: inset(100% 0 0 0); }
+  to { transform: translateY(0); clip-path: inset(0 -3% -15% 0); }
+}
+@keyframes quil-copy-arrival {
+  from { transform: translateY(12px); opacity: .2; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes quil-trace-arrival {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes quil-node-arrival {
+  from { opacity: .1; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marketing-content .kinetic-title .kinetic-line > span {
+    animation: quil-line-arrival .72s var(--ease) backwards;
+  }
+  .marketing-content .kinetic-title .kinetic-phrase:first-child .kinetic-line:nth-child(1) > span { animation-delay: .06s; }
+  .marketing-content .kinetic-title .kinetic-phrase:first-child .kinetic-line:nth-child(2) > span { animation-delay: .17s; }
+  .marketing-content .kinetic-title .kinetic-phrase-next .kinetic-line:nth-child(1) > span { animation-delay: .38s; }
+  .marketing-content .kinetic-title .kinetic-phrase-next .kinetic-line:nth-child(2) > span { animation-delay: .49s; }
+  .marketing-content .kinetic-copy p { animation: quil-copy-arrival .64s var(--ease) .62s backwards; }
+  .marketing-content .kinetic-copy .hero-actions { animation: quil-copy-arrival .58s var(--ease) .74s backwards; }
+  .marketing-content .kinetic-photos { animation: quil-copy-arrival .8s var(--ease) .5s backwards; }
+  .marketing-content .concept-hero .trace-draw { animation: quil-trace-arrival 1.65s var(--ease) .22s backwards; }
+  .marketing-content .concept-hero .trace-delay { animation-delay: .55s; }
+  .marketing-content .concept-hero .signal-markers { animation: quil-node-arrival .6s ease 1.05s backwards; }
+  .marketing-content .motion-arrived .step-heading,
+  .marketing-content .motion-arrived.workflow-item > p { animation: quil-copy-arrival .6s var(--ease) backwards; }
+  .marketing-content .motion-arrived.workflow-item > p { animation-delay: .10s; }
+  .marketing-content .motion-arrived .workflow-example { animation: quil-copy-arrival .65s var(--ease) .20s backwards; }
+  .marketing-content .motion-arrived .closing-kinetic .kinetic-line > span { animation: quil-line-arrival .75s var(--ease) backwards; }
+  .marketing-content .motion-arrived .closing-kinetic .kinetic-line + .kinetic-line > span { animation-delay: .20s; }
+  .marketing-content .motion-arrived .concept-art .trace-draw { animation: quil-trace-arrival 1.4s var(--ease) backwards; }
+  .marketing-content .motion-arrived.decision-diagram .diagram-branches path { animation: quil-trace-arrival .85s var(--ease) .12s backwards; }
+  .marketing-content .motion-arrived.decision-diagram .diagram-screen { animation: quil-copy-arrival .55s var(--ease) .30s backwards; }
+  .marketing-content .motion-arrived.decision-diagram .diagram-screen:nth-child(2) { animation-delay: .42s; }
+  .marketing-content .motion-arrived.decision-diagram .diagram-screen:nth-child(3) { animation-delay: .54s; }
+}
+@media(max-width: 900px) {
+  .marketing-content .concept-hero { width: 78%; height: 470px; opacity: .30; }
+  .marketing-content .concept-workflow { width: 45%; opacity: .22; }
+  .marketing-content .concept-principle { width: 55%; opacity: .24; }
+}
+@media(max-width: 650px) {
+  .marketing-content .concept-hero { width: 100%; height: 380px; opacity: .25; }
+  .marketing-content .concept-workflow { display: none; }
+  .marketing-content .concept-principle { width: 70%; opacity: .18; }
+  .marketing-content .concept-closing { opacity: .20; }
+  .marketing-content .hero h1.kinetic-title { line-height: 1.07; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .marketing-content .kinetic-title *, .marketing-content .kinetic-copy *,
+  .marketing-content .kinetic-photos, .marketing-content .concept-art *,
+  .marketing-content .motion-arrived *, .marketing-content .workflow-example {
+    animation: none !important; transition: none !important;
+  }
+}
+
 </style>
 </head>
 
@@ -3197,6 +3309,13 @@ function animateEntry() {
   observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
+
+      if (entry.target.closest(".marketing-content") &&
+          entry.target.matches(".workflow-item, .principle, .final-cta, .decision-diagram")) {
+        entry.target.classList.add("motion-arrived");
+        observer.unobserve(entry.target);
+        return;
+      }
 
       if (window.gsap) {
         gsap.fromTo(
@@ -3549,15 +3668,57 @@ function landing() {
     <main id="main-content" class="marketing-content">
 
       <section class="hero container">
+        <div class="concept-art concept-hero" aria-hidden="true">
+          <svg viewBox="0 0 740 500" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="quil-trace-fade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8BA7FF" stop-opacity="0"/>
+                <stop offset=".48" stop-color="#8BA7FF" stop-opacity=".48"/>
+                <stop offset="1" stop-color="#8BA7FF" stop-opacity=".9"/>
+              </linearGradient>
+              <pattern id="quil-grid-art" width="36" height="36" patternUnits="userSpaceOnUse">
+                <path d="M36 0H0V36" fill="none" stroke="#8BA7FF" stroke-opacity=".095" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="120" y="36" width="620" height="424" fill="url(#quil-grid-art)"/>
+            <g fill="none" stroke="url(#quil-trace-fade)" stroke-width="1.15" stroke-linejoin="round">
+              <path class="trace-draw" pathLength="1" d="M5 280H168L230 218H350L410 158H574L624 108H740"/>
+              <path class="trace-draw trace-delay" pathLength="1" d="M350 218V284L400 334H564L614 384H740"/>
+              <path class="trace-draw trace-delay" pathLength="1" d="M410 158V82L452 40H740"/>
+              <path class="trace-draw" pathLength="1" d="M180 408H292L338 362V308"/>
+              <path class="trace-draw trace-delay" pathLength="1" d="M564 334V270L604 230H740"/>
+              <path d="M474 75H662L704 117V258L672 290H474Z" stroke-opacity=".46"/>
+              <path d="M498 97H650L682 129V244L660 266H498Z" stroke-opacity=".28"/>
+              <path d="M514 118H624M514 132H590M514 246H646" stroke-opacity=".45"/>
+              <path d="M620 150h36v36h-36zM527 170h54v43h-54zM585 184h35" stroke-opacity=".7"/>
+              <path d="M548 364h112v77H548zM564 380h79M564 398h56M564 416h68" stroke-opacity=".48"/>
+              <path d="M370 28V48M360 38H380M718 454V474M708 464H728M246 102V122M236 112H256" stroke-opacity=".65"/>
+            </g>
+            <g class="trace-nodes" fill="#141820" stroke="#8BA7FF" stroke-width="1.4">
+              <circle cx="230" cy="218" r="4"/><circle cx="350" cy="218" r="5"/><circle cx="410" cy="158" r="5"/>
+              <circle cx="574" cy="158" r="4"/><circle cx="564" cy="334" r="5"/><circle cx="604" cy="230" r="4"/>
+              <rect x="449" y="37" width="6" height="6" transform="rotate(45 452 40)"/>
+            </g>
+            <g class="signal-markers" fill="#8BA7FF">
+              <circle cx="350" cy="218" r="2.3"/><circle cx="410" cy="158" r="2.3"/><circle cx="564" cy="334" r="2.3"/>
+            </g>
+          </svg>
+        </div>
 
         <div class="hero-head">
 
-          <h1 class="enter">
-            <span class="hero-title-primary">Design with<br>intention.</span>
-            <span class="hero-title-secondary">Build without<br>compromise.</span>
+          <h1 class="kinetic-title">
+            <span class="kinetic-phrase">
+              <span class="kinetic-line"><span>Design with</span></span>
+              <span class="kinetic-line"><span>intention.</span></span>
+            </span>
+            <span class="kinetic-phrase kinetic-phrase-next">
+              <span class="kinetic-line"><span>Build without</span></span>
+              <span class="kinetic-line"><span>compromise.</span></span>
+            </span>
           </h1>
 
-          <div class="hero-copy enter">
+          <div class="hero-copy kinetic-copy">
             <p>
               Turn a product idea into a structured design. Review each decision, approve the changes you want and keep your interfaces consistent as your product grows.
             </p>
@@ -3578,7 +3739,7 @@ function landing() {
         </div>
 
         <!-- Photography: Christina Morillo (Pexels 1181472), Mizuno K (Pexels 12899161). -->
-        <div class="hero-photography enter" id="product">
+        <div class="hero-photography kinetic-photos" id="product">
           <figure class="hero-photo hero-photo-main">
             <img src="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280"
               srcset="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w"
@@ -3596,6 +3757,18 @@ function landing() {
       </section>
 
       <section class="principle container reveal">
+        <div class="concept-art concept-principle" aria-hidden="true">
+          <svg viewBox="0 0 420 320" focusable="false">
+            <g fill="none" stroke="#8BA7FF" stroke-width="1">
+              <path d="M202 17L408 132V208L202 319L0 208V132Z" stroke-opacity=".16"/>
+              <path d="M202 48L362 139V200L202 288L42 200V139Z" stroke-opacity=".22"/>
+              <path d="M202 78L315 143V192L202 257L89 192V143Z" stroke-opacity=".32"/>
+              <path d="M202 48V116L315 180M202 116L89 180M202 116V257" stroke-opacity=".42"/>
+              <path class="trace-draw" pathLength="1" d="M89 192L202 257L315 192V143L202 78" stroke-opacity=".9"/>
+              <circle cx="202" cy="116" r="5" fill="#141820"/><circle cx="202" cy="257" r="4" fill="#141820"/>
+            </g>
+          </svg>
+        </div>
 
         <div class="principle-grid">
 
@@ -3613,6 +3786,16 @@ function landing() {
       </section>
 
       <section class="workflow container" id="workflow">
+        <div class="concept-art concept-workflow" aria-hidden="true">
+          <svg viewBox="0 0 600 130" focusable="false">
+            <g fill="none" stroke="#8BA7FF" stroke-width="1.15">
+              <path d="M0 94H130L174 50H340L386 94H600" stroke-opacity=".32"/>
+              <path d="M130 94V122H270M340 50V16H505L537 48H600" stroke-opacity=".22"/>
+              <path d="M174 50H340" stroke-opacity=".74" class="trace-draw" pathLength="1"/>
+              <circle cx="130" cy="94" r="4" fill="#141820"/><circle cx="174" cy="50" r="4" fill="#141820"/><circle cx="340" cy="50" r="4" fill="#141820"/><circle cx="386" cy="94" r="4" fill="#141820"/>
+            </g>
+          </svg>
+        </div>
         <div class="section-header reveal">
           <div><h2>How Quil works.</h2></div>
           <p>From your first idea to an approved design, you stay in control of every step.</p>
@@ -3711,6 +3894,7 @@ function landing() {
                 M150 25H250V50"
                 fill="none"
                 stroke="#59678c"
+                pathLength="1"
                 stroke-width="1.2"/>
             </svg>
 
@@ -3730,10 +3914,22 @@ function landing() {
       </section>
 
       <section class="final-cta container reveal">
+        <div class="concept-art concept-closing" aria-hidden="true">
+          <svg viewBox="0 0 1100 400" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <g fill="none" stroke="#8BA7FF" stroke-width="1">
+              <path d="M0 40H124L268 184H350M0 116H100L244 260H350M0 204H92L224 336H390" stroke-opacity=".3"/>
+              <path d="M1100 40H976L832 184H750M1100 116H1000L856 260H750M1100 204H1008L876 336H710" stroke-opacity=".3"/>
+              <path d="M166 30H294L378 114M934 30H806L722 114M390 336L440 386H660L710 336" stroke-opacity=".42"/>
+              <path class="trace-draw" pathLength="1" d="M0 40H124L268 184H350M1100 40H976L832 184H750" stroke-opacity=".7"/>
+              <circle cx="268" cy="184" r="5" fill="#141820"/><circle cx="832" cy="184" r="5" fill="#141820"/>
+              <circle cx="390" cy="336" r="4" fill="#141820"/><circle cx="710" cy="336" r="4" fill="#141820"/>
+            </g>
+          </svg>
+        </div>
 
-        <h2>
-          Make something<br>
-          <span class="closing-emphasis">that lasts.</span>
+        <h2 class="closing-kinetic">
+          <span class="kinetic-line"><span>Make something</span></span>
+          <span class="kinetic-line"><span>that lasts.</span></span>
         </h2>
 
         <p>
