@@ -21,19 +21,19 @@ Refine the original prototype preferred by the collaborator. Work in the prototy
 - [x] Add quiet conceptual tech art expressing the product's design-decision system.
 - [x] Research Sentry, Resend, Raycast, Lusion, Readymag and Rive as inspiration; select Design Architecture with editorial motion.
 - [x] Reconstruct the first screen with a shorter product-specific headline, grouped supporting copy and CTAs, and bespoke layered decision sculpture.
-- [ ] Verify desktop and mobile rendering, first-screen CTA visibility, font and photo loading, and reduced-motion behavior.
+- [x] Replace rejected sculptural hero with a Raycast-inspired atmospheric single-photo hero.
+- [ ] Verify desktop and mobile rendering, first-screen CTA visibility, font and photo loading, edge blending and reduced-motion behavior.
 - [ ] Final collaborator review and approval.
 - [ ] React integration in the application repo, only after approval.
 
 ## Current iteration acceptance
-- Lead with a concise, product-specific headline, short explanation and clear CTA, all grouped in a compact reading area.
-- Replace the hero circuit-board background with a single original, dimensional design-architecture sculpture. Keep it separate from the text and decorative/noninteractive.
-- Retain Bricolage Grotesque and Archivo; explore Instrument Serif italic as a deliberate editorial contrast, not a faded or smaller secondary headline.
-- Preserve the diverse photography directly below the rebuilt hero and lazy-load it.
-- Use lightweight inline SVG and CSS; no new dependencies, continuous animation loops or heavy canvas/WebGL.
-- Reduced-motion users see complete, static content.
-- Preserve approved photographs, workflow wording, soft-blue section, CTAs and section anchors.
-- Test what can be verified; distinguish source checks from runtime/visual checks.
+- Raycast-inspired, original atmospheric background in Quil's periwinkle and obsidian palette, not a copied asset.
+- One diverse real developer photograph integrated into the hero; fade edges into the page on all sides. No sculpture, image cards or hero circuit-board decoration.
+- Compact product-specific headline, supporting copy and both existing CTA actions in a coherent reading area.
+- Keep Bricolage Grotesque and Archivo; remove unused experimental Instrument Serif font request.
+- Use responsive image sources, finite CSS choreography and static reduced-motion alternative. No new dependencies or continuous animation.
+- Preserve the existing workflow, soft-blue decision continuity section, navigation anchors and authenticated application code.
+- Distinguish source checks from visual/runtime acceptance.
 
 ## Constraints
 Authentication and persistence are simulated. No real credentials, backend modifications or production integration. Visual approval of the current iteration is outstanding.
@@ -54,3 +54,11 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - Relocated both existing photos directly below the hero, lazy-loaded; Product nav anchor now points to the hero. Remaining sections and application source unchanged.
 - Verification: inline JavaScript syntax passed; source checks confirm unique hero IDs, resolved SVG paint references, two preserved photographs, lazy loading, brand colours, soft-blue section, CTAs and reduced-motion styles. No browser layout/animation acceptance claim: independent runtime cannot retrieve repository source due to network restriction; requires local browser review at 320/360/390/768/1024/1440 widths and reduced-motion preference.
 - Design approval pending. PR #1 remains unmerged; no live deployment.
+
+## Atmospheric hero — current iteration (supersedes sculpture)
+- Code commit: 86325597067450e56e16ae542da94b55b18f8308.
+- Headline: “From product idea to coherent design.” One retained Christina Morillo photograph (Pexels 1181472), moved into the hero, with responsive source sizes and high fetch priority.
+- Original blue atmospheric gradients, luminous curved horizon, restrained grain and diagonal light. Side masks and top/bottom fades integrate photo edges; no photograph card or second photo. Stacked mobile composition.
+- Removed previous sculpture and its CSS, separate photo band and unused Instrument Serif font request. HTML source is 9,074 characters smaller.
+- JavaScript syntax and source preservation checks passed: exactly one hero image, both CTA actions, single Product anchor, existing soft-blue section, reduced-motion styles, and all source below the hero unchanged.
+- Browser visual acceptance remains pending; verify face visibility/crop, edge blending, readability, CTA positioning and motion at mobile and desktop widths. No deployment or merge.
