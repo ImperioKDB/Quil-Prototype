@@ -3669,6 +3669,47 @@ dialog p {
   .studio-intake .intake { padding:24px 16px 28px; }
   .studio-intake .intake-stepper { margin-bottom:28px; }
 }
+
+/* Single-page workspace: a scrolling canvas and persistent, independent page controls. */
+.creative-workspace .single-canvas-shell { grid-column:2; min-width:0; min-height:0; display:flex; flex-direction:column; overflow:hidden; background:#0E1219; }
+.creative-workspace .single-canvas-shell > .canvas { display:block; flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; }
+.creative-workspace .single-canvas-shell .canvas-content { display:flex; align-items:flex-start; justify-content:center; width:max-content; min-width:100%; max-width:none; padding:24px 24px 32px; }
+.creative-workspace .single-canvas-shell .artboards.single-artboard { display:block; width:520px; flex:0 0 auto; transform:none; transition:none; }
+.creative-workspace .single-artboard .frame { width:100%; }
+.creative-workspace .single-artboard .frame-name { font-size:13px; margin:0 0 12px; }
+.creative-workspace .single-artboard .frame-document { min-height:0; }
+.creative-workspace .single-artboard .frame-header { padding:18px 20px; }
+.creative-workspace .single-artboard .frame-brand { font-size:22px; }
+.creative-workspace .single-artboard .frame-nav { font-size:11px; }
+.creative-workspace .single-artboard .frame-copy { padding:26px 22px; }
+.creative-workspace .single-artboard .frame-copy h3 { font-size:36px; }
+.creative-workspace .single-artboard .frame-copy p { font-size:13px; }
+.creative-workspace .single-artboard .frame-cta { padding:10px 16px; font-size:12px; }
+.creative-workspace .single-artboard .frame-image { margin:0 18px 18px; }
+.creative-workspace .single-artboard .frame-list { padding:0 18px 18px; }
+.creative-workspace .single-artboard .frame-list div { font-size:13px; padding:12px 0; }
+.creative-workspace .canvas-controls { flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-top:1px solid #354052; background:#141820; }
+.creative-workspace .canvas-controls .canvas-toolbar { position:static; transform:none; box-shadow:none; border:0; padding:0; background:transparent; }
+.creative-workspace .canvas-controls .canvas-toolbar button { width:34px; height:36px; }
+.creative-workspace .page-navigator { display:flex; align-items:center; gap:4px; min-width:0; }
+.creative-workspace .page-navigator .icon-btn { width:36px; height:36px; flex:0 0 36px; transition:background 160ms ease; }
+.creative-workspace .page-navigator .icon-btn:disabled { opacity:.45; cursor:default; }
+.creative-workspace .page-picker { display:flex; align-items:center; gap:8px; min-width:0; }
+.creative-workspace .page-position { font-size:12px; color:#C4C9D3; white-space:nowrap; }
+.creative-workspace .page-picker select { background:#202733; border:1px solid #536179; color:#F1F0EB; border-radius:6px; padding:8px; min-height:36px; font-size:13px; max-width:130px; }
+@keyframes quil-page-arrival { from{opacity:.6;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+@media(prefers-reduced-motion:no-preference){.creative-workspace .single-artboard .frame{animation:quil-page-arrival 220ms cubic-bezier(.22,1,.36,1) both}}
+@media(max-width:650px){
+  .creative-workspace .single-canvas-shell { flex:0 0 auto; }
+  .creative-workspace .single-canvas-shell > .canvas { min-height:360px; height:55svh; flex:none; }
+  .creative-workspace .single-canvas-shell .canvas-content { padding:18px 16px 24px; min-width:100%; }
+  .creative-workspace .single-canvas-shell .artboards.single-artboard { width:min(420px,calc(100vw - 44px)); }
+  .creative-workspace .single-artboard .frame-copy h3 { font-size:30px; }
+  .creative-workspace .canvas-controls { justify-content:center; padding:8px; }
+  .creative-workspace .page-navigator .icon-btn { width:44px; height:44px; flex-basis:44px; }
+}
+@media(prefers-reduced-motion:reduce){.creative-workspace .single-artboard .frame,.creative-workspace .page-navigator .icon-btn{animation:none!important;transition:none!important}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -4044,10 +4085,10 @@ function artboards(project, marketing = false) {
   const theme = project.theme || "forma";
 
   return `
-    <div class="artboards" id="artboards"
-      style="transform:scale(${marketing ? 1 : state.zoom/100})">
+    <div class="artboards ${marketing?"":"single-artboard"}" id="artboards"
+      style="${marketing?"transform:scale(1)":"zoom:"+state.zoom/100}">
 
-      ${pageNames.map((name,index) => `
+      ${pageNames.map((name,index) => (!marketing&&name!==selected)?"":`
         <div class="frame ${selected===name?"active":""}"
           data-frame="${name}">
 
@@ -4114,7 +4155,7 @@ function artboards(project, marketing = false) {
         </div>
       `).join("")}
 
-      <svg class="connection-lines"
+      ${marketing?`<svg class="connection-lines"
         viewBox="0 0 600 280"
         preserveAspectRatio="none"
         aria-hidden="true">
@@ -4125,7 +4166,7 @@ function artboards(project, marketing = false) {
         <path class="connection-path"
           d="M180 170 H230 V220 H365 V170 H430"/>
 
-      </svg>
+      </svg>`:""}
     </div>
   `;
 }
@@ -5794,20 +5835,26 @@ function bannerMarkup() {
 function editorSurface(project) {
   if (state.mode==="Design") {
     return `
-      <div class="canvas" id="editor-canvas" tabindex="0" aria-label="Design canvas, scroll to explore pages">
-
-        <div class="canvas-meta">
-          <span>${icon("file")} ${escapeHTML(state.selectedPage)}</span>
-          <span>Revision ${String(project.revision).padStart(3,"0")}</span>
+      <section class="single-canvas-shell" aria-label="Page workspace">
+        <div class="canvas" id="editor-canvas" tabindex="0" aria-label="Design canvas. Scroll to explore the current page. Page Up and Page Down switch pages.">
+          <div class="canvas-content" id="active-canvas-content">
+            ${artboards(project)}
+          </div>
         </div>
-
-        <div class="canvas-content">
-          ${artboards(project)}
+        <div class="canvas-controls">
+          ${canvasToolbar()}
+          <nav class="page-navigator" aria-label="Canvas page navigation">
+            <button class="icon-btn" data-action="page-adjacent" data-value="-1" aria-label="Previous page" title="Previous page" ${pageNames.indexOf(state.selectedPage)===0?"disabled":""}>${icon("chevron-left")}</button>
+            <div class="page-picker">
+              <span class="page-position" id="page-position" aria-live="polite">Page ${pageNames.indexOf(state.selectedPage)+1} of ${pageNames.length}</span>
+              <select id="canvas-page-select" aria-label="Go to page">
+                ${pageNames.map(name=>`<option value="${name}" ${name===state.selectedPage?"selected":""}>${name}</option>`).join("")}
+              </select>
+            </div>
+            <button class="icon-btn" data-action="page-adjacent" data-value="1" aria-label="Next page" title="Next page" ${pageNames.indexOf(state.selectedPage)===pageNames.length-1?"disabled":""}>${icon("chevron-right")}</button>
+          </nav>
         </div>
-
-        ${canvasToolbar()}
-
-      </div>
+      </section>
     `;
   }
 
@@ -5984,7 +6031,7 @@ function workspace(project) {
         <aside class="editor-left" id="workspace-pages" aria-label="Pages and layers" ${state.editorPanels.left?"":"hidden"}>
 
           <div class="panel-heading">
-            Screens
+            Pages
             ${icon("layers")}
           </div>
 
@@ -6120,7 +6167,7 @@ function workspace(project) {
 
       <footer class="editor-footer">
 
-        <span>
+        <span id="workspace-revision">
           REVISION ${String(project.revision).padStart(3,"0")}
           · ${state.zoom}%
         </span>
@@ -6380,19 +6427,60 @@ function approveDemo() {
   toast("One decision. Three connected screens.");
 }
 
+function navigateAdjacentPage(delta) {
+  if(delta!==1&&delta!==-1)return;
+  const next=pageNames[pageNames.indexOf(state.selectedPage)+delta];
+  if(next)navigateCanvasPage(next);
+}
+function navigateCanvasPage(name) {
+  if(!pageNames.includes(name)||!ensureSession())return;
+  const project=currentProject();
+  if(!project)return;
+  if(state.mode==="Design"&&name===state.selectedPage)return;
+  state.selectedPage=name;
+  const content=document.getElementById("active-canvas-content");
+  if(state.mode!=="Design"||!content){state.mode="Design";render();return}
+  // Replace only the active artboard; leave the inspector, panel widths and controls intact.
+  content.innerHTML=artboards(project);
+  const canvas=document.getElementById("editor-canvas");
+  if(canvas){canvas.scrollTop=0;canvas.scrollLeft=0}
+  const index=pageNames.indexOf(name);
+  const position=document.getElementById("page-position");
+  if(position)position.textContent="Page "+(index+1)+" of "+pageNames.length;
+  const select=document.getElementById("canvas-page-select");
+  if(select)select.value=name;
+  document.querySelectorAll("#workspace-pages [data-action='page']").forEach(button=>{
+    const selected=button.dataset.value===name;
+    button.classList.toggle("selected",selected);
+    button.setAttribute("aria-pressed",String(selected));
+  });
+  document.querySelectorAll(".page-navigator [data-action='page-adjacent']").forEach(button=>{
+    button.disabled=Number(button.dataset.value)<0?index===0:index===pageNames.length-1;
+  });
+  if(document.activeElement?.disabled&&document.activeElement.closest(".page-navigator"))select?.focus({preventScroll:true});
+}
+
 function editorTool(value) {
   state.selectedTool=value;
 
-  if (value==="zoom-in") {
-    state.zoom=Math.min(150,state.zoom+10);
-  } else if (value==="zoom-out") {
-    state.zoom=Math.max(50,state.zoom-10);
+  if(value==="zoom-in"||value==="zoom-out"){
+    state.zoom=Math.max(50,Math.min(150,state.zoom+(value==="zoom-in"?10:-10)));
+    const boards=document.getElementById("artboards");
+    if(boards?.classList.contains("single-artboard")){
+      boards.style.zoom=String(state.zoom/100);
+      const status=document.getElementById("workspace-revision");
+      const project=currentProject();
+      if(status&&project)status.textContent="REVISION "+String(project.revision).padStart(3,"0")+" · "+state.zoom+"%";
+      return;
+    }
   } else if(value==="text") {
+    setEditorPanel("right",true);
     document.getElementById("headline-input")?.focus();
     return;
   } else if(value==="frame") {
     const index=pageNames.indexOf(state.selectedPage);
-    state.selectedPage=pageNames[(index+1)%pageNames.length];
+    navigateCanvasPage(pageNames[(index+1)%pageNames.length]);
+    return;
   }
 
   render();
@@ -7083,9 +7171,11 @@ document.addEventListener("click",event=>{
       break;
 
     case "page":
-      state.selectedPage=value;
-      state.mode="Design";
-      render();
+      navigateCanvasPage(value);
+      break;
+
+    case "page-adjacent":
+      navigateAdjacentPage(Number(value));
       break;
 
     case "apply-headline": {
@@ -7260,6 +7350,7 @@ document.addEventListener("input",event=>{
 });
 
 document.addEventListener("change",event=>{
+  if(event.target.id==="canvas-page-select")navigateCanvasPage(event.target.value);
 
   if(event.target.id==="scenario-select") {
     setScenario(event.target.value);
@@ -7276,6 +7367,9 @@ document.addEventListener("change",event=>{
 });
 
 document.addEventListener("keydown",event=>{
+  if(event.target.id==="editor-canvas"&&(event.key==="PageUp"||event.key==="PageDown")){
+    event.preventDefault();navigateAdjacentPage(event.key==="PageUp"?-1:1);return;
+  }
 
   if(event.key==="Escape" && state.menu) {
     state.menu=null;
