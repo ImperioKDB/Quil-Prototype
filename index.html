@@ -6175,7 +6175,7 @@ function workspace(project) {
     <main class="editor creative-workspace ${state.mode==="Design"?"canvas-first":""} ${state.canvasFocus&&state.mode==="Design"?"canvas-focus-mode":""}" id="main-content">
 
       <div class="edge-island top-island" id="top-island" data-island="top">
-        <button class="island-handle" data-action="edge-island" data-value="top" aria-expanded="false" aria-controls="top-island-content" aria-label="Show workspace navigation"><span class="island-grip"></span><span id="island-mode-label">${state.canvasFocus?"Exit focus":escapeHTML(project.name)+" · "+state.mode}</span>${icon("chevron-down")}</button>
+        <button class="island-handle" data-action="edge-island" data-value="top" aria-expanded="false" aria-controls="top-island-content" aria-label="${state.canvasFocus?"Exit focus":"Show workspace navigation"}"><span class="island-grip"></span><span id="island-mode-label">${state.canvasFocus?"Exit focus":escapeHTML(project.name)+" · "+state.mode}</span>${icon("chevron-down")}</button>
         <div class="island-expanded" id="top-island-content" ${state.mode==="Design"?"inert":""}>
       <header class="editor-header" id="workspace-header" ${state.mode==="Design"&&!state.editorChrome.header?"hidden":""}>
 
@@ -6626,6 +6626,7 @@ function setEdgeIsland(island,open) {
   island.classList.toggle("is-open",open);
   content.inert=!open;
   handle.setAttribute("aria-expanded",String(open));
+  if(!state.canvasFocus)handle.setAttribute("aria-label",(open?"Hide ":"Show ")+(island.dataset.island==="top"?"workspace navigation":"page navigation and editing tools"));
 }
 function closeEdgeIslands() {
   document.querySelectorAll(".canvas-first .edge-island.is-open").forEach(island=>setEdgeIsland(island,false));
@@ -6694,7 +6695,7 @@ function toggleCanvasFocus() {
   syncWorkspaceView();
   closeEdgeIslands();
   const handle=document.querySelector("#top-island .island-handle");
-  if(handle){handle.querySelector("#island-mode-label").textContent=state.canvasFocus?"Exit focus":(currentProject()?.name||"Project")+" · "+state.mode;handle.focus({preventScroll:true});}
+  if(handle){handle.querySelector("#island-mode-label").textContent=state.canvasFocus?"Exit focus":(currentProject()?.name||"Project")+" · "+state.mode;handle.setAttribute("aria-label",state.canvasFocus?"Exit focus":"Show workspace navigation");handle.focus({preventScroll:true});}
   requestAnimationFrame(fitCanvasPage);
 }
 function updateCanvasZoom() {
@@ -6718,7 +6719,8 @@ function fitCanvasPage() {
   const widthScale=(canvas.clientWidth-48)/width;
   const scale=state.canvasFitMode==="page"?Math.min(widthScale,(canvas.clientHeight-110)/height,1.5):Math.min(widthScale,1);
   const next=Math.max(10,Math.floor(scale*100));
-  if(next!==state.zoom){state.zoom=next;updateCanvasZoom();}else updateCanvasZoom();
+  state.zoom=next;
+  updateCanvasZoom();
 }
 function setupCanvasFit() {
   canvasResizeObserver?.disconnect();
@@ -6859,7 +6861,7 @@ function setEditorPanel(side,visible) {
   if(!panel||!button) return;
   state.editorPanels[side]=Boolean(visible);
   if(!visible&&panel.contains(document.activeElement)) {
-    const fallback=button.closest("[hidden]")?document.querySelector(".workspace-view-menu summary"):button;
+    const fallback=button.closest("[hidden],[inert]")?document.querySelector("#top-island .island-handle")||document.querySelector(".workspace-view-menu summary"):button;
     fallback?.focus({preventScroll:true});
   }
   panel.hidden=!visible;
