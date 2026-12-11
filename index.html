@@ -5460,7 +5460,7 @@ function intakePage() {
                 <div class="context-preview-line"></div>
                 <div class="context-preview-line short"></div>
               </div>
-              <div class="context-status">
+              <div class="context-status ${state.intake.name.trim()&&state.intake.description.trim().length>=15?"ready":""}">
                 <span class="context-status-dot"></span>
                 <span id="context-readiness">${state.intake.name.trim()&&state.intake.description.trim().length>=15?"Brief ready":"Draft in progress"}</span>
               </div>
