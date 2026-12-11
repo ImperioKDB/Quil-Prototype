@@ -3559,6 +3559,86 @@ dialog p {
   .creative-workspace .editor-name strong { max-width:38vw; }
 }
 
+
+/* Interaction polish: the sidebar owns its toggle; intake is a compact live composer. */
+@media(min-width:651px){
+  .app-shell { transition:grid-template-columns 320ms cubic-bezier(.22,1,.36,1); }
+  .app-shell .app-sidebar { overflow:hidden; }
+  .app-shell .sidebar-brand { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:40px; margin:0 0 36px; }
+  .app-shell.sidebar-expanded .sidebar-brand .logo { margin:0; min-width:0; flex-shrink:0; }
+  .app-shell .sidebar-brand .sidebar-toggle { display:grid; place-items:center; width:36px;height:36px; flex:0 0 36px;color:#C4D2FF;border:1px solid #354052;border-radius:7px; transition:background 160ms ease,transform 180ms ease; }
+  .app-shell .sidebar-brand .sidebar-toggle:hover { background:#202733; }
+  .app-shell .sidebar-brand .sidebar-toggle:active { transform:scale(.94); }
+  .app-shell.sidebar-collapsed .sidebar-brand { flex-direction:column;justify-content:center;gap:16px;margin-bottom:24px; }
+  .app-shell.sidebar-collapsed .sidebar-brand .logo { margin:0; }
+  .app-shell.sidebar-collapsed .sidebar-toggle svg { transform:rotate(180deg); }
+  .app-shell .sidebar-link { transition:background 160ms ease,color 160ms ease; white-space:nowrap; }
+  .app-shell .sidebar-link:active { background:#2A3650; }
+  .app-shell .sidebar-link span { overflow:hidden;text-overflow:ellipsis; }
+}
+@media(max-width:650px){.app-shell .sidebar-brand{display:none}}
+.studio-intake .intake { max-width:1020px; padding:clamp(22px,3vw,40px) clamp(20px,3vw,42px); }
+.studio-intake .intake-stepper { margin-bottom:30px; gap:16px; }
+.studio-intake .intake-stepper li { position:relative;border:0;padding-bottom:12px; transition:color 180ms ease; }
+.studio-intake .intake-stepper li::before,.studio-intake .intake-stepper li::after { content:"";position:absolute;bottom:0;left:0;right:0;height:2px;border-radius:2px; }
+.studio-intake .intake-stepper li::before { background:#354052; }
+.studio-intake .intake-stepper li::after { background:#8BA7FF;transform:scaleX(0);transform-origin:left;transition:transform 380ms cubic-bezier(.22,1,.36,1); }
+.studio-intake .intake-stepper li.current::after,.studio-intake .intake-stepper li.done::after { transform:scaleX(1); }
+.studio-intake .step-indicator { transition:background 220ms ease,color 220ms ease; }
+.studio-intake .intake-layout { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:clamp(20px,3vw,38px); }
+.studio-intake .intake h1 { font-size:clamp(30px,3vw,42px); margin-bottom:10px; }
+.studio-intake .intake h1:focus { outline:none; }
+.studio-intake .intake-intro { margin-bottom:22px; font-size:15px; }
+.studio-intake .intake-field { margin-bottom:18px; }
+.studio-intake .field { transition:border-color 180ms ease,background 180ms ease,box-shadow 180ms ease; }
+.studio-intake .field:hover { border-color:#8190B0; }
+.studio-intake .field:focus { border-color:#8BA7FF;box-shadow:0 0 0 3px #202F49; }
+.studio-intake textarea.field { min-height:120px; }
+.studio-intake .brief-meta { display:flex;justify-content:space-between;gap:8px;align-items:center;color:#C4C9D3;font-size:12px; }
+.studio-intake .brief-meta #brief-count { padding-top:8px;font-variant-numeric:tabular-nums; }
+.studio-intake .intake-context { padding:20px;background:#141820;border-color:#354052; }
+.studio-intake .context-heading { display:flex;align-items:center;gap:10px;margin-bottom:18px; }
+.studio-intake .context-icon { display:grid;place-items:center;width:36px;height:36px;border-radius:7px;background:#202733;color:#C4D2FF;flex-shrink:0; }
+.studio-intake .context-heading h2 { margin:0;font-size:18px; }
+.studio-intake .context-preview { background:#090B0F;border:1px solid #354052;border-radius:8px;overflow:hidden;padding-bottom:16px; }
+.studio-intake .context-preview-top { display:flex;align-items:center;gap:5px;padding:12px;border-bottom:1px solid #354052; }
+.studio-intake .context-preview-top span { width:6px;height:6px;border-radius:50%;background:#536DAE; }
+.studio-intake .context-preview-body { padding:16px 14px 12px; }
+.studio-intake .context-preview-title { font-family:var(--display);font-size:22px;font-weight:650;letter-spacing:-.035em;color:#F1F0EB;overflow-wrap:anywhere; }
+.studio-intake .context-preview-body p { margin:8px 0 0;max-height:145px;overflow:auto; }
+.studio-intake .context-preview-line { height:5px;background:#202733;width:66%;margin:7px 14px;border-radius:2px; }
+.studio-intake .context-preview-line.short { width:43%; }
+.studio-intake .context-status { display:flex;align-items:center;gap:8px;font-size:13px;color:#C4C9D3;margin-top:14px; }
+.studio-intake .context-status-dot { width:8px;height:8px;border-radius:50%;background:#8BA7FF;transition:background 180ms ease; }
+.studio-intake .context-status.ready .context-status-dot { background:#8BC9A9; }
+.studio-intake .intake-option { transition:background 180ms ease,border-color 180ms ease,transform 180ms ease; }
+.studio-intake .intake-option:hover { border-color:#8BA7FF;background:#202733; }
+.studio-intake .intake-option.selected { background:#202F49;border-color:#8BA7FF; }
+.studio-intake .intake-option:active { transform:scale(.985); }
+.studio-intake .audience-selection { width:21px;height:21px;flex:0 0 21px;border:1px solid #7688B0;border-radius:50%;display:grid;place-items:center;color:#090B0F;transition:background 180ms ease,border-color 180ms ease; }
+.studio-intake .audience-selection svg { width:14px;height:14px;transform:scale(0);transition:transform 220ms cubic-bezier(.2,1.5,.5,1); }
+.studio-intake .selected .audience-selection { background:#C4D2FF;border-color:#C4D2FF; }
+.studio-intake .selected .audience-selection svg { transform:scale(1); }
+.studio-intake .intake-actions { margin-top:22px;padding-top:18px; }
+.studio-intake .intake-actions .btn { transition:transform 180ms ease,background 180ms ease; }
+.studio-intake .intake-actions .btn:active { transform:scale(.97); }
+.studio-intake .intake-actions .btn svg { transition:transform 180ms ease; }
+@media(hover:hover){.studio-intake .intake-actions .btn-primary:hover svg{transform:translateX(3px)}}
+@keyframes quil-intake-in { from{opacity:0;transform:translateX(var(--intake-offset,12px))} to{opacity:1;transform:translateX(0)} }
+@keyframes quil-intake-up { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@media(prefers-reduced-motion:no-preference){
+  .studio-intake .intake-layout[data-direction="back"] { --intake-offset:-12px; }
+  .studio-intake .intake-layout .intake-form { animation:quil-intake-in 280ms cubic-bezier(.22,1,.36,1) both; }
+  .studio-intake .intake-layout .intake-context { animation:quil-intake-up 320ms cubic-bezier(.22,1,.36,1) both; }
+  .studio-intake .intake-layout .intake-option,.studio-intake .intake-layout .blueprint-row { animation:quil-intake-up 260ms cubic-bezier(.22,1,.36,1) backwards; }
+  .studio-intake .intake-layout .intake-option:nth-child(2),.studio-intake .intake-layout .blueprint-row:nth-child(2){animation-delay:35ms}
+  .studio-intake .intake-layout .intake-option:nth-child(3),.studio-intake .intake-layout .blueprint-row:nth-child(3){animation-delay:70ms}
+  .studio-intake .intake-layout .intake-option:nth-child(4){animation-delay:105ms}
+}
+@media(max-width:1050px){.studio-intake .intake-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.studio-intake .intake{padding:20px 16px}.studio-intake .intake-stepper{gap:8px;margin-bottom:24px}.studio-intake .intake-context{padding:16px}}
+@media(prefers-reduced-motion:reduce){.app-shell,.studio-intake *,.studio-intake *::before,.studio-intake *::after{animation:none!important;transition:none!important}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -4826,7 +4906,9 @@ function sidebar(active) {
   return `
     <aside class="app-sidebar" id="app-navigation" aria-label="Application navigation">
 
-      <div class="sidebar-brand">${logo()}</div>
+      <div class="sidebar-brand">${logo()}<button class="icon-btn sidebar-toggle" data-action="toggle-sidebar" aria-controls="app-navigation" aria-expanded="${!state.sidebarCollapsed}" aria-label="${state.sidebarCollapsed?"Expand sidebar":"Collapse sidebar"}" title="${state.sidebarCollapsed?"Expand sidebar":"Collapse sidebar"}">
+          ${icon("panel-left")}
+        </button></div>
 
       <div class="sidebar-label">Workspace</div>
 
@@ -4881,9 +4963,7 @@ function appTop(title) {
     <header class="app-top">
 
       <div class="app-top-leading">
-        <button class="icon-btn sidebar-toggle" data-action="toggle-sidebar" aria-controls="app-navigation" aria-expanded="${!state.sidebarCollapsed}" aria-label="${state.sidebarCollapsed?"Expand sidebar":"Collapse sidebar"}" title="${state.sidebarCollapsed?"Expand sidebar":"Collapse sidebar"}">
-          ${icon("panel-left")}
-        </button>
+
         <p>Workspace / ${escapeHTML(title)}</p>
       </div>
 
@@ -5288,8 +5368,8 @@ function intakePage() {
 
   if (step===0) {
     content = `
-      <h1>Start with an idea.</h1>
-      <p class="intake-intro">Describe what you're building. Quil uses this brief to establish your product's direction.</p>
+      <h1 tabindex="-1">Start with an idea.</h1>
+      <p class="intake-intro">Describe what you want to build and what it should help people do.</p>
       <div class="intake-field">
         <label class="field-label" for="project-title">Project name</label>
         <input class="field" id="project-title" maxlength="70" placeholder="e.g. Forma Studio"
@@ -5300,14 +5380,14 @@ function intakePage() {
         <textarea class="field" id="project-description" maxlength="1000"
           placeholder="What are you building? What should it help people do?"
           aria-describedby="brief-hint">${escapeHTML(state.intake.description)}</textarea>
-        <p class="brief-hint" id="brief-hint">Describe the purpose in at least 15 characters.</p>
+        <div class="brief-meta"><p class="brief-hint" id="brief-hint">At least 15 characters.</p><span id="brief-count">${state.intake.description.length}/1000</span></div>
       </div>
     `;
   }
 
   if (step===1) {
     content = `
-      <h1>Who is it for?</h1>
+      <h1 tabindex="-1">Who is it for?</h1>
       <p class="intake-intro">Choose the primary audience for <strong>${escapeHTML(state.intake.name)}</strong>.</p>
       <div class="intake-options" role="group" aria-label="Primary audience">
         ${audiences.map(([audience,description,glyph])=>`
@@ -5315,7 +5395,7 @@ function intakePage() {
             data-action="audience" data-value="${audience}" aria-pressed="${state.intake.audience===audience}">
             <span class="audience-icon">${icon(glyph)}</span>
             <span class="audience-copy"><strong>${audience}</strong><span>${description}</span></span>
-            ${icon(state.intake.audience===audience?"check-circle-2":"circle")}
+            <span class="audience-selection" aria-hidden="true">${icon("check")}</span>
           </button>
         `).join("")}
       </div>
@@ -5324,7 +5404,7 @@ function intakePage() {
 
   if (step===2) {
     content = `
-      <h1>Review your blueprint.</h1>
+      <h1 tabindex="-1">Review your blueprint.</h1>
       <p class="intake-intro">Confirm the proposed pages before creating your project. This is a fixed demonstration structure, not a live AI result.</p>
       <div class="intake-blueprint" aria-label="Proposed pages">
         ${pages.map(([name,description],i)=>`
@@ -5353,7 +5433,7 @@ function intakePage() {
               </li>
             `).join("")}
           </ol>
-          <div class="intake-layout">
+          <div class="intake-layout" data-step="${step}">
             <div class="intake-form">
               ${content}
               <div class="error-text" id="intake-error" role="alert" hidden></div>
@@ -5367,27 +5447,84 @@ function intakePage() {
               </div>
             </div>
             <aside class="intake-context" aria-label="Project context">
-              <div class="intake-context-art" aria-hidden="true">
-                <svg viewBox="0 0 260 145" fill="none" focusable="false">
-                  <path d="M130 40V66M45 66H215M45 66V96M130 66V96M215 66V96" stroke="#8BA7FF" stroke-width="1.5"/>
-                  <rect x="94" y="10" width="72" height="34" rx="6" fill="#202733" stroke="#8BA7FF"/>
-                  <path d="M110 21H150M110 32H137" stroke="#C4D2FF" stroke-width="2.5" stroke-linecap="round"/>
-                  ${[20,105,190].map((x,i)=>`<rect x="${x}" y="96" width="50" height="34" rx="5" fill="${step===2?"#C4D2FF":"#202733"}" stroke="#8BA7FF"/><path d="M${x+10} 107H${x+40}M${x+10} 117H${x+31}" stroke="${step===2?"#465C99":"#8BA7FF"}" stroke-width="2" stroke-linecap="round"/>`).join("")}
-                </svg>
+              <div class="context-heading">
+                <span class="context-icon">${icon("layout-template")}</span>
+                <h2>Project brief</h2>
               </div>
-              <h2>${step===0?"A clear starting point":escapeHTML(state.intake.name)}</h2>
-              ${step===0?`<p>Your brief becomes the foundation for the project's pages and design decisions.</p>`:`
-                <dl class="intake-context-details">
-                  <dt>Product brief</dt><dd>${escapeHTML(state.intake.description)}</dd>
-                  ${step===2?`<dt>Audience</dt><dd>${escapeHTML(state.intake.audience)}</dd><dt>Proposed pages</dt><dd>3 pages</dd>`:""}
-                </dl>
-              `}
+              <div class="context-preview">
+                <div class="context-preview-top"><span></span><span></span><span></span></div>
+                <div class="context-preview-body">
+                  <div class="context-preview-title" id="context-name">${escapeHTML(state.intake.name)||"Untitled project"}</div>
+                  <p id="context-brief">${escapeHTML(state.intake.description)||"Your product brief will appear here as you type."}</p>
+                </div>
+                <div class="context-preview-line"></div>
+                <div class="context-preview-line short"></div>
+              </div>
+              <div class="context-status">
+                <span class="context-status-dot"></span>
+                <span id="context-readiness">${state.intake.name.trim()&&state.intake.description.trim().length>=15?"Brief ready":"Draft in progress"}</span>
+              </div>
+              ${step>=1?`<dl class="intake-context-details"><dt>Audience</dt><dd id="context-audience">${escapeHTML(state.intake.audience)}</dd>${step===2?"<dt>Proposed pages</dt><dd>3 demo pages</dd>":""}</dl>`:""}
             </aside>
           </div>
         </section>
       </main>
     </div>
   `;
+}
+
+function updateIntakeStep(direction) {
+  const section=document.querySelector(".studio-intake .intake");
+  if(!section){render();return}
+  const template=document.createElement("template");
+  template.innerHTML=intakePage();
+  const incoming=template.content.querySelector(".intake");
+  const currentStepper=section.querySelector(".intake-stepper");
+  const nextStepper=incoming.querySelector(".intake-stepper");
+  // Update progress in place so the active underline and indicators can animate.
+  Array.from(currentStepper.children).forEach((item,i)=>{
+    const fresh=nextStepper.children[i];
+    item.className=fresh.className;
+    if(fresh.hasAttribute("aria-current"))item.setAttribute("aria-current","step");
+    else item.removeAttribute("aria-current");
+    item.querySelector(".step-indicator").innerHTML=fresh.querySelector(".step-indicator").innerHTML;
+  });
+  const layout=incoming.querySelector(".intake-layout");
+  layout.dataset.direction=direction;
+  section.querySelector(".intake-layout").replaceWith(layout);
+  refreshIcons();
+  layout.querySelector("h1")?.focus({preventScroll:true});
+  section.scrollIntoView({block:"nearest",behavior:"instant"});
+}
+
+function selectIntakeAudience(button,value) {
+  if(state.intakeStep!==1||!ensureSession())return;
+  const group=button.closest(".intake-options");
+  if(!group)return;
+  state.intake.audience=value;
+  group.querySelectorAll("[data-action='audience']").forEach(item=>{
+    const selected=item===button;
+    item.classList.toggle("selected",selected);
+    item.setAttribute("aria-pressed",String(selected));
+  });
+  const summary=document.getElementById("context-audience");
+  if(summary)summary.textContent=value;
+}
+
+function updateIntakeDraft(target) {
+  if(state.intakeStep!==0||!target.closest(".studio-intake"))return;
+  if(target.id==="project-title")state.intake.name=target.value;
+  else if(target.id==="project-description")state.intake.description=target.value;
+  else return;
+  const set=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value};
+  set("context-name",state.intake.name.trim()||"Untitled project");
+  set("context-brief",state.intake.description.trim()||"Your product brief will appear here as you type.");
+  set("brief-count",state.intake.description.length+"/1000");
+  const ready=Boolean(state.intake.name.trim()&&state.intake.description.trim().length>=15);
+  set("context-readiness",ready?"Brief ready":"Draft in progress");
+  document.querySelector(".intake-context .context-status")?.classList.toggle("ready",ready);
+  const error=document.getElementById("intake-error");
+  if(error&&ready)error.hidden=true;
 }
 
 function intakeNext() {
@@ -5409,7 +5546,7 @@ function intakeNext() {
 
   if (state.intakeStep<2) {
     state.intakeStep++;
-    render();
+    updateIntakeStep("forward");
     return;
   }
 
@@ -6800,14 +6937,13 @@ document.addEventListener("click",event=>{
         go("/projects");
       } else {
         state.intakeStep--;
-        render();
+        updateIntakeStep("back");
       }
 
       break;
 
     case "audience":
-      state.intake.audience=value;
-      render();
+      selectIntakeAudience(button,value);
       break;
 
     case "editor-mode":
@@ -6981,6 +7117,7 @@ document.addEventListener("click",event=>{
 });
 
 document.addEventListener("input",event=>{
+  if(event.target.id==="project-title"||event.target.id==="project-description")updateIntakeDraft(event.target);
 
   if(event.target.id==="project-search") {
     state.search=event.target.value;
