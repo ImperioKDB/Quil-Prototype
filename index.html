@@ -4369,7 +4369,8 @@ function commitCanvasText(cancel=false) {
   if(!edit)return;
   activeCanvasEdit=null;
   const {node,projectId,page,key,original}=edit;
-  const next=node.textContent.replace(/\s+/g," ").trim().slice(0,key==="body"?500:key==="heading"?120:100);
+  const raw=node.textContent.trim();
+  const next=raw===original?original:raw.replace(/\s+/g," ").slice(0,key==="body"?500:key==="heading"?120:100);
   node.removeAttribute("contenteditable");node.classList.remove("text-editing");node.textContent=cancel||!next?original:next;
   if(cancel||!next||next===original)return;
   const project=currentProject();
@@ -4433,6 +4434,7 @@ function zoomAtCanvasPoint(x,y) {
   positionCanvasImageTools();
 }
 function validCanvasImageURL(raw) {
+  if(typeof raw!=="string"||raw.length>2048)return null;
   try{const url=new URL(raw);return url.protocol==="https:"&&!url.username&&!url.password?url.href:null;}catch{return null;}
 }
 function openCanvasImageDialog(kind) {
@@ -4444,7 +4446,7 @@ function openCanvasImageDialog(kind) {
   const choices=[["Architecture",photo.forma],["Landscape",photo.atlas],["Objects",photo.objects],["Interior",photo.collection],["Facade",photo.about]];
   let fields="";
   if(kind==="replace"){
-    fields=`<p>Choose a sample image or enter an HTTPS image URL.</p><label class="field-label" for="canvas-image-source">Sample images</label><select class="field" id="canvas-image-source"><option value="">Custom image URL</option>${choices.map(([label,url])=>`<option value="${escapeHTML(url)}">${label}</option>`).join("")}</select><label class="field-label" for="canvas-image-url">Image URL</label><input class="field" id="canvas-image-url" type="url" placeholder="https://example.com/image.jpg" value="${escapeHTML(d.src)}"><p class="brief-hint">External images must be publicly accessible. No upload is performed.</p>`;
+    fields=`<p>Choose a sample image or enter an HTTPS image URL.</p><label class="field-label" for="canvas-image-source">Sample images</label><select class="field" id="canvas-image-source"><option value="">Custom image URL</option>${choices.map(([label,url])=>`<option value="${escapeHTML(url)}">${label}</option>`).join("")}</select><label class="field-label" for="canvas-image-url">Image URL</label><input class="field" id="canvas-image-url" type="url" maxlength="2048" placeholder="https://example.com/image.jpg" value="${escapeHTML(d.src)}"><p class="brief-hint">External images must be publicly accessible. No upload is performed.</p>`;
   }else if(kind==="edit"){
     fields=`<div class="canvas-image-edit-preview"><img src="${escapeHTML(d.src)}" alt="" style="object-fit:${d.fit};object-position:${d.position}"></div><label class="field-label" for="canvas-image-fit">Image fit</label><select class="field" id="canvas-image-fit"><option value="cover" ${d.fit==="cover"?"selected":""}>Fill (crop to frame)</option><option value="contain" ${d.fit==="contain"?"selected":""}>Fit entire image</option></select><label class="field-label" for="canvas-image-position">Focal position</label><select class="field" id="canvas-image-position">${["center","top","bottom","left","right"].map(v=>`<option value="${v}" ${d.position===v?"selected":""}>${v[0].toUpperCase()+v.slice(1)}</option>`).join("")}</select><label class="field-label" for="canvas-image-alt">Alternative text</label><input class="field" id="canvas-image-alt" maxlength="200" value="${escapeHTML(d.alt)}">`;
   }else{
@@ -4452,14 +4454,32 @@ function openCanvasImageDialog(kind) {
   }
   openModal(`<div class="canvas-image-dialog"><h2>${kind==="replace"?"Replace image":kind==="edit"?"Edit image":"Delete image?"}</h2>${fields}<p id="canvas-image-error" class="error-text" role="alert" hidden></p><div class="dialog-actions"><button class="btn btn-secondary" data-action="close-modal">Cancel</button><button class="btn ${kind==="delete"?"btn-danger":"btn-primary"}" data-action="canvas-image-confirm">${kind==="delete"?"Delete image":"Apply changes"}</button></div></div>`);
 }
-function confirmCanvasImage() {
+function checkCanvasImage(url) {
+  return new Promise(resolve=>{
+    const probe=new Image();
+    let settled=false;
+    const finish=valid=>{if(settled)return;settled=true;clearTimeout(timer);probe.onload=null;probe.onerror=null;resolve(valid);};
+    const timer=setTimeout(()=>finish(false),8000);
+    probe.onload=()=>finish(probe.naturalWidth>0);
+    probe.onerror=()=>finish(false);
+    probe.src=url;
+  });
+}
+async function confirmCanvasImage() {
   const target=canvasImageDialog,project=currentProject();
-  if(!target||!ensureSession()||project?.id!==target.projectId||state.selectedPage!==target.page)return;
+  if(!target||!modal.open||!ensureSession()||project?.id!==target.projectId||state.selectedPage!==target.page)return;
   const current=canvasPageData(project,target.page).image;
   let image={...current};
   if(target.kind==="replace"){
     const url=validCanvasImageURL(document.getElementById("canvas-image-url")?.value.trim());
     if(!url){showError("canvas-image-error","Enter a valid HTTPS image URL.");return;}
+    const confirm=modal.querySelector('[data-action="canvas-image-confirm"]');
+    if(confirm?.disabled)return;
+    if(confirm){confirm.disabled=true;confirm.textContent="Checking image…";}
+    const valid=await checkCanvasImage(url);
+    if(canvasImageDialog!==target||!modal.open||!authenticated()||currentProject()?.id!==target.projectId||state.selectedPage!==target.page)return;
+    if(confirm){confirm.disabled=false;confirm.textContent="Apply changes";}
+    if(!valid){showError("canvas-image-error","This image could not be loaded. Try another public image URL.");return;}
     image={...image,src:url,deleted:false};
   }else if(target.kind==="edit"){
     image.fit=document.getElementById("canvas-image-fit")?.value==="contain"?"contain":"cover";
@@ -4485,10 +4505,10 @@ function setupCanvasInteractions() {
     else if(!event.target.closest("[data-canvas-image],button,[contenteditable]")){event.preventDefault();clearCanvasImage();zoomAtCanvasPoint(event.clientX,event.clientY);}
   }
   canvas.addEventListener("dblclick",event=>{if(Date.now()-lastTouch>600)doubleAction(event);});
-  canvas.addEventListener("pointerdown",event=>{if(event.pointerType==="touch")down={x:event.clientX,y:event.clientY,id:event.pointerId};});
+  canvas.addEventListener("pointerdown",event=>{if(event.pointerType==="touch"&&event.isPrimary)down={x:event.clientX,y:event.clientY,id:event.pointerId};else if(event.pointerType==="touch"){down=null;lastTap=null;}});
   canvas.addEventListener("pointercancel",()=>{down=null;lastTap=null;});
   canvas.addEventListener("pointerup",event=>{
-    if(event.pointerType!=="touch"||!down||down.id!==event.pointerId)return;
+    if(event.pointerType!=="touch"||!down||down.id!==event.pointerId||!event.isPrimary)return;
     const moved=Math.hypot(event.clientX-down.x,event.clientY-down.y)>10;down=null;
     if(moved||state.selectedTool==="hand"){lastTap=null;return;}
     const target=event.target.closest("[data-edit-text],[data-canvas-image],button")||canvas,now=Date.now();
@@ -8107,8 +8127,7 @@ document.addEventListener("change",event=>{
 });
 
 document.addEventListener("keydown",event=>{
-  if(modal.open||palette.open)return;
-  if(event.key==="Escape"&&selectedCanvasImage){clearCanvasImage();event.preventDefault();return;}
+  if(!modal.open&&!palette.open&&event.key==="Escape"&&selectedCanvasImage){clearCanvasImage();event.preventDefault();return;}
   if(event.key==="Escape"&&document.querySelector(".workspace-view-menu[open]")){
     const menu=document.querySelector(".workspace-view-menu[open]");menu.open=false;menu.querySelector("summary")?.focus();event.preventDefault();return;
   }
