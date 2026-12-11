@@ -25,7 +25,7 @@ Refine the original prototype preferred by the collaborator. Work in the prototy
 - [x] Replace rejected atmospheric laptop-photo hero with the supplied reference-inspired editorial portrait design.
 - [ ] Verify desktop and mobile rendering, first-screen CTA visibility, font and portrait loading, overlap/edge blending and reduced-motion behavior.
 - [x] Editorial hero accepted by user; full viewport QA remains pending.
-- [x] Reconstruct marketing footer with editorial brand signature and functional navigation.
+- [x] Replace oversized editorial footer with compact, layered-wave footer inspired by user's reference; retain functional navigation.
 - [ ] Verify footer layout, link navigation and return-to-top on desktop and mobile.
 - [ ] Final collaborator review and approval.
 - [ ] React integration in the application repo, only after approval.
@@ -85,3 +85,10 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - User approved the current hero; left all content before the footer unchanged. New footer uses existing logo, concise product description, Explore and Your studio navigation, return-to-hero control and oversized periwinkle QUIL. typography with restrained geometric artwork.
 - No fabricated social links, policies or endorsements. Existing anchors and authentication routes retained; no added dependencies. Responsive layout and reduced-motion rule included.
 - Source checks and inline JavaScript syntax passed. Actual desktop/mobile visual acceptance and navigation behavior remain pending. No merge or live deployment.
+
+## Compact flowing footer — current iteration
+- Code commit: b844a892b5e5cdaedf036b45dbf4b71584f8fa99.
+- User rejected the oversized wordmark and supplied a curved, layered footer reference. Removed giant wordmark and its geometry. New footer uses an original four-layer SVG wave composition in pale periwinkle, brand blue, slate and graphite; existing logo, concise identity, Explore and Your studio links, return-to-top and compact copyright bar.
+- Desktop footer body uses a 218px minimum height with content-driven height; smaller screens reflow the links and keep artwork below interactive text. No new dependencies or animation loops. Reduced-motion rule included.
+- Static checks and inline JavaScript syntax passed: four wave paths, oversized wordmark removed, existing links preserved, mobile and reduced-motion styles present, all other homepage content and application source unchanged.
+- Pending actual browser checks: wave boundaries, text contrast and positioning, link navigation and desktop/mobile visual acceptance. No production merge or deployment.
