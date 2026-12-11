@@ -3428,13 +3428,6 @@ dialog p {
 .studio-intake .field { background:#141820; border-color:#566179; min-height:48px;font-size:16px; }
 .studio-intake textarea.field { min-height:156px; resize:vertical; }
 .studio-intake .brief-hint { font-size:13px;color:#C4C9D3; margin-top:8px; }
-.studio-intake .intake-context { min-width:0; padding:24px; background:linear-gradient(145deg,#202733,#141820); border:1px solid #35486E; border-radius:9px; }
-.studio-intake .intake-context-art { margin:0 -6px 20px; }
-.studio-intake .intake-context-art svg { width:100%;height:auto;display:block; }
-.studio-intake .intake-context h2 { font-family:var(--display); font-size:24px; font-weight:600; letter-spacing:-.035em; margin:0 0 12px; overflow-wrap:anywhere; }
-.studio-intake .intake-context p,.studio-intake .intake-context dd { color:#C4C9D3; font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap; }
-.studio-intake .intake-context dt { color:#F1F0EB; font-size:14px;font-weight:600;margin:16px 0 5px; }
-.studio-intake .intake-context dd { margin:0; }
 .studio-intake .intake-options { gap:10px; }
 .studio-intake .intake-option { gap:14px;padding:14px;text-align:left;min-height:74px;color:#F1F0EB;border-color:#354052; }
 .studio-intake .intake-option.selected { background:#202F49;border-color:#8BA7FF;color:#F1F0EB; }
@@ -3458,8 +3451,6 @@ dialog p {
 .studio-intake .intake-actions .btn-primary:hover { background:#DDE5FF; }
 @media(max-width:1050px) {
   .studio-intake .intake-layout { grid-template-columns:minmax(0,1fr); }
-  .studio-intake .intake-context { padding:20px; }
-  .studio-intake .intake-context-art { display:none; }
 }
 @media(max-width:560px) {
   .studio-intake .intake { padding:24px 16px; }
@@ -3596,21 +3587,6 @@ dialog p {
 .studio-intake textarea.field { min-height:120px; }
 .studio-intake .brief-meta { display:flex;justify-content:space-between;gap:8px;align-items:center;color:#C4C9D3;font-size:12px; }
 .studio-intake .brief-meta #brief-count { padding-top:8px;font-variant-numeric:tabular-nums; }
-.studio-intake .intake-context { padding:20px;background:#141820;border-color:#354052; }
-.studio-intake .context-heading { display:flex;align-items:center;gap:10px;margin-bottom:18px; }
-.studio-intake .context-icon { display:grid;place-items:center;width:36px;height:36px;border-radius:7px;background:#202733;color:#C4D2FF;flex-shrink:0; }
-.studio-intake .context-heading h2 { margin:0;font-size:18px; }
-.studio-intake .context-preview { background:#090B0F;border:1px solid #354052;border-radius:8px;overflow:hidden;padding-bottom:16px; }
-.studio-intake .context-preview-top { display:flex;align-items:center;gap:5px;padding:12px;border-bottom:1px solid #354052; }
-.studio-intake .context-preview-top span { width:6px;height:6px;border-radius:50%;background:#536DAE; }
-.studio-intake .context-preview-body { padding:16px 14px 12px; }
-.studio-intake .context-preview-title { font-family:var(--display);font-size:22px;font-weight:650;letter-spacing:-.035em;color:#F1F0EB;overflow-wrap:anywhere; }
-.studio-intake .context-preview-body p { margin:8px 0 0;max-height:145px;overflow:auto; }
-.studio-intake .context-preview-line { height:5px;background:#202733;width:66%;margin:7px 14px;border-radius:2px; }
-.studio-intake .context-preview-line.short { width:43%; }
-.studio-intake .context-status { display:flex;align-items:center;gap:8px;font-size:13px;color:#C4C9D3;margin-top:14px; }
-.studio-intake .context-status-dot { width:8px;height:8px;border-radius:50%;background:#8BA7FF;transition:background 180ms ease; }
-.studio-intake .context-status.ready .context-status-dot { background:#8BC9A9; }
 .studio-intake .intake-option { transition:background 180ms ease,border-color 180ms ease,transform 180ms ease; }
 .studio-intake .intake-option:hover { border-color:#8BA7FF;background:#202733; }
 .studio-intake .intake-option.selected { background:#202F49;border-color:#8BA7FF; }
@@ -3636,7 +3612,7 @@ dialog p {
   .studio-intake .intake-layout .intake-option:nth-child(4){animation-delay:105ms}
 }
 @media(max-width:1050px){.studio-intake .intake-layout{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.studio-intake .intake{padding:20px 16px}.studio-intake .intake-stepper{gap:8px;margin-bottom:24px}.studio-intake .intake-context{padding:16px}}
+@media(max-width:560px){.studio-intake .intake{padding:20px 16px}.studio-intake .intake-stepper{gap:8px;margin-bottom:24px}}
 @media(prefers-reduced-motion:reduce){.app-shell,.studio-intake *,.studio-intake *::before,.studio-intake *::after{animation:none!important;transition:none!important}}
 
 
@@ -3671,6 +3647,28 @@ dialog p {
 @media(max-width:560px){.studio-intake .intake-stepper{gap:6px}.studio-intake .intake-stepper li{font-size:12px}.studio-intake .prompt-options{gap:6px}.studio-intake .prompt-option{font-size:12px;padding:8px}.studio-intake .prompt-option > svg:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.studio-intake .prompt-option{transition:none!important}}
 
+
+
+/* Focused question flow: one reading column, no persistent side preview. */
+.studio-intake .intake {
+  width:100%; max-width:740px; margin-inline:auto;
+  padding:clamp(28px,5vh,64px) clamp(20px,4vw,40px) 32px;
+}
+.studio-intake .intake-layout,.studio-intake .intake-layout[data-step="0"] {
+  display:block; min-width:0;
+}
+.studio-intake .intake-stepper { margin-bottom:clamp(32px,6vh,64px); }
+.studio-intake .intake-form { width:100%; min-width:0; }
+.studio-intake .intake h1 { font-size:clamp(32px,3.6vw,48px); }
+.studio-intake .intake-actions { margin-top:28px; }
+.studio-intake .intake-review { margin:0 0 24px; padding:0; border-top:1px solid #354052; }
+.studio-intake .intake-review > div { padding:14px 0; border-bottom:1px solid #354052; }
+.studio-intake .intake-review dt { font-size:13px; color:#C4C9D3; margin-bottom:5px; }
+.studio-intake .intake-review dd { margin:0; font-size:15px; line-height:1.6; color:#F1F0EB; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:560px) {
+  .studio-intake .intake { padding:24px 16px 28px; }
+  .studio-intake .intake-stepper { margin-bottom:28px; }
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -5529,6 +5527,11 @@ function intakePage() {
     content = `
       <h1 tabindex="-1">Review your blueprint.</h1>
       <p class="intake-intro">Confirm the proposed pages before creating your project. This is a fixed demonstration structure, not a live AI result.</p>
+      <dl class="intake-review" aria-label="Your answers">
+        <div><dt>Project name</dt><dd>${escapeHTML(state.intake.name)}</dd></div>
+        <div><dt>Product brief</dt><dd>${escapeHTML(state.intake.description)}</dd></div>
+        <div><dt>Audience</dt><dd>${escapeHTML(state.intake.audience)}</dd></div>
+      </dl>
       <div class="intake-blueprint" aria-label="Proposed pages">
         ${pages.map(([name,description],i)=>`
           <div class="blueprint-row">
@@ -5569,26 +5572,7 @@ function intakePage() {
                 </button>
               </div>
             </div>
-            <aside class="intake-context" aria-label="Project context">
-              <div class="context-heading">
-                <span class="context-icon">${icon("layout-template")}</span>
-                <h2>Project brief</h2>
-              </div>
-              <div class="context-preview">
-                <div class="context-preview-top"><span></span><span></span><span></span></div>
-                <div class="context-preview-body">
-                  <div class="context-preview-title" id="context-name">${escapeHTML(state.intake.name)||"Untitled project"}</div>
-                  <p id="context-brief">${escapeHTML(state.intake.description)||"Your brief will appear here in the next step."}</p>
-                </div>
-                <div class="context-preview-line"></div>
-                <div class="context-preview-line short"></div>
-              </div>
-              <div class="context-status ${nameStatus.kind==="available"&&state.intake.description.trim().length>=15?"ready":""}">
-                <span class="context-status-dot"></span>
-                <span id="context-readiness">${nameStatus.kind==="available"&&state.intake.description.trim().length>=15?"Brief ready":"Draft in progress"}</span>
-              </div>
-              ${step>=2?`<dl class="intake-context-details"><dt>Audience</dt><dd id="context-audience">${escapeHTML(state.intake.audience)}</dd>${step===3?"<dt>Proposed pages</dt><dd>3 demo pages</dd>":""}</dl>`:""}
-            </aside>
+
           </div>
         </section>
       </main>
@@ -5630,8 +5614,6 @@ function selectIntakeAudience(button,value) {
     item.classList.toggle("selected",selected);
     item.setAttribute("aria-pressed",String(selected));
   });
-  const summary=document.getElementById("context-audience");
-  if(summary)summary.textContent=value;
 }
 
 function updateIntakeDraft(target) {
@@ -5639,13 +5621,9 @@ function updateIntakeDraft(target) {
   if(target.id==="project-title"&&state.intakeStep===0){state.intake.name=target.value;refreshIntakeName();}
   else if(target.id==="project-description"&&state.intakeStep===1)state.intake.description=target.value;
   else return;
-  const set=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value};
-  set("context-name",state.intake.name.trim()||"Untitled project");
-  set("context-brief",state.intake.description.trim()||"Your product brief will appear here as you type.");
-  set("brief-count",state.intake.description.length+"/1000");
+  const count=document.getElementById("brief-count");
+  if(count)count.textContent=state.intake.description.length+"/1000";
   const ready=intakeNameStatus(state.intake.name).kind==="available"&&state.intake.description.trim().length>=15;
-  set("context-readiness",ready?"Brief ready":"Draft in progress");
-  document.querySelector(".intake-context .context-status")?.classList.toggle("ready",ready);
   const error=document.getElementById("intake-error");
   if(error&&(state.intakeStep===0?intakeNameStatus(state.intake.name).kind==="available":ready))error.hidden=true;
 }
