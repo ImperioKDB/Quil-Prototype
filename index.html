@@ -5438,7 +5438,7 @@ function dashboard() {
           </div>
           <section class="studio-launchpad" aria-label="Start a new project">
             <a class="launchpad-main" href="#/new">
-              <div class="launchpad-copy"><span class="launchpad-icon">${icon("plus")}</span><h2>Start something new.</h2><span>Begin with a blank brief ${icon("arrow-up-right")}</span></div>
+              <div class="launchpad-copy"><span class="launchpad-icon">${icon("plus")}</span><h2>${state.intake.name||state.intake.description?"Continue your idea.":"Start something new."}</h2><span>${state.intake.name||state.intake.description?"Resume your project brief":"Begin with a blank brief"} ${icon("arrow-up-right")}</span></div>
               <svg class="launchpad-art" viewBox="0 0 280 160" fill="none" aria-hidden="true" focusable="false">
                 <path d="M156 -28C72 14 97 63 166 82S273 123 215 183" stroke="#536DAE" stroke-width="56" stroke-linecap="round"/>
                 <path d="M156 -28C72 14 97 63 166 82S273 123 215 183" stroke="#8BA7FF" stroke-width="1.4"/>
@@ -6588,7 +6588,7 @@ function generateProposal() {
     value:"#465C99"
   };
 
-  showWorkspaceContext("Review",false);
+  if(state.workspaceContext!=="Review")showWorkspaceContext("Review",false);
   refreshProposalUI();
 
   toast("Sample design proposal is ready for review.");
@@ -7211,6 +7211,7 @@ function render() {
   canvasResizeObserver?.disconnect();
 
   const path=route();
+  if(!path.startsWith("/p/"))state.workspaceContext=null;
 
   if(state.restoring) {
 
@@ -7331,7 +7332,12 @@ function render() {
 
     }
 
+    const oldCanvas=document.getElementById("editor-canvas");
+    const sameCanvas=oldCanvas&&oldCanvas.dataset.projectId===project.id;
+    const previousScroll=sameCanvas?{top:oldCanvas.scrollTop,left:oldCanvas.scrollLeft}:null;
     app.innerHTML=workspace(project);
+    const newCanvas=document.getElementById("editor-canvas");
+    if(newCanvas){newCanvas.dataset.projectId=project.id;if(previousScroll){newCanvas.scrollTop=previousScroll.top;newCanvas.scrollLeft=previousScroll.left;}}
 
     setupResize();
     setupCanvasFit();
