@@ -3788,6 +3788,65 @@ dialog p {
 }
 @media(prefers-reduced-motion:reduce){.creative-workspace,.creative-workspace *{transition:none!important;animation:none!important}}
 
+
+/* Edge islands: no permanent toolbar footprint; reveal on hover, wheel, click or keyboard. */
+.creative-workspace:not(.canvas-first) .top-island,.creative-workspace:not(.canvas-first) .top-island .island-expanded { display:contents; }
+.creative-workspace:not(.canvas-first) .top-island .island-handle { display:none; }
+.creative-workspace.canvas-first .editor-body { display:grid; grid-template-columns:0 minmax(0,1fr) 0!important; transition:none; }
+.creative-workspace.canvas-first .editor-left:not([hidden]),.creative-workspace.canvas-first .editor-right:not([hidden]) { position:absolute; top:58px; bottom:56px; width:var(--left-width,220px); z-index:22; border:1px solid #354052; border-radius:10px; box-shadow:0 8px 24px #090B0F80; }
+.creative-workspace.canvas-first .editor-left { left:12px; }
+.creative-workspace.canvas-first .editor-right:not([hidden]) { right:12px; width:var(--right-width,280px); }
+.creative-workspace.canvas-first .single-canvas-shell { grid-column:2; overflow:visible; isolation:auto; }
+.creative-workspace.canvas-first .single-canvas-shell > .canvas { min-height:0; height:auto; }
+.creative-workspace.canvas-first .single-canvas-shell .canvas-content { min-height:100%; padding:56px 24px 62px; align-items:safe center; }
+.creative-workspace.canvas-first .edge-island { position:absolute; left:50%; transform:translateX(-50%); z-index:40; display:flex; flex-direction:column; align-items:center; max-width:calc(100% - 20px); pointer-events:none; }
+.creative-workspace.canvas-first .top-island { top:0; }
+.creative-workspace.canvas-first .bottom-island { bottom:0; }
+.creative-workspace.canvas-first .island-handle { pointer-events:auto; display:flex; align-items:center; justify-content:center; gap:9px; height:30px; min-width:112px; max-width:calc(100vw - 32px); padding:0 14px; border:1px solid #354052; background:#141820; color:#DDE5FF; font-size:11px; font-weight:600; white-space:nowrap; border-radius:0 0 14px 14px; transition:background .18s ease,border-color .18s ease; }
+.creative-workspace.canvas-first .bottom-island .island-handle { border-radius:14px 14px 0 0; }
+.creative-workspace.canvas-first .island-handle:hover,.creative-workspace.canvas-first .island-handle:focus-visible { background:#202733; border-color:#8BA7FF; }
+.creative-workspace.canvas-first .island-grip { width:22px; height:3px; border-radius:9px; background:#8BA7FF; flex-shrink:0; }
+.creative-workspace.canvas-first .island-handle svg { width:13px; height:13px; }
+.creative-workspace.canvas-first #island-mode-label,.creative-workspace.canvas-first #island-page-label { overflow:hidden; text-overflow:ellipsis; }
+.creative-workspace.canvas-first .island-expanded { position:absolute; left:50%; width:max-content; max-width:calc(100vw - 24px); background:#141820; border:1px solid #354052; border-radius:14px; box-shadow:0 10px 32px #090B0F80; visibility:hidden; opacity:0; pointer-events:none; transform:translateX(-50%) translateY(var(--island-shift,-8px)) scale(.96); transform-origin:center top; transition:opacity .19s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility 0s .28s; }
+.creative-workspace.canvas-first .top-island .island-expanded { top:29px; display:flex; align-items:center; flex-wrap:wrap; justify-content:center; padding:7px; gap:8px; }
+.creative-workspace.canvas-first .bottom-island .island-expanded { bottom:29px; --island-shift:8px; transform-origin:center bottom; overflow:hidden; }
+.creative-workspace.canvas-first .edge-island.is-open .island-expanded { visibility:visible; opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0) scale(1); transition-delay:0s; }
+.creative-workspace.canvas-first .edge-island.is-open .island-handle svg { transform:rotate(180deg); }
+.creative-workspace.canvas-first .top-island .editor-header:not([hidden]) { display:contents; }
+.creative-workspace.canvas-first .top-island .editor-name { order:1; padding:0 4px; gap:5px; }
+.creative-workspace.canvas-first .top-island .editor-modes:not([hidden]) { order:2; display:flex; flex-shrink:1; min-width:0; max-width:100%; overflow:auto; padding:0 4px; gap:3px; border:0; border-inline:1px solid #354052; }
+.creative-workspace.canvas-first .top-island .editor-modes button { padding:6px 9px; white-space:nowrap; }
+.creative-workspace.canvas-first .top-island .editor-actions { order:3; gap:2px; }
+.creative-workspace.canvas-first .top-island .editor-actions .icon-btn,.creative-workspace.canvas-first .top-island .editor-name .icon-btn { width:32px; height:34px; }
+.creative-workspace.canvas-first .top-island .editor-statuses { order:5; width:auto; gap:8px; }
+.creative-workspace.canvas-first .top-island .editor-status { font-size:11px; }
+.creative-workspace.canvas-first .top-island .canvas-view-dock { order:4; position:static; z-index:auto; }
+.creative-workspace.canvas-first .bottom-island .canvas-tools-dock { border:0; padding:7px 10px; border-radius:14px; gap:8px; }
+.creative-workspace.canvas-first .bottom-island .page-filmstrip { border-top:1px solid #354052; padding:3px 9px 7px; }
+.creative-workspace.canvas-first .bottom-island .page-thumbnail { flex-basis:100px; }
+.creative-workspace.canvas-first .bottom-island .page-strip-heading { padding-inline:2px; }
+.creative-workspace.canvas-first .bottom-island .editor-footer { flex-wrap:wrap; gap:6px; padding:6px 12px; }
+.creative-workspace.canvas-focus-mode .bottom-island { display:none!important; }
+.creative-workspace.canvas-focus-mode .top-island .island-expanded { display:none!important; }
+.creative-workspace.canvas-focus-mode .editor-left,.creative-workspace.canvas-focus-mode .editor-right { display:none!important; }
+@media(max-width:650px){
+  .creative-workspace.canvas-first .editor-body { grid-template-columns:minmax(0,1fr)!important; }
+  .creative-workspace.canvas-first .single-canvas-shell { grid-column:1; }
+  .creative-workspace.canvas-first .editor-left:not([hidden]),.creative-workspace.canvas-first .editor-right:not([hidden]) { width:min(280px,83%); }
+  .creative-workspace.canvas-first .top-island .island-expanded { width:calc(100vw - 24px); gap:5px; padding:6px; }
+  .creative-workspace.canvas-first .top-island .editor-modes:not([hidden]) { order:3; width:100%; justify-content:flex-start; border:0; }
+  .creative-workspace.canvas-first .top-island .editor-statuses { order:5; width:100%; }
+  .creative-workspace.canvas-first .top-island .editor-actions { order:2; }
+  .creative-workspace.canvas-first .bottom-island .island-expanded { width:min(440px,calc(100vw - 24px)); }
+  .creative-workspace.canvas-first .bottom-island .page-thumbnail { flex-basis:78px; }
+  .creative-workspace.canvas-first .bottom-island .canvas-tools-dock { flex-wrap:wrap; }
+  .creative-workspace.canvas-first .island-handle { height:40px; }
+  .creative-workspace.canvas-first .top-island .island-expanded { top:39px; }
+  .creative-workspace.canvas-first .bottom-island .island-expanded { bottom:39px; }
+}
+@media(prefers-reduced-motion:reduce){.creative-workspace.canvas-first .island-expanded,.creative-workspace.canvas-first .island-handle{transition:none!important}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -3920,6 +3979,7 @@ const state = {
   editorChrome: Object.fromEntries(["header","modes","tools","pages","status"].map(key=>[key,readStorage("quil-demo-chrome-"+key,key!=="status")===true])),
   canvasFocus: false,
   canvasFit: true,
+  canvasFitMode: "width",
   dashboardStatus: "ready",
   menu: null,
   currentId: null,
@@ -5943,14 +6003,16 @@ function editorSurface(project) {
   if (state.mode==="Design") {
     return `
       <section class="single-canvas-shell" aria-label="Page workspace">
-        ${workspaceViewControls()}
         <div class="canvas" id="editor-canvas" tabindex="0" aria-label="Design canvas. Scroll to explore the current page. Page Up and Page Down switch pages.">
           <div class="canvas-content" id="active-canvas-content">${artboards(project)}</div>
         </div>
+        <div class="edge-island bottom-island" id="bottom-island" data-island="bottom">
+          <div class="island-expanded" id="bottom-island-content" inert>
         <div class="canvas-tools-dock" id="canvas-tools-dock" ${state.editorChrome.tools?"":"hidden"}>
           ${canvasToolbar()}
           <div class="canvas-zoom-controls">
-            <button class="view-control" data-action="canvas-fit" aria-pressed="${state.canvasFit}" title="Fit page to canvas">${icon("scan")} Fit</button>
+            <button class="view-control" data-action="canvas-width" aria-pressed="${state.canvasFit&&state.canvasFitMode==="width"}" title="Fit page width">Width</button>
+            <button class="view-control" data-action="canvas-fit" aria-pressed="${state.canvasFit&&state.canvasFitMode==="page"}" title="Fit entire page">${icon("scan")} Fit</button>
             <span id="canvas-zoom-value">${state.zoom}%</span>
           </div>
           <button class="icon-btn dock-close" data-action="workspace-visibility" data-value="tools" aria-label="Hide editing tools" title="Hide editing tools">${icon("x")}</button>
@@ -5966,6 +6028,10 @@ function editorSurface(project) {
             <button class="icon-btn page-arrow" data-action="page-adjacent" data-value="1" aria-label="Next page" ${pageNames.indexOf(state.selectedPage)===pageNames.length-1?"disabled":""}>${icon("chevron-right")}</button>
           </div>
         </nav>
+        ${workspaceStatusBar(project)}
+          </div>
+          <button class="island-handle" data-action="edge-island" data-value="bottom" aria-expanded="false" aria-controls="bottom-island-content" aria-label="Show page navigation and editing tools"><span class="island-grip"></span><span id="island-page-label">${escapeHTML(state.selectedPage)} · ${pageNames.indexOf(state.selectedPage)+1}/${pageNames.length}</span>${icon("chevron-up")}</button>
+        </div>
       </section>
     `;
   }
@@ -6067,10 +6133,50 @@ function editorSurface(project) {
   `;
 }
 
+function workspaceStatusBar(project) {
+  return `
+      <footer class="editor-footer" id="workspace-status" ${state.mode==="Design"&&!state.editorChrome.status?"hidden":""}>
+
+        <span id="workspace-revision">
+          REVISION ${String(project.revision).padStart(3,"0")}
+          · ${state.zoom}%
+        </span>
+
+        <div class="flex items-center gap-3">
+
+          <label for="scenario-select">Demo state:</label>
+
+          <select id="scenario-select">
+
+            ${[
+              ["normal","Connected"],
+              ["offline","Offline"],
+              ["error","Sync failure"],
+              ["conflict","Revision conflict"],
+              ["local-error","Local save failure"],
+              ["expired","Session expired"]
+            ].map(([value,label])=>`
+              <option value="${value}"
+                ${state.scenario===value?"selected":""}>
+                ${label}
+              </option>
+            `).join("")}
+
+          </select>
+
+        </div>
+
+      </footer>
+  `;
+}
+
 function workspace(project) {
   return `
     <main class="editor creative-workspace ${state.mode==="Design"?"canvas-first":""} ${state.canvasFocus&&state.mode==="Design"?"canvas-focus-mode":""}" id="main-content">
 
+      <div class="edge-island top-island" id="top-island" data-island="top">
+        <button class="island-handle" data-action="edge-island" data-value="top" aria-expanded="false" aria-controls="top-island-content" aria-label="Show workspace navigation"><span class="island-grip"></span><span id="island-mode-label">${state.canvasFocus?"Exit focus":escapeHTML(project.name)+" · "+state.mode}</span>${icon("chevron-down")}</button>
+        <div class="island-expanded" id="top-island-content" ${state.mode==="Design"?"inert":""}>
       <header class="editor-header" id="workspace-header" ${state.mode==="Design"&&!state.editorChrome.header?"hidden":""}>
 
         <div class="editor-name">
@@ -6133,6 +6239,9 @@ function workspace(project) {
         `).join("")}
         <button class="panel-toggle inspector-toggle" data-action="toggle-editor-panel" data-value="right" aria-controls="workspace-inspector" aria-expanded="${state.editorPanels.right}" aria-label="${state.editorPanels.right?"Hide":"Show"} inspector" title="${state.editorPanels.right?"Hide":"Show"} inspector">${icon("panel-right")} <span>Inspector</span></button>
       </nav>
+      ${state.mode==="Design"?workspaceViewControls():""}
+        </div>
+      </div>
 
       <div id="editor-banner">
         ${bannerMarkup()}
@@ -6277,38 +6386,7 @@ function workspace(project) {
 
       </div>
 
-      <footer class="editor-footer" id="workspace-status" ${state.mode==="Design"&&!state.editorChrome.status?"hidden":""}>
-
-        <span id="workspace-revision">
-          REVISION ${String(project.revision).padStart(3,"0")}
-          · ${state.zoom}%
-        </span>
-
-        <div class="flex items-center gap-3">
-
-          <label for="scenario-select">Demo state:</label>
-
-          <select id="scenario-select">
-
-            ${[
-              ["normal","Connected"],
-              ["offline","Offline"],
-              ["error","Sync failure"],
-              ["conflict","Revision conflict"],
-              ["local-error","Local save failure"],
-              ["expired","Session expired"]
-            ].map(([value,label])=>`
-              <option value="${value}"
-                ${state.scenario===value?"selected":""}>
-                ${label}
-              </option>
-            `).join("")}
-
-          </select>
-
-        </div>
-
-      </footer>
+      ${state.mode==="Design"?"":workspaceStatusBar(project)}
 
     </main>
   `;
@@ -6539,6 +6617,50 @@ function approveDemo() {
   toast("One decision. Three connected screens.");
 }
 
+function setEdgeIsland(island,open) {
+  if(!island||state.mode!=="Design")return;
+  const handle=island.querySelector(".island-handle"),content=island.querySelector(".island-expanded");
+  if(!handle||!content)return;
+  if(open&&state.canvasFocus)return;
+  if(!open&&content.contains(document.activeElement))handle.focus({preventScroll:true});
+  island.classList.toggle("is-open",open);
+  content.inert=!open;
+  handle.setAttribute("aria-expanded",String(open));
+}
+function closeEdgeIslands() {
+  document.querySelectorAll(".canvas-first .edge-island.is-open").forEach(island=>setEdgeIsland(island,false));
+}
+function setupEdgeIslands() {
+  document.querySelectorAll(".canvas-first .edge-island").forEach(island=>{
+    const handle=island.querySelector(".island-handle");
+    let timer,openedByHover=false;
+    const cancel=()=>clearTimeout(timer);
+    const reveal=event=>{
+      if(event.pointerType==="touch"||state.canvasFocus)return;
+      cancel();
+      if(!island.classList.contains("is-open")){openedByHover=true;setEdgeIsland(island,true);}
+    };
+    island.addEventListener("pointerenter",reveal);
+    island.addEventListener("pointerleave",event=>{
+      if(event.pointerType==="touch")return;
+      cancel();
+      timer=setTimeout(()=>{
+        if(!island.isConnected||island.matches(":hover")||island.querySelector(".island-expanded :focus-visible"))return;
+        setEdgeIsland(island,false);openedByHover=false;
+      },220);
+    });
+    // A wheel gesture over the compact indicator reveals controls, not a page change.
+    handle.addEventListener("wheel",()=>{cancel();if(!state.canvasFocus)setEdgeIsland(island,true);},{passive:true});
+    handle.addEventListener("click",event=>{
+      if(openedByHover&&event.detail!==0){event.stopPropagation();openedByHover=false;return;}
+      openedByHover=false;
+    });
+    island.addEventListener("focusout",()=>{
+      cancel();timer=setTimeout(()=>{if(island.isConnected&&!island.contains(document.activeElement)&&!island.matches(":hover"))setEdgeIsland(island,false);},220);
+    });
+  });
+}
+
 function syncWorkspaceView() {
   const root=document.querySelector(".creative-workspace");
   if(!root)return;
@@ -6570,7 +6692,9 @@ function toggleCanvasFocus() {
   if(state.mode!=="Design"||!document.getElementById("editor-canvas"))return;
   state.canvasFocus=!state.canvasFocus;
   syncWorkspaceView();
-  document.querySelector(".focus-control")?.focus({preventScroll:true});
+  closeEdgeIslands();
+  const handle=document.querySelector("#top-island .island-handle");
+  if(handle){handle.querySelector("#island-mode-label").textContent=state.canvasFocus?"Exit focus":(currentProject()?.name||"Project")+" · "+state.mode;handle.focus({preventScroll:true});}
   requestAnimationFrame(fitCanvasPage);
 }
 function updateCanvasZoom() {
@@ -6581,7 +6705,8 @@ function updateCanvasZoom() {
   if(value)value.textContent=state.zoom+"%";
   const project=currentProject(),status=document.getElementById("workspace-revision");
   if(project&&status)status.textContent="REVISION "+String(project.revision).padStart(3,"0")+" · "+state.zoom+"%";
-  document.querySelector('[data-action="canvas-fit"]')?.setAttribute("aria-pressed",String(state.canvasFit));
+  document.querySelector('[data-action="canvas-fit"]')?.setAttribute("aria-pressed",String(state.canvasFit&&state.canvasFitMode==="page"));
+  document.querySelector('[data-action="canvas-width"]')?.setAttribute("aria-pressed",String(state.canvasFit&&state.canvasFitMode==="width"));
 }
 function fitCanvasPage() {
   if(!state.canvasFit||state.mode!=="Design")return;
@@ -6590,10 +6715,10 @@ function fitCanvasPage() {
   // offset dimensions are in the element's unscaled CSS coordinate space.
   const width=boards.offsetWidth,height=boards.offsetHeight;
   if(!width||!height)return;
-  const scale=Math.min((canvas.clientWidth-36)/width,(canvas.clientHeight-68)/height,1.5);
-  state.zoom=Math.max(10,Math.floor(scale*100));
-  updateCanvasZoom();
-  canvas.scrollLeft=0;canvas.scrollTop=0;
+  const widthScale=(canvas.clientWidth-48)/width;
+  const scale=state.canvasFitMode==="page"?Math.min(widthScale,(canvas.clientHeight-110)/height,1.5):Math.min(widthScale,1);
+  const next=Math.max(10,Math.floor(scale*100));
+  if(next!==state.zoom){state.zoom=next;updateCanvasZoom();}else updateCanvasZoom();
 }
 function setupCanvasFit() {
   canvasResizeObserver?.disconnect();
@@ -6625,6 +6750,8 @@ function navigateCanvasPage(name) {
   const canvas=document.getElementById("editor-canvas");
   if(canvas){canvas.scrollTop=0;canvas.scrollLeft=0}
   const index=pageNames.indexOf(name);
+  const label=document.getElementById("island-page-label");
+  if(label)label.textContent=name+" · "+(index+1)+"/"+pageNames.length;
   const position=document.getElementById("page-position");
   if(position)position.textContent="Page "+(index+1)+" of "+pageNames.length;
   const thumbnails=document.querySelectorAll(".page-thumbnails [data-action='page']");
@@ -7073,6 +7200,7 @@ function render() {
       state.selectedPage="Home";
       state.zoom=100;
       state.canvasFit=true;
+      state.canvasFitMode="width";
       state.canvasFocus=false;
       state.history=[];
       state.future=[];
@@ -7087,6 +7215,7 @@ function render() {
 
     setupResize();
     setupCanvasFit();
+    setupEdgeIslands();
 
     if(state.selectedTool==="hand") {
       enableCanvasPan();
@@ -7107,6 +7236,8 @@ function render() {
 
 document.addEventListener("click",event=>{
 
+  const activeIsland=event.target.closest(".edge-island");
+  document.querySelectorAll(".canvas-first .edge-island.is-open").forEach(island=>{if(island!==activeIsland)setEdgeIsland(island,false);});
   const viewMenu=document.querySelector(".workspace-view-menu[open]");
   if(viewMenu&&!viewMenu.contains(event.target))viewMenu.open=false;
   const scrollLink=event.target.closest("[data-scroll]");
@@ -7380,9 +7511,18 @@ document.addEventListener("click",event=>{
       break;
 
     case "canvas-fit":
+    case "canvas-width":
       state.canvasFit=true;
+      state.canvasFitMode=action==="canvas-width"?"width":"page";
       fitCanvasPage();
       break;
+
+    case "edge-island": {
+      if(state.canvasFocus){toggleCanvasFocus();break;}
+      const island=document.getElementById(value+"-island");
+      if(island){setEdgeIsland(island,!island.classList.contains("is-open"));}
+      break;
+    }
 
     case "apply-headline": {
 
@@ -7574,6 +7714,9 @@ document.addEventListener("change",event=>{
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&document.querySelector(".workspace-view-menu[open]")){
     const menu=document.querySelector(".workspace-view-menu[open]");menu.open=false;menu.querySelector("summary")?.focus();event.preventDefault();return;
+  }
+  if(event.key==="Escape"&&document.querySelector(".canvas-first .edge-island.is-open")){
+    closeEdgeIslands();event.preventDefault();return;
   }
   if(event.target.id==="editor-canvas"&&(event.key==="PageUp"||event.key==="PageDown")){
     event.preventDefault();navigateAdjacentPage(event.key==="PageUp"?-1:1);return;
