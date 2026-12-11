@@ -3847,6 +3847,76 @@ dialog p {
 }
 @media(prefers-reduced-motion:reduce){.creative-workspace.canvas-first .island-expanded,.creative-workspace.canvas-first .island-handle{transition:none!important}}
 
+
+/* Canvas-first contextual controls: the active design remains mounted. */
+.creative-workspace.canvas-first .top-island .editor-modes button[data-action="editor-mode"] { display:inline-flex;align-items:center;gap:5px; }
+.creative-workspace.canvas-first .top-island .editor-modes button[data-action="editor-mode"] svg { width:12px;height:12px; }
+.creative-workspace .workspace-context { position:absolute;z-index:45;top:48px;right:auto;left:12px;width:min(350px,calc(100% - 24px));max-height:calc(100% - 64px);overflow:auto;overscroll-behavior:contain;background:#141820;border:1px solid #536179;border-radius:13px;box-shadow:0 16px 44px #090B0F90;scrollbar-width:thin; }
+.creative-workspace .context-topline { display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #354052;color:#C4D2FF;font-size:12px;font-weight:600; }
+.creative-workspace .context-topline .icon-btn { width:34px;height:34px; }
+.creative-workspace .workspace-context .editor-surface { padding:18px;min-height:0;overflow:visible; }
+.creative-workspace .workspace-context .editor-surface h2 { font-size:23px;letter-spacing:-.035em;margin:0 0 10px; }
+.creative-workspace .workspace-context .editor-surface > p { font-size:14px;line-height:1.55;color:#C4C9D3;overflow-wrap:anywhere;margin-bottom:18px; }
+.creative-workspace .workspace-context .blueprint-row { padding:12px 0;gap:10px; }
+.creative-workspace .workspace-context .blueprint-row strong { font-size:14px; }
+.creative-workspace .workspace-context .blueprint-row .btn { min-height:36px; }
+.creative-workspace .workspace-context .empty-state { padding:22px 12px;border:1px solid #354052;background:#090B0F; }
+.creative-workspace .workspace-context .empty-state h3 { font-size:19px; }
+.creative-workspace .workspace-context .empty-state p { font-size:13px;margin-bottom:14px; }
+.creative-workspace .workspace-context .proposal { padding:14px; }
+.creative-workspace .workspace-context .proposal .btn { min-height:40px; }
+@keyframes quil-context-in {from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:no-preference){.creative-workspace .workspace-context:not([hidden]){animation:quil-context-in .22s cubic-bezier(.22,1,.36,1) both}}
+/* Project studio: purposeful starter area and content-led project gallery. */
+.studio-directory .dashboard { max-width:1360px;margin-inline:auto;padding:clamp(24px,3.5vw,48px) clamp(20px,3.5vw,48px) 32px; }
+.studio-directory .directory-heading { margin-bottom:22px; }
+.studio-directory .directory-heading h1 { font-size:clamp(34px,4vw,48px);line-height:1.06; }
+.studio-directory .directory-heading p { margin-top:8px; }
+.studio-directory .studio-launchpad { display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:12px;margin-bottom:34px; }
+.studio-directory .launchpad-main { position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:172px;padding:24px;border:1px solid #536DAE;border-radius:11px;background:linear-gradient(110deg,#202733,#243A6A);color:#F1F0EB;text-decoration:none;transition:border-color .2s ease,background .2s ease; }
+.studio-directory .launchpad-main:hover { border-color:#C4D2FF;background:linear-gradient(110deg,#202733,#304A80); }
+.studio-directory .launchpad-copy { position:relative;z-index:1;max-width:74%; }
+.studio-directory .launchpad-icon { display:grid;place-items:center;width:32px;height:32px;background:#C4D2FF;color:#090B0F;border-radius:8px;margin-bottom:12px; }
+.studio-directory .launchpad-copy h2 { font-size:clamp(22px,2.6vw,32px);line-height:1.08;letter-spacing:-.04em;font-weight:650;margin-bottom:8px; }
+.studio-directory .launchpad-copy > span:last-child { display:flex;align-items:center;gap:7px;font-size:13px;color:#DDE5FF; }
+.studio-directory .launchpad-copy > span:last-child svg { width:14px;height:14px; }
+.studio-directory .launchpad-art { position:absolute;width:62%;height:130%;right:-12%;top:-15%;z-index:-1;pointer-events:none;transition:transform .5s cubic-bezier(.22,1,.36,1); }
+.studio-directory .launchpad-main:hover .launchpad-art { transform:translate(-8px,3px) rotate(-4deg); }
+.studio-directory .launchpad-starters { border:1px solid #354052;border-radius:11px;padding:16px;background:#141820; }
+.studio-directory .launchpad-starters h2 { font-size:14px;font-weight:650;margin:0 0 8px; }
+.studio-directory .launchpad-starter { display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:5px 6px;text-align:left;border-radius:7px;font-size:14px;color:#F1F0EB;transition:background .16s ease,transform .16s ease; }
+.studio-directory .launchpad-starter:hover { background:#202733; }
+.studio-directory .launchpad-starter:active { transform:scale(.98); }
+.studio-directory .starter-icon { width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;background:#202733;color:#8BA7FF;border-radius:6px; }
+.studio-directory .starter-icon svg,.studio-directory .launchpad-starter > svg { width:16px;height:16px; }
+.studio-directory .launchpad-starter > svg { margin-left:auto;color:#C4C9D3; }
+.studio-directory .directory-gallery-heading { display:flex;align-items:center;margin-bottom:14px; }
+.studio-directory .directory-gallery-heading h2 { font-size:22px;letter-spacing:-.03em;font-weight:650;display:flex;align-items:center;gap:9px; }
+.studio-directory #directory-project-count { font-size:13px;color:#C4C9D3;font-weight:500; }
+.studio-directory .dashboard-toolbar { margin-bottom:18px;gap:10px; }
+.studio-directory .directory-toolbar-actions { display:flex;align-items:center;gap:8px; }
+.studio-directory #project-order { min-height:44px;max-width:150px;border:1px solid #47536A;border-radius:7px;padding:7px 10px;background:#141820;color:#DDE5FF;font-size:13px; }
+.studio-directory .projects-grid:not(.list) { grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:24px 16px; }
+.studio-directory .projects-grid:not(.list) .project-preview { aspect-ratio:1.48;background:#202733;border-color:#354052;border-radius:10px; }
+.studio-directory .projects-grid:not(.list) .project-preview-inner { inset:10% 8% -15%;padding:13px;border-radius:5px;transition:transform .38s cubic-bezier(.22,1,.36,1); }
+.studio-directory .projects-grid:not(.list) .project-preview-inner h3 { font-size:clamp(17px,1.6vw,25px);margin-top:9px;max-width:100%; }
+.studio-directory .gallery-preview-cta { display:block;width:34px;height:6px;border-radius:2px;margin-top:8px; }
+.studio-directory .project-preview .preview-image { margin-top:10px; }
+.studio-directory .project-preview img { width:100%;height:100%;object-fit:cover; }
+.studio-directory .gallery-open { position:absolute;right:9px;top:9px;display:grid;place-items:center;width:30px;height:30px;background:#141820;border:1px solid #536179;border-radius:7px;color:#DDE5FF;opacity:0;transform:translateY(4px);transition:opacity .18s ease,transform .18s ease; }
+.studio-directory .gallery-open svg { width:15px;height:15px; }
+.studio-directory .project-preview:hover .gallery-open,.studio-directory .project-preview:focus-visible .gallery-open { opacity:1;transform:none; }
+.studio-directory .project-preview:hover { border-color:#8BA7FF; }
+.studio-directory .project-meta { gap:7px;padding-top:10px; }
+.studio-directory .project-meta .icon-btn { width:40px;height:40px; }
+.studio-directory .project-name small { margin-top:5px; }
+.studio-directory .projects-grid.list .gallery-preview-cta,.studio-directory .projects-grid.list .gallery-open { display:none; }
+.studio-directory .directory-demo-tools { margin-top:22px; }
+@media(prefers-reduced-motion:no-preference){.studio-directory .studio-launchpad,.studio-directory .directory-gallery-heading{animation:quil-context-in .35s cubic-bezier(.22,1,.36,1) both}.studio-directory .directory-gallery-heading{animation-delay:70ms}}
+@media(max-width:760px){.studio-directory .studio-launchpad{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:24px}.studio-directory .launchpad-main{min-height:145px;padding:20px}.studio-directory .launchpad-starters{padding:12px}.studio-directory .launchpad-starter{min-height:44px}.studio-directory .directory-toolbar-actions{margin-left:auto}.studio-directory .gallery-open{opacity:1;transform:none}}
+@media(max-width:480px){.studio-directory .dashboard{padding:22px 16px}.studio-directory .directory-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}.studio-directory .dashboard-toolbar{flex-wrap:wrap}.studio-directory .search-field{width:100%;flex-basis:100%}.studio-directory .directory-toolbar-actions{margin-left:0;width:100%;justify-content:space-between}.studio-directory .projects-grid:not(.list){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.studio-directory .projects-grid:not(.list) .project-preview-inner{padding:8px}.studio-directory .projects-grid:not(.list) .project-preview-inner h3{font-size:15px}.studio-directory .project-name strong{font-size:14px}.studio-directory .project-name small{font-size:11px}.studio-directory .gallery-open{width:24px;height:24px;right:4px;top:4px}}
+@media(prefers-reduced-motion:reduce){.studio-directory .launchpad-main,.studio-directory .launchpad-art,.studio-directory .launchpad-starter,.studio-directory .gallery-open,.creative-workspace .workspace-context{animation:none!important;transition:none!important}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -3974,6 +4044,7 @@ const state = {
   projects: [],
   search: "",
   view: "grid",
+  projectOrder: "default",
   sidebarCollapsed: readStorage("quil-demo-sidebar-collapsed", matchMedia("(max-width: 900px)").matches) === true,
   editorPanels: { left: readStorage("quil-demo-editor-left", false) === true, right: readStorage("quil-demo-editor-right", false) === true },
   editorChrome: Object.fromEntries(["header","modes","tools","pages","status"].map(key=>[key,readStorage("quil-demo-chrome-"+key,key!=="status")===true])),
@@ -3985,6 +4056,7 @@ const state = {
   currentId: null,
   selectedPage: "Home",
   mode: "Design",
+  workspaceContext: null,
   selectedTool: "pointer",
   zoom: 100,
   localStatus: "saved",
@@ -5215,6 +5287,7 @@ function projectCard(project) {
           <small>${escapeHTML(project.name)}</small>
 
           <h3>${escapeHTML(project.title)}</h3>
+          <span class="gallery-preview-cta" style="background:${escapeHTML(project.accent)}" aria-hidden="true"></span>
 
           <div class="preview-image">
             <img
@@ -5224,6 +5297,7 @@ function projectCard(project) {
           </div>
 
         </div>
+        <span class="gallery-open" aria-hidden="true">${icon("arrow-up-right")}</span>
       </button>
 
       <div class="project-meta">
@@ -5235,7 +5309,7 @@ function projectCard(project) {
           <strong>${escapeHTML(project.name)}</strong>
 
           <small>
-            3 screens · ${escapeHTML(project.updated)}
+            3 pages · ${escapeHTML(project.updated)}
           </small>
 
         </button>
@@ -5304,9 +5378,9 @@ function projectResults() {
   }
 
   const filtered = state.projects.filter(project =>
-    project.name.toLowerCase()
-      .includes(state.search.toLowerCase())
+    project.name.toLowerCase().includes(state.search.toLowerCase())
   );
+  if(state.projectOrder==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name));
 
   if (!filtered.length) {
     return `
@@ -5358,32 +5432,27 @@ function dashboard() {
 
         <div class="dashboard">
 
-          <div class="dashboard-heading enter">
-
-            <div>
-              <h1>Projects</h1>
-              <p>Open a project or start something new.</p>
-            </div>
-
-            <a href="#/new" class="btn btn-primary">
-              ${icon("plus")} New project
-            </a>
-
+          <div class="dashboard-heading directory-heading enter">
+            <div><h1>Your studio.</h1><p>A home for everything you're creating.</p></div>
+            <a href="#/new" class="btn btn-primary">${icon("plus")} New project</a>
           </div>
-
-          <div class="directory-summary" aria-label="Project overview">
-            <div class="directory-total">
-              <strong>${state.projects.length}</strong>
-              <span>${state.projects.length===1?"Project":"Projects"} in your studio</span>
+          <section class="studio-launchpad" aria-label="Start a new project">
+            <a class="launchpad-main" href="#/new">
+              <div class="launchpad-copy"><span class="launchpad-icon">${icon("plus")}</span><h2>Start something new.</h2><span>Begin with a blank brief ${icon("arrow-up-right")}</span></div>
+              <svg class="launchpad-art" viewBox="0 0 280 160" fill="none" aria-hidden="true" focusable="false">
+                <path d="M156 -28C72 14 97 63 166 82S273 123 215 183" stroke="#536DAE" stroke-width="56" stroke-linecap="round"/>
+                <path d="M156 -28C72 14 97 63 166 82S273 123 215 183" stroke="#8BA7FF" stroke-width="1.4"/>
+                <path d="M179 -22C95 15 120 51 185 69S300 124 242 187" stroke="#C4D2FF" stroke-width="1.4"/>
+                <path d="M135 -20C51 21 72 78 146 98S249 135 191 194" stroke="#C4D2FF" stroke-width="1.4"/>
+              </svg>
+            </a>
+            <div class="launchpad-starters">
+              <h2>Start with an idea</h2>
+              ${intakePrompts.filter(item=>["portfolio","store","dashboard"].includes(item[0])).map(([id,title,keywords,brief,glyph])=>`<button class="launchpad-starter" data-action="start-studio-prompt" data-value="${id}"><span class="starter-icon">${icon(glyph)}</span><span>${title}</span>${icon("arrow-up-right")}</button>`).join("")}
             </div>
-            <div class="directory-summary-art" aria-hidden="true">
-              <svg viewBox="0 0 260 100" focusable="false"><g fill="none" stroke="#8BA7FF" stroke-opacity=".55">
-                <path d="M0 100C75 100 55 10 140 10S218 80 260 28"/>
-                <path d="M0 85C75 85 55 -5 140 -5S218 65 260 13"/>
-                <path d="M0 115C75 115 55 25 140 25S218 95 260 43"/>
-                <circle cx="140" cy="10" r="4" fill="#C4D2FF"/>
-              </g></svg>
-            </div>
+          </section>
+          <div class="directory-gallery-heading">
+            <h2>All projects <span id="directory-project-count">${state.dashboardStatus==="ready"?state.projects.length:""}</span></h2>
           </div>
 
           <div class="dashboard-toolbar">
@@ -5399,6 +5468,7 @@ function dashboard() {
                 value="${escapeHTML(state.search)}">
             </div>
 
+            <div class="directory-toolbar-actions"><select id="project-order" aria-label="Sort projects"><option value="default" ${state.projectOrder==="default"?"selected":""}>Default order</option><option value="name" ${state.projectOrder==="name"?"selected":""}>Name A–Z</option></select>
             <div class="view-switcher">
 
               <button
@@ -5417,7 +5487,7 @@ function dashboard() {
                 ${icon("list")}
               </button>
 
-            </div>
+            </div></div>
 
           </div>
 
@@ -5443,6 +5513,8 @@ function refreshProjects(animate = false) {
   if (!results) return;
 
   results.innerHTML = projectResults();
+  const count=document.getElementById("directory-project-count");
+  if(count)count.textContent=state.dashboardStatus==="ready"?String(state.projects.length):"";
 
   refreshIcons();
 
@@ -6036,10 +6108,12 @@ function editorSurface(project) {
     `;
   }
 
-  if (state.mode==="Blueprint") {
+}
+
+function workspaceContextContent(project,kind) {
+  if (kind==="Blueprint") {
     return `
       <section class="editor-surface">
-        <div class="eyebrow">Approved structure</div>
         <h2>Product blueprint</h2>
 
         <p>${escapeHTML(project.description)}</p>
@@ -6060,11 +6134,10 @@ function editorSurface(project) {
     `;
   }
 
-  if (state.mode==="Review") {
+  if (kind==="Review") {
     return `
       <section class="editor-surface">
 
-        <div class="eyebrow">Decision review</div>
         <h2>Design proposals</h2>
 
         <p>
@@ -6094,7 +6167,6 @@ function editorSurface(project) {
   return `
     <section class="editor-surface">
 
-      <div class="eyebrow">Design governance</div>
       <h2>Approved rules</h2>
 
       <p>
@@ -6231,10 +6303,10 @@ function workspace(project) {
         <button class="panel-toggle" data-action="toggle-editor-panel" data-value="left" aria-controls="workspace-pages" aria-expanded="${state.editorPanels.left}" aria-label="${state.editorPanels.left?"Hide":"Show"} pages and layers" title="${state.editorPanels.left?"Hide":"Show"} pages and layers">${icon("panel-left")} <span>Pages</span></button>
 
         ${["Blueprint","Design","Review","Rules"].map(mode=>`
-          <button class="${state.mode===mode?"active":""}"
+          <button class="${(state.workspaceContext||"Design")===mode?"active":""}"
             data-action="editor-mode"
-            data-value="${mode}" aria-pressed="${state.mode===mode}">
-            ${mode}
+            data-value="${mode}" ${mode==="Design"?`aria-pressed="${!state.workspaceContext}"`:`aria-expanded="${state.workspaceContext===mode}" aria-controls="workspace-context"`}>
+            ${mode} ${mode==="Design"?"":icon("chevron-down")}
           </button>
         `).join("")}
         <button class="panel-toggle inspector-toggle" data-action="toggle-editor-panel" data-value="right" aria-controls="workspace-inspector" aria-expanded="${state.editorPanels.right}" aria-label="${state.editorPanels.right?"Hide":"Show"} inspector" title="${state.editorPanels.right?"Hide":"Show"} inspector">${icon("panel-right")} <span>Inspector</span></button>
@@ -6246,6 +6318,9 @@ function workspace(project) {
       <div id="editor-banner">
         ${bannerMarkup()}
       </div>
+      <aside class="workspace-context" id="workspace-context" aria-label="Workspace details" ${state.workspaceContext&&!state.canvasFocus?"":"hidden"}>
+        ${state.workspaceContext?workspaceContextMarkup(project,state.workspaceContext):""}
+      </aside>
 
       <div class="editor-body ${state.editorPanels.left?"":"panel-left-closed"} ${state.editorPanels.right?"":"panel-right-closed"}" id="editor-body">
 
@@ -6352,26 +6427,7 @@ function workspace(project) {
               Design intelligence ${icon("sparkles")}
             </div>
 
-            ${state.proposal
-              ? state.mode==="Review"
-                ? `<p class="muted" style="font-size:12px">
-                    Review the current proposal in the main panel.
-                  </p>`
-                : proposalCard()
-              : `
-                <p class="muted"
-                  style="font-size:12px;line-height:1.7">
-                  Explore a new design direction without
-                  altering approved work.
-                </p>
-
-                <button class="btn btn-accent btn-small"
-                  style="width:100%;margin-top:14px"
-                  data-action="generate-proposal">
-                  ${icon("sparkles")} Generate proposal
-                </button>
-              `
-            }
+            <div id="inspector-proposal">${inspectorProposalMarkup()}</div>
 
           </div>
 
@@ -6532,7 +6588,8 @@ function generateProposal() {
     value:"#465C99"
   };
 
-  render();
+  showWorkspaceContext("Review",false);
+  refreshProposalUI();
 
   toast("Sample design proposal is ready for review.");
 }
@@ -6617,6 +6674,64 @@ function approveDemo() {
   toast("One decision. Three connected screens.");
 }
 
+function inspectorProposalMarkup() {
+  return state.proposal?`<p class="muted" style="font-size:13px">A sample proposal is ready.</p><button class="btn btn-accent btn-small" style="width:100%;margin-top:12px" data-action="editor-mode" data-value="Review">${icon("sparkles")} Review proposal</button>`:
+    `<p class="muted" style="font-size:13px;line-height:1.6">Explore a new direction without altering approved work.</p><button class="btn btn-accent btn-small" style="width:100%;margin-top:12px" data-action="generate-proposal">${icon("sparkles")} Generate proposal</button>`;
+}
+function workspaceContextMarkup(project,kind) {
+  return `<div class="context-topline"><span>${escapeHTML(kind)}</span><button class="icon-btn" data-action="close-workspace-context" aria-label="Close ${escapeHTML(kind)}" title="Close">${icon("x")}</button></div>${workspaceContextContent(project,kind)}`;
+}
+function positionWorkspaceContext() {
+  const panel=document.getElementById("workspace-context"),root=document.querySelector(".creative-workspace");
+  if(!panel||panel.hidden||!root)return;
+  const anchor=root.querySelector('#workspace-modes [data-value="'+state.workspaceContext+'"]');
+  const nav=root.querySelector("#top-island .island-expanded");
+  const rect=root.getBoundingClientRect(),shown=nav&&root.querySelector("#top-island.is-open");
+  const w=panel.offsetWidth;
+  const target=shown&&anchor&&!anchor.closest("[hidden]")?anchor.getBoundingClientRect():null;
+  const top=shown?Math.max(44,nav.getBoundingClientRect().bottom-rect.top+8):44;
+  panel.style.top=Math.min(top,Math.max(44,rect.height-230))+"px";
+  panel.style.left=Math.max(12,Math.min(rect.width-w-12,target?target.left-rect.left:rect.width-w-16))+"px";
+  panel.style.maxHeight=Math.max(140,rect.height-parseFloat(panel.style.top)-16)+"px";
+}
+function syncContextButtons() {
+  document.querySelectorAll('#workspace-modes [data-action="editor-mode"]').forEach(button=>{
+    const mode=button.dataset.value,active=(state.workspaceContext||"Design")===mode;
+    button.classList.toggle("active",active);
+    button.setAttribute(mode==="Design"?"aria-pressed":"aria-expanded",String(active));
+  });
+}
+function closeWorkspaceContext(restoreFocus=false) {
+  const panel=document.getElementById("workspace-context"),previous=state.workspaceContext;
+  state.workspaceContext=null;
+  if(panel){
+    if(restoreFocus||panel.contains(document.activeElement)){
+      const anchor=document.querySelector('#workspace-modes [data-value="'+previous+'"]');
+      (anchor&&!anchor.closest("[inert],[hidden]")?anchor:document.querySelector("#top-island .island-handle"))?.focus({preventScroll:true});
+    }
+    panel.hidden=true;panel.innerHTML="";
+  }
+  syncContextButtons();
+}
+function showWorkspaceContext(kind,toggle=true) {
+  if(!["Blueprint","Design","Review","Rules"].includes(kind)||!ensureSession())return;
+  if(kind==="Design"||(toggle&&state.workspaceContext===kind)){closeWorkspaceContext(true);return;}
+  const project=currentProject(),panel=document.getElementById("workspace-context");
+  if(!project||!panel)return;
+  state.workspaceContext=kind;
+  panel.innerHTML=workspaceContextMarkup(project,kind);
+  panel.hidden=false;
+  syncContextButtons();
+  refreshIcons();
+  positionWorkspaceContext();
+}
+function refreshProposalUI() {
+  const inspector=document.getElementById("inspector-proposal");
+  if(inspector)inspector.innerHTML=inspectorProposalMarkup();
+  if(state.workspaceContext==="Review")showWorkspaceContext("Review",false);
+  refreshIcons();
+}
+
 function setEdgeIsland(island,open) {
   if(!island||state.mode!=="Design")return;
   const handle=island.querySelector(".island-handle"),content=island.querySelector(".island-expanded");
@@ -6626,6 +6741,7 @@ function setEdgeIsland(island,open) {
   island.classList.toggle("is-open",open);
   content.inert=!open;
   handle.setAttribute("aria-expanded",String(open));
+  if(island.dataset.island==="top"&&state.workspaceContext)requestAnimationFrame(positionWorkspaceContext);
   if(!state.canvasFocus)handle.setAttribute("aria-label",(open?"Hide ":"Show ")+(island.dataset.island==="top"?"workspace navigation":"page navigation and editing tools"));
 }
 function closeEdgeIslands() {
@@ -6646,7 +6762,7 @@ function setupEdgeIslands() {
       if(event.pointerType==="touch")return;
       cancel();
       timer=setTimeout(()=>{
-        if(!island.isConnected||island.matches(":hover")||island.querySelector(".island-expanded :focus-visible"))return;
+        if(!island.isConnected||island.matches(":hover")||island.querySelector(".island-expanded :focus-visible")||(island.dataset.island==="top"&&state.workspaceContext))return;
         setEdgeIsland(island,false);openedByHover=false;
       },220);
     });
@@ -6657,7 +6773,7 @@ function setupEdgeIslands() {
       openedByHover=false;
     });
     island.addEventListener("focusout",()=>{
-      cancel();timer=setTimeout(()=>{if(island.isConnected&&!island.contains(document.activeElement)&&!island.matches(":hover"))setEdgeIsland(island,false);},220);
+      cancel();timer=setTimeout(()=>{if(island.isConnected&&!island.contains(document.activeElement)&&!island.matches(":hover")&&!(island.dataset.island==="top"&&state.workspaceContext))setEdgeIsland(island,false);},220);
     });
   });
 }
@@ -6692,6 +6808,7 @@ function toggleWorkspaceVisibility(key) {
 function toggleCanvasFocus() {
   if(state.mode!=="Design"||!document.getElementById("editor-canvas"))return;
   state.canvasFocus=!state.canvasFocus;
+  closeWorkspaceContext();
   syncWorkspaceView();
   closeEdgeIslands();
   const handle=document.querySelector("#top-island .island-handle");
@@ -6727,7 +6844,7 @@ function setupCanvasFit() {
   const canvas=document.getElementById("editor-canvas");
   if(!canvas)return;
   if(typeof ResizeObserver!=="undefined"){
-    canvasResizeObserver=new ResizeObserver(()=>fitCanvasPage());
+    canvasResizeObserver=new ResizeObserver(()=>{fitCanvasPage();positionWorkspaceContext();});
     canvasResizeObserver.observe(canvas);
   }
   requestAnimationFrame(fitCanvasPage);
@@ -7199,6 +7316,7 @@ function render() {
 
       state.currentId=id;
       state.mode="Design";
+      state.workspaceContext=null;
       state.selectedPage="Home";
       state.zoom=100;
       state.canvasFit=true;
@@ -7218,6 +7336,7 @@ function render() {
     setupResize();
     setupCanvasFit();
     setupEdgeIslands();
+    if(state.workspaceContext&&!state.canvasFocus)requestAnimationFrame(positionWorkspaceContext);
 
     if(state.selectedTool==="hand") {
       enableCanvasPan();
@@ -7238,8 +7357,9 @@ function render() {
 
 document.addEventListener("click",event=>{
 
-  const activeIsland=event.target.closest(".edge-island");
-  document.querySelectorAll(".canvas-first .edge-island.is-open").forEach(island=>{if(island!==activeIsland)setEdgeIsland(island,false);});
+  const activeIsland=event.target.closest(".edge-island"),insideContext=event.target.closest("#workspace-context");
+  if(state.workspaceContext&&!insideContext&&!event.target.closest('[data-action="editor-mode"],#workspace-context')&&activeIsland?.dataset.island!=="top")closeWorkspaceContext();
+  document.querySelectorAll(".canvas-first .edge-island.is-open").forEach(island=>{if(island!==activeIsland&&!(insideContext&&island.dataset.island==="top"))setEdgeIsland(island,false);});
   const viewMenu=document.querySelector(".workspace-view-menu[open]");
   if(viewMenu&&!viewMenu.contains(event.target))viewMenu.open=false;
   const scrollLink=event.target.closest("[data-scroll]");
@@ -7356,6 +7476,16 @@ document.addEventListener("click",event=>{
 
       refreshProjects(true);
       break;
+
+    case "start-studio-prompt": {
+      if(!ensureSession())break;
+      const starter=intakePrompts.find(item=>item[0]===value);
+      if(!starter)break;
+      resetIntakeDraft();
+      state.intake.description=starter[3];
+      go("/new");
+      break;
+    }
 
     case "open-project":
       if(ensureSession()) {
@@ -7491,13 +7621,16 @@ document.addEventListener("click",event=>{
       break;
 
     case "editor-mode":
-      state.canvasFocus=false;
-      state.mode=value;
-      render();
+      showWorkspaceContext(value);
+      break;
+
+    case "close-workspace-context":
+      closeWorkspaceContext(true);
       break;
 
     case "page":
       navigateCanvasPage(value);
+      if(button.closest("#workspace-context"))closeWorkspaceContext(true);
       break;
 
     case "page-adjacent":
@@ -7555,7 +7688,7 @@ document.addEventListener("click",event=>{
 
     case "reject-proposal":
       state.proposal=null;
-      render();
+      refreshProposalUI();
       toast("Proposal rejected. Approved design unchanged.");
       break;
 
@@ -7640,6 +7773,7 @@ document.addEventListener("click",event=>{
       state.projects=[];
       resetIntakeDraft();
       state.currentId=null;
+      state.workspaceContext=null;
       state.intended="/projects";
       state.history=[];
       state.future=[];
@@ -7698,6 +7832,10 @@ document.addEventListener("input",event=>{
 });
 
 document.addEventListener("change",event=>{
+  if(event.target.id==="project-order"){
+    state.projectOrder=event.target.value==="name"?"name":"default";
+    refreshProjects(true);return;
+  }
 
   if(event.target.id==="scenario-select") {
     setScenario(event.target.value);
@@ -7717,6 +7855,7 @@ document.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&document.querySelector(".workspace-view-menu[open]")){
     const menu=document.querySelector(".workspace-view-menu[open]");menu.open=false;menu.querySelector("summary")?.focus();event.preventDefault();return;
   }
+  if(event.key==="Escape"&&state.workspaceContext){closeWorkspaceContext(true);event.preventDefault();return;}
   if(event.key==="Escape"&&document.querySelector(".canvas-first .edge-island.is-open")){
     closeEdgeIslands();event.preventDefault();return;
   }
