@@ -143,3 +143,9 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - Immediate name check against the current simulated account's loaded projects; trims/collapses whitespace, case-insensitive NFC comparison; alternatives for duplicate names. Blocks unknown availability and rechecks on final create. Not a global uniqueness, domain or trademark check, nor a production database constraint. Existing rename behavior not changed.
 - Eight searchable deterministic prompt starters (portfolio, store, dashboard, landing, learning, community, real estate, booking); selection explicitly replaces the editable brief. Custom text remains supported. No AI or external search claim. Blueprint remains a fixed three-page fixture. Clear draft on sign-out/expiry to prevent cross-account carryover.
 - Source and JS syntax checks passed; 15 isolated logic/mock-DOM assertions passed after correcting the test fixture's missing element ID. Browser visual, animation, keyboard and end-to-end acceptance still pending. No new dependencies or production changes.
+
+## Focused guided intake — current iteration
+- Code commit: 06c762f2908e4391a58df13b3d5a271b935d55b8.
+- User requested only the current question in view. Removed the persistent product brief preview/diagram and its update handlers. Centered a single reading column (740px maximum including padding). Retained four-step progress, Back/Continue, name availability, searchable starters, draft retention, directional transitions and reduced-motion behavior.
+- Previous answers appear together only at final blueprint review, as a compact text summary, not a decorative preview. Existing project creation and workspace logic unchanged.
+- JavaScript syntax, source preservation and six isolated template assertions passed (no preview, name-only, brief-only, audience-only, review-only, navigation). Browser visual and interaction acceptance pending. No new dependencies or live deployment.
