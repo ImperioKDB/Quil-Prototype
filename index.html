@@ -4505,7 +4505,7 @@ function groupAction(ungroup=false){
  const groups=objectPage(p).groups||[],next=changeGroups(groups,[...selectedObjects],ungroup);
  if(JSON.stringify(groups)===JSON.stringify(next))return;
  mutateProject(canvasPatch(p,state.selectedPage,"groups",next),false);
- if(!ungroup)selectedObjects=new Set(next.find(g=>g.some(id=>selectedObjects.has(id)))||selectedObjects);
+ if(!ungroup){const valid=new Set(objectNodes().map(n=>n.dataset.objectId));selectedObjects=new Set([...(next.find(g=>g.some(id=>selectedObjects.has(id)))||selectedObjects)].filter(id=>valid.has(id)));}
  objectToolsKey="";syncObjects();toast(ungroup?"Objects ungrouped.":"Objects grouped.");
 }
 function setObjectProperty(key,value){
@@ -4546,7 +4546,7 @@ function moveObjectGesture(e){
   if(box){box.hidden=false;Object.assign(box.style,{left:Math.min(g.x,e.clientX)-r.left+"px",top:Math.min(g.y,e.clientY)-r.top+"px",width:Math.abs(dx)+"px",height:Math.abs(dy)+"px"});}
   const p=currentProject(),groups=objectPage(p).groups||[],found=new Set(g.additive?g.initial:[]);
   objectNodes().forEach(n=>{const b=n.getBoundingClientRect();if(b.left>=Math.min(g.x,e.clientX)&&b.right<=Math.max(g.x,e.clientX)&&b.top>=Math.min(g.y,e.clientY)&&b.bottom<=Math.max(g.y,e.clientY))groupMembers(groups,n.dataset.objectId).forEach(id=>found.add(id));});
-  selectedObjects=found;syncObjects();return;
+  const valid=new Set(objectNodes().map(n=>n.dataset.objectId));selectedObjects=new Set([...found].filter(id=>valid.has(id)));syncObjects();return;
  }
  if(!g.bounds)return;
  g.updates={};g.items.forEach(i=>{
@@ -4689,7 +4689,9 @@ async function confirmCanvasImage() {
   }else if(target.kind==="delete"){image.deleted=true;}
   else return;
   canvasImageDialog=null;modal.close();clearCanvasImage();
-  mutateProject(canvasPatch(project,target.page,"image",image));
+  const changes=canvasPatch(project,target.page,"image",image);
+  if(image.deleted){const page=changes.canvasEdits[target.page];page.groups=(page.groups||[]).map(g=>g.filter(id=>id!=="image")).filter(g=>g.length>1);}
+  mutateProject(changes);
   toast(target.kind==="delete"?"Image removed. Undo to restore.":"Image updated.");
 }
 
@@ -4709,11 +4711,11 @@ function setupCanvasInteractions() {
  shell.addEventListener("pointerdown",e=>{
   if(state.selectedTool==="hand"||e.button!==0||!e.isPrimary)return;
   const handle=e.target.closest("[data-object-resize]");
-  if(handle){e.preventDefault();startObjectGesture(e,"resize",handle.dataset.objectResize);shell.setPointerCapture(e.pointerId);return;}
+  if(handle){e.preventDefault();startObjectGesture(e,"resize",handle.dataset.objectResize);if(objectGesture)shell.setPointerCapture(e.pointerId);return;}
   if(!canvas.contains(e.target)||e.target.closest("[contenteditable],button:not([data-object-id])"))return;
   const n=hit(e);
   down={x:e.clientX,y:e.clientY,id:e.pointerId,node:n,touch:e.pointerType==="touch",toggle:e.shiftKey||multiObjects,individual:e.ctrlKey||e.metaKey};
-  if(!n&&e.pointerType!=="touch"){startObjectGesture(e,"marquee");shell.setPointerCapture(e.pointerId);}
+  if(!n&&e.pointerType!=="touch"){startObjectGesture(e,"marquee");}
  });
  shell.addEventListener("pointermove",e=>{
   if(!objectGesture&&down?.id===e.pointerId&&down.node&&!down.toggle&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>=4&&(!down.touch||selectedObjects.has(down.node.dataset.objectId))){
@@ -4721,7 +4723,7 @@ function setupCanvasInteractions() {
    startObjectGesture({...e,pointerId:e.pointerId,clientX:down.x,clientY:down.y,shiftKey:e.shiftKey},"move");
    shell.setPointerCapture(e.pointerId);
   }
-  if(objectGesture)moveObjectGesture(e);
+  if(objectGesture){moveObjectGesture(e);if(objectGesture?.moved&&!shell.hasPointerCapture(e.pointerId))shell.setPointerCapture(e.pointerId);}
  });
  shell.addEventListener("pointerup",e=>{
   const moved=endObjectGesture(e);if(moved){suppressClickUntil=Date.now()+350;lastTap=null;down=null;return;}
@@ -7331,7 +7333,7 @@ function navigateCanvasPage(name) {
 }
 
 function editorTool(value) {
-  if(value!=="zoom-in"&&value!=="zoom-out"){commitCanvasText();clearCanvasImage();state.selectedTool=value;}
+  if(value!=="zoom-in"&&value!=="zoom-out"){commitCanvasText();clearObjectSelection(true);state.selectedTool=value;}
 
   if(value==="zoom-in"||value==="zoom-out"){
     state.canvasFit=false;
@@ -8337,6 +8339,7 @@ document.addEventListener("change",event=>{
 });
 
 document.addEventListener("keydown",event=>{
+  if(!modal.open&&!palette.open&&event.key==="Escape"&&objectGesture){endObjectGesture({pointerId:objectGesture.id},true);event.preventDefault();return;}
   if(!modal.open&&!palette.open&&event.key==="Escape"&&selectedObjects.size){clearObjectSelection(true);event.preventDefault();return;}
   if(event.key==="Escape"&&document.querySelector(".workspace-view-menu[open]")){
     const menu=document.querySelector(".workspace-view-menu[open]");menu.open=false;menu.querySelector("summary")?.focus();event.preventDefault();return;
