@@ -3470,6 +3470,95 @@ dialog p {
   .studio-intake .intake-actions { margin-top:22px; }
 }
 
+
+/* App navigation and creative workspace: independently collapsible panels. */
+.app-top-leading { display:flex; align-items:center; gap:12px; min-width:0; }
+.app-top-leading p { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.app-top-leading .sidebar-toggle { flex-shrink:0; width:40px; height:40px; color:#C4D2FF; }
+.app-shell .sidebar-brand { min-width:0; }
+.app-shell .sidebar-link svg { flex-shrink:0; }
+@media(min-width:651px) {
+  .app-shell.sidebar-expanded { grid-template-columns:224px minmax(0,1fr); }
+  .app-shell.sidebar-collapsed { grid-template-columns:64px minmax(0,1fr); }
+  .app-shell.sidebar-expanded .app-sidebar { padding:24px 15px 16px; }
+  .app-shell.sidebar-expanded .app-sidebar .logo { margin:0 10px 45px; }
+  .app-shell.sidebar-expanded .app-sidebar .logo-text,
+  .app-shell.sidebar-expanded .sidebar-link span,
+  .app-shell.sidebar-expanded .sidebar-label,
+  .app-shell.sidebar-expanded .account-info { display:block; }
+  .app-shell.sidebar-expanded .account .icon-btn { display:inline-flex; }
+  .app-shell.sidebar-expanded .sidebar-link,.app-shell.sidebar-expanded .account { justify-content:flex-start; }
+  .app-shell.sidebar-collapsed .app-sidebar { padding:24px 8px 16px; }
+  .app-shell.sidebar-collapsed .app-sidebar .logo { margin:0 auto 45px; justify-content:center; }
+  .app-shell.sidebar-collapsed .logo-text,
+  .app-shell.sidebar-collapsed .sidebar-link span,
+  .app-shell.sidebar-collapsed .sidebar-label,
+  .app-shell.sidebar-collapsed .account-info,
+  .app-shell.sidebar-collapsed .account .icon-btn { display:none; }
+  .app-shell.sidebar-collapsed .sidebar-link,.app-shell.sidebar-collapsed .account { justify-content:center; }
+  .app-shell.sidebar-collapsed .sidebar-link { min-height:44px; padding:10px; }
+}
+@media(min-width:651px) and (max-width:900px) {
+  .app-shell.sidebar-expanded { grid-template-columns:190px minmax(0,1fr); }
+}
+@media(max-width:650px) {
+  .app-shell .sidebar-brand,.app-top-leading .sidebar-toggle { display:none; }
+}
+.creative-workspace { --display:"Bricolage Grotesque","Arial",sans-serif; --sans:"Archivo","Segoe UI",sans-serif; font-family:var(--sans); }
+.creative-workspace .editor-header { background:#141820; gap:10px; }
+.creative-workspace .editor-name { min-width:0; }
+.creative-workspace .editor-name strong { font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:30vw; }
+.creative-workspace .editor-status { font-size:12px; }
+.creative-workspace .editor-modes { align-items:center; gap:5px; padding:7px 12px; }
+.creative-workspace .editor-modes button { min-height:36px; font-size:13px; font-weight:500; }
+.creative-workspace .editor-modes button.active { background:#202733; color:#F1F0EB; box-shadow:inset 0 -2px #8BA7FF; }
+.creative-workspace .panel-toggle { display:inline-flex; align-items:center; gap:6px; flex-shrink:0; border:1px solid #354052; color:#C4C9D3; }
+.creative-workspace .panel-toggle[aria-expanded="true"] { color:#C4D2FF; background:#202733; }
+.creative-workspace .panel-toggle svg { width:16px; height:16px; }
+.creative-workspace .inspector-toggle { margin-left:auto; }
+.creative-workspace .editor-body { grid-template-columns:var(--left-width,220px) minmax(0,1fr) var(--right-width,280px); }
+.creative-workspace .editor-left { grid-column:1; }
+.creative-workspace .editor-body > .canvas,.creative-workspace .editor-surface { grid-column:2; }
+.creative-workspace .editor-right { grid-column:3; }
+.creative-workspace .editor-body.panel-left-closed { grid-template-columns:0 minmax(0,1fr) var(--right-width,280px); }
+.creative-workspace .editor-body.panel-right-closed { grid-template-columns:var(--left-width,220px) minmax(0,1fr) 0; }
+.creative-workspace .editor-body.panel-left-closed.panel-right-closed { grid-template-columns:0 minmax(0,1fr) 0; }
+.creative-workspace .editor-left[hidden],.creative-workspace .editor-right[hidden] { display:none!important; }
+.creative-workspace .editor-left,.creative-workspace .editor-right { background:#141820; padding:18px 12px; }
+.creative-workspace .editor-right { padding-inline:16px; }
+.creative-workspace .panel-heading { font-family:var(--sans); font-size:13px; font-weight:600; text-transform:none; letter-spacing:0; color:#C4C9D3; padding-bottom:10px; }
+.creative-workspace .layer { font-size:13px; min-height:36px; color:#C4C9D3; }
+.creative-workspace .layer svg { width:16px;height:16px;flex-shrink:0; }
+.creative-workspace .layer.selected { background:#202733;color:#F1F0EB; }
+.creative-workspace .editor-right h3 { font-size:16px; font-weight:650; margin-bottom:8px; }
+.creative-workspace .inspector-field .field,.creative-workspace .inspector-field .field-label { font-size:13px; }
+.creative-workspace .editor-body .canvas { background-color:#0E1219; background-image:radial-gradient(#354052 0.7px,transparent .7px); background-size:22px 22px; justify-content:safe center; align-items:safe center; }
+.creative-workspace .canvas-meta { display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:12px;color:#C4C9D3; }
+.creative-workspace .canvas-meta span { display:inline-flex;align-items:center;gap:6px; }
+.creative-workspace .canvas-meta svg { width:14px;height:14px; }
+.creative-workspace .editor-body .canvas-content { min-width:600px; padding:58px 24px 82px; }
+.creative-workspace .frame-name { font-family:var(--sans);font-size:12px;color:#C4C9D3; }
+.creative-workspace .editor-body .artboards { align-items:start; gap:22px; }
+.creative-workspace .editor-body .frame-document { box-shadow:none; }
+.creative-workspace .editor-surface { padding:clamp(20px,3vw,40px); }
+.creative-workspace .editor-surface h2 { font-weight:650; }
+.creative-workspace .editor-surface .blueprint-row p { font-size:14px; }
+.creative-workspace .editor-footer { font-family:var(--sans);font-size:12px; }
+@media(min-width:651px) and (max-width:900px) {
+  .creative-workspace .editor-body { --left-width:160px; --right-width:230px; }
+}
+@media(max-width:650px) {
+  .creative-workspace .editor-body { display:flex;flex-direction:column; }
+  .creative-workspace .editor-left:not([hidden]) { display:block; order:-1; border-bottom:1px solid var(--line); }
+  .creative-workspace .editor-right:not([hidden]) { display:block; }
+  .creative-workspace .editor-modes button { padding:8px 10px; }
+  .creative-workspace .panel-toggle span { display:none; }
+  .creative-workspace .panel-toggle { min-width:40px;justify-content:center; }
+  .creative-workspace .editor-body .canvas { justify-content:flex-start; min-height:390px; }
+  .creative-workspace .editor-body .canvas-content { min-width:510px; }
+  .creative-workspace .editor-name strong { max-width:38vw; }
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -3597,6 +3686,8 @@ const state = {
   projects: [],
   search: "",
   view: "grid",
+  sidebarCollapsed: readStorage("quil-demo-sidebar-collapsed", matchMedia("(max-width: 900px)").matches) === true,
+  editorPanels: { left: readStorage("quil-demo-editor-left", !matchMedia("(max-width: 650px)").matches) === true, right: readStorage("quil-demo-editor-right", true) === true },
   dashboardStatus: "ready",
   menu: null,
   currentId: null,
@@ -4733,34 +4824,34 @@ function sidebar(active) {
   const username = state.session?.email?.split("@")[0] || "Designer";
 
   return `
-    <aside class="app-sidebar" aria-label="Application navigation">
+    <aside class="app-sidebar" id="app-navigation" aria-label="Application navigation">
 
-      ${logo()}
+      <div class="sidebar-brand">${logo()}</div>
 
       <div class="sidebar-label">Workspace</div>
 
       <a href="#/projects"
-        class="sidebar-link ${active==="projects"?"active":""}">
+        class="sidebar-link ${active==="projects"?"active":""}" aria-label="Projects" title="Projects" ${active==="projects"?'aria-current="page"':""}>
         ${icon("layout-grid")} <span>Projects</span>
       </a>
 
       <a href="#/new"
-        class="sidebar-link ${active==="new"?"active":""}">
+        class="sidebar-link ${active==="new"?"active":""}" aria-label="New project" title="New project" ${active==="new"?'aria-current="page"':""}>
         ${icon("plus")} <span>New project</span>
       </a>
 
-      <button class="sidebar-link" data-action="command">
+      <button class="sidebar-link" data-action="command" aria-label="Command menu" title="Command menu">
         ${icon("command")} <span>Command menu</span>
       </button>
 
       <div class="sidebar-bottom">
 
         <a href="#/settings"
-          class="sidebar-link ${active==="settings"?"active":""}">
+          class="sidebar-link ${active==="settings"?"active":""}" aria-label="Settings" title="Settings" ${active==="settings"?'aria-current="page"':""}>
           ${icon("settings")} <span>Settings</span>
         </a>
 
-        <button class="sidebar-link" data-action="sign-out">
+        <button class="sidebar-link" data-action="sign-out" aria-label="Sign out" title="Sign out">
           ${icon("log-out")} <span>Sign out</span>
         </button>
 
@@ -4789,7 +4880,12 @@ function appTop(title) {
   return `
     <header class="app-top">
 
-      <p>Workspace / ${escapeHTML(title)}</p>
+      <div class="app-top-leading">
+        <button class="icon-btn sidebar-toggle" data-action="toggle-sidebar" aria-controls="app-navigation" aria-expanded="${!state.sidebarCollapsed}" aria-label="${state.sidebarCollapsed?"Expand sidebar":"Collapse sidebar"}" title="${state.sidebarCollapsed?"Expand sidebar":"Collapse sidebar"}">
+          ${icon("panel-left")}
+        </button>
+        <p>Workspace / ${escapeHTML(title)}</p>
+      </div>
 
       <div class="app-top-actions">
 
@@ -4958,7 +5054,7 @@ function projectResults() {
 
 function dashboard() {
   return `
-    <div class="app-shell studio-directory">
+    <div class="app-shell studio-directory ${state.sidebarCollapsed?"sidebar-collapsed":"sidebar-expanded"}">
 
       ${sidebar("projects")}
 
@@ -5244,7 +5340,7 @@ function intakePage() {
   }
 
   return `
-    <div class="app-shell studio-intake">
+    <div class="app-shell studio-intake ${state.sidebarCollapsed?"sidebar-collapsed":"sidebar-expanded"}">
       ${sidebar("new")}
       <main class="app-main" id="main-content">
         ${appTop("New project")}
@@ -5443,11 +5539,11 @@ function bannerMarkup() {
 function editorSurface(project) {
   if (state.mode==="Design") {
     return `
-      <div class="canvas" id="editor-canvas">
+      <div class="canvas" id="editor-canvas" tabindex="0" aria-label="Design canvas, scroll to explore pages">
 
         <div class="canvas-meta">
-          ${escapeHTML(state.selectedPage.toUpperCase())}
-          / REV ${String(project.revision).padStart(3,"0")}
+          <span>${icon("file")} ${escapeHTML(state.selectedPage)}</span>
+          <span>Revision ${String(project.revision).padStart(3,"0")}</span>
         </div>
 
         <div class="canvas-content">
@@ -5559,7 +5655,7 @@ function editorSurface(project) {
 
 function workspace(project) {
   return `
-    <main class="editor" id="main-content">
+    <main class="editor creative-workspace" id="main-content">
 
       <header class="editor-header">
 
@@ -5612,24 +5708,25 @@ function workspace(project) {
       </header>
 
       <nav class="editor-modes" aria-label="Workspace mode">
+        <button class="panel-toggle" data-action="toggle-editor-panel" data-value="left" aria-controls="workspace-pages" aria-expanded="${state.editorPanels.left}" aria-label="${state.editorPanels.left?"Hide":"Show"} pages and layers" title="${state.editorPanels.left?"Hide":"Show"} pages and layers">${icon("panel-left")} <span>Pages</span></button>
 
         ${["Blueprint","Design","Review","Rules"].map(mode=>`
           <button class="${state.mode===mode?"active":""}"
             data-action="editor-mode"
-            data-value="${mode}">
+            data-value="${mode}" aria-pressed="${state.mode===mode}">
             ${mode}
           </button>
         `).join("")}
-
+        <button class="panel-toggle inspector-toggle" data-action="toggle-editor-panel" data-value="right" aria-controls="workspace-inspector" aria-expanded="${state.editorPanels.right}" aria-label="${state.editorPanels.right?"Hide":"Show"} inspector" title="${state.editorPanels.right?"Hide":"Show"} inspector">${icon("panel-right")} <span>Inspector</span></button>
       </nav>
 
       <div id="editor-banner">
         ${bannerMarkup()}
       </div>
 
-      <div class="editor-body" id="editor-body">
+      <div class="editor-body ${state.editorPanels.left?"":"panel-left-closed"} ${state.editorPanels.right?"":"panel-right-closed"}" id="editor-body">
 
-        <aside class="editor-left">
+        <aside class="editor-left" id="workspace-pages" aria-label="Pages and layers" ${state.editorPanels.left?"":"hidden"}>
 
           <div class="panel-heading">
             Screens
@@ -5640,7 +5737,7 @@ function workspace(project) {
             <button class="layer
               ${state.selectedPage===name?"selected":""}"
               data-action="page"
-              data-value="${name}">
+              data-value="${name}" aria-pressed="${state.selectedPage===name}">
               ${icon("file")} ${name}
             </button>
           `).join("")}
@@ -5684,7 +5781,7 @@ function workspace(project) {
 
         ${editorSurface(project)}
 
-        <aside class="editor-right">
+        <aside class="editor-right" id="workspace-inspector" aria-label="Property inspector" ${state.editorPanels.right?"":"hidden"}>
 
           <h3>Inspector</h3>
 
@@ -6089,6 +6186,37 @@ function enableCanvasPan() {
   canvas.addEventListener("pointercancel",end);
 }
 
+function toggleAppSidebar(button) {
+  const shell=button.closest(".app-shell");
+  if(!shell) return;
+  state.sidebarCollapsed=!state.sidebarCollapsed;
+  shell.classList.toggle("sidebar-collapsed",state.sidebarCollapsed);
+  shell.classList.toggle("sidebar-expanded",!state.sidebarCollapsed);
+  const label=state.sidebarCollapsed?"Expand sidebar":"Collapse sidebar";
+  button.setAttribute("aria-expanded",String(!state.sidebarCollapsed));
+  button.setAttribute("aria-label",label);
+  button.title=label;
+  writeStorage("quil-demo-sidebar-collapsed",state.sidebarCollapsed);
+}
+
+function setEditorPanel(side,visible) {
+  if(side!=="left"&&side!=="right") return;
+  const body=document.getElementById("editor-body");
+  if(!body) return;
+  const panel=document.getElementById(side==="left"?"workspace-pages":"workspace-inspector");
+  const button=document.querySelector('[data-action="toggle-editor-panel"][data-value="'+side+'"]');
+  if(!panel||!button) return;
+  state.editorPanels[side]=Boolean(visible);
+  if(!visible&&panel.contains(document.activeElement)) button.focus();
+  panel.hidden=!visible;
+  body.classList.toggle("panel-"+side+"-closed",!visible);
+  const label=(visible?"Hide ":"Show ")+(side==="left"?"pages and layers":"inspector");
+  button.setAttribute("aria-expanded",String(Boolean(visible)));
+  button.setAttribute("aria-label",label);
+  button.title=label;
+  writeStorage("quil-demo-editor-"+side,Boolean(visible));
+}
+
 function setupResize() {
   document.querySelectorAll("[data-resize]").forEach(handle=>{
 
@@ -6138,7 +6266,7 @@ function setupResize() {
 
 function settingsPage() {
   return `
-    <div class="app-shell">
+    <div class="app-shell ${state.sidebarCollapsed?"sidebar-collapsed":"sidebar-expanded"}">
 
       ${sidebar("settings")}
 
@@ -6658,6 +6786,14 @@ document.addEventListener("click",event=>{
       intakeNext();
       break;
 
+    case "toggle-sidebar":
+      toggleAppSidebar(button);
+      break;
+
+    case "toggle-editor-panel":
+      setEditorPanel(value,!state.editorPanels[value]);
+      break;
+
     case "intake-back":
 
       if(state.intakeStep===0) {
@@ -6700,6 +6836,7 @@ document.addEventListener("click",event=>{
     }
 
     case "focus-headline":
+      setEditorPanel("right",true);
       document.getElementById("headline-input")?.focus();
       break;
 
