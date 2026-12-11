@@ -31,7 +31,9 @@ Refine the original prototype preferred by the collaborator. Work in the prototy
 - [x] Redesign sign-in, registration and simulated verification screens.
 - [x] Refine project directory while retaining search, grid/list, project actions and failure testing.
 - [ ] Browser acceptance for authentication and project directory.
-- [ ] Refine product intake, blueprint approval and workspace.
+- [x] Refine product intake and blueprint approval.
+- [ ] Browser acceptance for intake and blueprint approval.
+- [ ] Refine creative workspace, page specifications, proposals and rules.
 - [ ] Refine synchronization, recovery and settings surfaces.
 - [ ] Final collaborator review and approval.
 - [ ] React integration in the application repo, only after approval.
@@ -111,3 +113,10 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - User screenshot showed the oversized stacked-layer artwork and clipped display slogan. Replaced both with a lightweight original flowing periwinkle ribbon, smaller sentence-case heading and concise supporting copy.
 - Artwork positioned outside document flow; decorative panel stretches to the form's height rather than imposing its own viewport minimum. Added short-viewport adjustments; retained mobile form-first layout and reduced-motion support.
 - Source checks and inline JavaScript syntax passed; homepage, all other view templates and authentication handlers unchanged. No new network assets or dependencies. Actual browser rendering and authentication flow acceptance pending. PR #1 remains unmerged.
+
+## Product intake and blueprint — current iteration
+- Code commit: c7f42d320443304f2f60309f89a192ac186e5f57.
+- Replaced generic progress bars and small section labels with a three-step named progress indicator, visible current/completed states, focused product brief, audience selection with descriptive choices, and a contextual summary showing the submitted brief, audience and fixed three-page blueprint.
+- Review stage explicitly identifies the deterministic fixture as a demo rather than live AI output. Existing Home/About/Collection blueprint, approval action, project creation, validation and route guards unchanged. No invented page editing or provider capabilities.
+- Scoped styling, mobile reflow, accessible current step and selection semantics; no added network assets or dependencies.
+- Source preservation and inline JavaScript syntax checks passed. Homepage, auth, dashboard, workspace and all intake handlers unchanged. Browser acceptance remains pending for 320/360/390/768/1024/1440px, required-field validation, back/forward, audience selection, approval and navigation to workspace. Next: creative workspace and review surfaces.
