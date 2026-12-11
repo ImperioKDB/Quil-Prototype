@@ -3104,125 +3104,138 @@ dialog p {
 }
 
 
-/* Editorial hero — inspired by the supplied split-surface portrait composition. */
+/* Editorial hero: protected reading columns, a single blended portrait, compact viewport. */
 .marketing-content .hero.editorial-hero {
   position: relative; isolation: isolate; background: none;
-  padding-top: 24px; padding-bottom: 20px; scroll-margin-top: 78px;
+  padding-top: 18px; padding-bottom: 20px; scroll-margin-top: 78px;
 }
 .marketing-content .editorial-hero::before { content: none; }
 .marketing-content .editorial-stage {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: clamp(500px, 76svh, 720px);
-  background: #172A62; border-radius: 12px;
-  display: grid; grid-template-columns: minmax(0,1fr) 34%;
+  min-height: clamp(440px, calc(100svh - 132px), 630px);
+  background: #111C36; border-radius: 10px;
+  display: grid; grid-template-columns: minmax(0,38fr) minmax(0,35fr) minmax(0,27fr);
 }
 .marketing-content .editorial-field {
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background: radial-gradient(ellipse at 39% 52%, #476FC4 0%, transparent 52%), linear-gradient(135deg,#14244D 0%,#243E85 45%,#101827 100%);
+  background:
+    radial-gradient(ellipse at 12% 78%, #314F99 0%, transparent 59%),
+    radial-gradient(ellipse at 45% 18%, #243B72 0%, transparent 54%),
+    linear-gradient(115deg,#182D60 0%,#101B35 44%,#090B0F 74%);
 }
 .marketing-content .editorial-light {
-  position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at 46% 85%,rgba(139,167,255,.26),transparent 45%);
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse at 51% 44%,rgba(139,167,255,.17),transparent 38%);
 }
 .marketing-content .editorial-light::before {
-  content: ""; position: absolute; width: 62%; aspect-ratio: 1;
-  border-radius: 50%; left: -12%; top: -60%; border: 1px solid rgba(196,210,255,.14);
-  box-shadow: 0 0 0 55px rgba(139,167,255,.035), 0 0 0 110px rgba(139,167,255,.03);
+  content:""; position:absolute; width:55%; aspect-ratio:1; left:21%; top:-36%;
+  border-radius:50%; border:1px solid rgba(196,210,255,.22);
+  box-shadow:0 0 0 30px rgba(139,167,255,.045),0 0 0 70px rgba(139,167,255,.025);
+}
+.marketing-content .editorial-light::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(0deg,rgba(9,11,15,.42),transparent 25%,transparent 80%,rgba(9,11,15,.12));
 }
 .marketing-content .editorial-main {
-  align-self: center; position: relative; z-index: 3;
-  padding: clamp(28px,4vw,60px); padding-right: 0;
-  width: min(100%, 520px);
+  grid-column:1; grid-row:1; align-self:center; position:relative; z-index:4;
+  padding:clamp(22px,3vw,44px) 0 clamp(22px,3vw,44px) clamp(24px,3.6vw,52px);
+  min-width:0;
 }
 .marketing-content .hero h1.editorial-title {
-  font-family: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
-  font-size: clamp(74px, 10vw, 155px); line-height: .84;
-  letter-spacing: -.035em; font-weight: 700; color: #F1F0EB;
-  margin: 0 0 28px;
+  font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
+  font-size:clamp(66px,8.5vw,124px); line-height:.86;
+  letter-spacing:-.025em; font-weight:700; color:#F1F0EB;
+  margin:0 0 clamp(18px,2vw,28px);
 }
-.marketing-content .editorial-word, .marketing-content .editorial-word > span {
-  display: block; color: inherit; font: inherit;
+.marketing-content .editorial-word,.marketing-content .editorial-word > span {
+  display:block; color:inherit; font:inherit;
 }
-.marketing-content .editorial-word { padding-bottom: .07em; }
+.marketing-content .editorial-word { padding-bottom:.07em; }
 .marketing-content .editorial-main p {
-  color: #F1F0EB; font-size: clamp(16px,1.35vw,20px);
-  line-height: 1.55; max-width: 290px; margin-bottom: 25px;
+  color:#F1F0EB; font-size:clamp(15px,1.2vw,18px); line-height:1.6;
+  max-width:300px; margin-bottom:22px;
 }
 .marketing-content .editorial-main .btn-primary {
-  background: #F1F0EB; color: #090B0F; min-height: 48px; border-radius: 99px; padding-inline: 21px;
+  background:#F1F0EB; color:#090B0F; min-height:46px; border-radius:99px; padding-inline:21px;
 }
-.marketing-content .editorial-main .btn-primary:hover { background: #DDE5FF; }
+.marketing-content .editorial-main .btn-primary:hover { background:#DDE5FF; }
+/* Fade completely BEFORE the rectangular image boundaries. No image-box overlay on copy. */
 .marketing-content .editorial-portrait {
-  position: absolute; left: 30%; bottom: 0; width: 48%; height: 100%;
-  margin: 0; z-index: 2; pointer-events: none; overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse 66% 75% at 53% 63%,#000 48%,transparent 94%);
-  mask-image: radial-gradient(ellipse 66% 75% at 53% 63%,#000 48%,transparent 94%);
+  position:absolute; left:32%; right:24%; top:0; bottom:0; margin:0;
+  z-index:2; pointer-events:none; overflow:hidden;
+  -webkit-mask-image:radial-gradient(ellipse 47% 57% at 50% 54%,#000 45%,#000 63%,transparent 100%);
+  mask-image:radial-gradient(ellipse 47% 57% at 50% 54%,#000 45%,#000 63%,transparent 100%);
 }
 .marketing-content .editorial-portrait img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 31%;
+  width:100%; height:100%; object-fit:cover; object-position:50% 35%;
+  filter:saturate(.85);
 }
 .marketing-content .editorial-portrait::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(0deg,rgba(9,11,15,.68),transparent 24%), linear-gradient(90deg,rgba(20,36,77,.42),transparent 22%,transparent 78%,rgba(20,36,77,.18));
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(0deg,rgba(9,11,15,.55),transparent 26%),
+    linear-gradient(110deg,rgba(66,90,164,.15),transparent 60%);
 }
 .marketing-content .editorial-panel {
-  position: relative; z-index: 1; background: #C4D2FF;
-  margin: 10px 10px 10px 0; border-radius: 10px;
-  display: flex; align-items: flex-end; justify-content: flex-end;
-  min-width: 0; color: #090B0F;
+  grid-column:3; grid-row:1; position:relative; z-index:3;
+  background:#C4D2FF; margin:12px 12px 12px 0; border-radius:7px;
+  display:flex; align-items:center; min-width:0; color:#090B0F;
 }
-.marketing-content .editorial-panel-copy {
-  width: 65%; position: relative; z-index: 4;
-  padding: 28px 22px 40px 0;
-}
-.marketing-content .editorial-mark { margin-bottom: 22px; color: #202733; }
-.marketing-content .editorial-mark .logo-mark::after { background: #465C99; }
+.marketing-content .editorial-panel-copy { width:100%; padding:clamp(20px,2.1vw,32px); }
+.marketing-content .editorial-symbol { width:100px; margin-bottom:26px; }
+.marketing-content .editorial-symbol svg { display:block; width:100%; height:auto; }
 .marketing-content .editorial-panel h2 {
-  font-family: var(--display); font-size: clamp(25px,2.8vw,42px);
-  line-height: 1.05; letter-spacing: -.05em; font-weight: 650; margin-bottom: 18px;
+  font-family:var(--display); font-size:clamp(24px,2.45vw,36px);
+  line-height:1.07; letter-spacing:-.045em; font-weight:650; margin-bottom:16px;
 }
-.marketing-content .editorial-panel p { font-size: 15px; line-height: 1.6; color: #202733; margin-bottom: 22px; }
+.marketing-content .editorial-panel p { font-size:15px; line-height:1.55; color:#202733; margin-bottom:18px; max-width:210px; }
 .marketing-content .editorial-link {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  background: transparent; border: 0; border-bottom: 1px solid #202733;
-  padding: 0; text-align: left; font-size: 14px; font-weight: 600; color: #090B0F;
+  display:inline-flex; align-items:center; gap:8px; min-height:44px;
+  background:transparent; border:0; border-bottom:1px solid #465C99;
+  padding:0; text-align:left; font-size:14px; font-weight:600; color:#090B0F;
 }
-.marketing-content .editorial-link:focus-visible { outline-color: #304A95; }
-@keyframes quil-editorial-portrait { from { opacity:.2; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+.marketing-content .editorial-link:focus-visible { outline-color:#304A95; }
+@keyframes quil-editorial-portrait { from{opacity:.2;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 @media(prefers-reduced-motion: no-preference) {
-  .marketing-content .editorial-word > span { animation: quil-line-arrival .74s var(--ease) backwards; }
+  .marketing-content .editorial-word > span { animation:quil-line-arrival .72s var(--ease) backwards; }
   .marketing-content .editorial-word + .editorial-word > span { animation-delay:.13s; }
-  .marketing-content .editorial-main p { animation: quil-copy-arrival .58s var(--ease) .28s backwards; }
-  .marketing-content .editorial-main .btn { animation: quil-copy-arrival .58s var(--ease) .4s backwards; }
-  .marketing-content .editorial-portrait { animation: quil-editorial-portrait .95s var(--ease) .1s backwards; }
-  .marketing-content .editorial-panel-copy { animation: quil-copy-arrival .64s var(--ease) .34s backwards; }
+  .marketing-content .editorial-main p { animation:quil-copy-arrival .56s var(--ease) .24s backwards; }
+  .marketing-content .editorial-main .btn { animation:quil-copy-arrival .56s var(--ease) .34s backwards; }
+  .marketing-content .editorial-portrait { animation:quil-editorial-portrait .85s var(--ease) .1s backwards; }
+  .marketing-content .editorial-panel-copy { animation:quil-copy-arrival .60s var(--ease) .3s backwards; }
 }
-@media (min-width: 761px) and (max-width: 1100px) {
-  .marketing-content .editorial-stage { grid-template-columns:minmax(0,1fr) 32%; min-height: 535px; }
-  .marketing-content .hero h1.editorial-title { font-size: clamp(68px,9.4vw,110px); }
-  .marketing-content .editorial-main { padding-left: 28px; width: 100%; }
-  .marketing-content .editorial-portrait { left: 29%; width: 46%; }
-  .marketing-content .editorial-panel-copy { width: 78%; padding: 22px 16px 30px 0; }
-  .marketing-content .editorial-panel h2 { font-size: clamp(24px,2.8vw,34px); }
+@media (min-width:901px) and (max-width:1100px) {
+  .marketing-content .hero h1.editorial-title { font-size:clamp(62px,7.8vw,90px); }
+  .marketing-content .editorial-main { padding-left:24px; }
+  .marketing-content .editorial-panel-copy { padding:18px; }
+  .marketing-content .editorial-panel h2 { font-size:clamp(23px,2.5vw,28px); }
+  .marketing-content .editorial-symbol { width:84px; margin-bottom:18px; }
 }
-@media(max-width: 760px) {
-  .marketing-content .hero.editorial-hero { padding-top: 12px; }
-  .marketing-content .editorial-stage { display: flex; flex-direction: column; min-height: 0; }
-  .marketing-content .editorial-main { width:100%; padding: 32px 24px 8px; align-self: stretch; }
-  .marketing-content .hero h1.editorial-title { font-size: clamp(76px,16vw,126px); margin-bottom: 18px; }
-  .marketing-content .editorial-main p { max-width: 320px; margin-bottom: 18px; }
-  .marketing-content .editorial-portrait { position: relative; left: auto; bottom: auto; width:100%; height:clamp(260px,78vw,440px); margin-top: -8px; }
-  .marketing-content .editorial-portrait img { object-position:50% 28%; }
-  .marketing-content .editorial-panel { margin:0 8px 8px; justify-content:flex-start; }
-  .marketing-content .editorial-panel-copy { width:100%; padding:24px; }
-  .marketing-content .editorial-mark { display:none; }
-  .marketing-content .editorial-panel h2 { font-size:32px; }
+@media(max-width:900px) {
+  .marketing-content .hero.editorial-hero { padding-top:12px; }
+  .marketing-content .editorial-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:0; }
+  .marketing-content .editorial-main { grid-column:1; grid-row:1; padding:32px 0 32px 26px; }
+  .marketing-content .hero h1.editorial-title { font-size:clamp(64px,10vw,100px); margin-bottom:18px; }
+  .marketing-content .editorial-portrait { position:relative; grid-column:2; grid-row:1; left:auto; right:auto; top:auto; bottom:auto; height:100%; min-height:330px; }
+  .marketing-content .editorial-panel { grid-column:1/-1; grid-row:2; margin:0 8px 8px; }
+  .marketing-content .editorial-panel-copy { padding:22px 26px; }
+  .marketing-content .editorial-panel h2 { font-size:30px; }
   .marketing-content .editorial-panel h2 br { display:none; }
+  .marketing-content .editorial-panel p { max-width:440px; }
+  .marketing-content .editorial-symbol { float:right; width:82px; margin:0 0 12px 16px; }
 }
-@media(max-width: 360px) {
-  .marketing-content .editorial-main { padding:26px 18px 8px; }
-  .marketing-content .hero h1.editorial-title { font-size:69px; }
+@media(max-width:560px) {
+  .marketing-content .editorial-stage { grid-template-columns:minmax(0,1fr); }
+  .marketing-content .editorial-main { grid-column:1; padding:28px 22px 0; }
+  .marketing-content .hero h1.editorial-title { font-size:clamp(68px,15vw,100px); }
+  .marketing-content .editorial-main p { margin-bottom:18px; }
+  .marketing-content .editorial-portrait { grid-column:1; grid-row:2; width:100%; height:clamp(250px,76vw,360px); min-height:0; margin-top:0; }
+  .marketing-content .editorial-panel { grid-row:3; }
   .marketing-content .editorial-panel-copy { padding:20px; }
+  .marketing-content .editorial-symbol { display:none; }
+}
+@media(max-width:360px) {
+  .marketing-content .editorial-main { padding-inline:18px; }
+  .marketing-content .hero h1.editorial-title { font-size:64px; }
 }
 @media(prefers-reduced-motion: reduce) {
   .marketing-content .editorial-hero *, .marketing-content .editorial-hero *::before { animation:none !important; transition:none !important; }
@@ -3802,21 +3815,33 @@ function landing() {
               <span class="editorial-word"><span>DESIGN.</span></span>
               <span class="editorial-word"><span>EVOLVE.</span></span>
             </h1>
-            <p>Turn your ideas into interfaces that stay consistent as your product grows.</p>
+            <p>Turn ideas into structured interfaces. Keep every design decision connected as your product grows.</p>
             <a href="#/sign-up" class="btn btn-primary magnetic">Start designing ${icon("arrow-up-right")}</a>
           </div>
-          <!-- Victor Velasco, Pexels 25643225 — editorial studio portrait. Decorative, not a customer endorsement. -->
+          <!-- Ron Lach, Pexels 9759916: side-lit portrait against black.
+               Source: https://www.pexels.com/photo/man-in-side-lit-on-the-black-background-9759916/
+               Decorative image; no endorsement implied. -->
           <figure class="editorial-portrait" aria-hidden="true">
-            <img src="https://images.pexels.com/photos/25643225/pexels-photo-25643225.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960"
-              srcset="https://images.pexels.com/photos/25643225/pexels-photo-25643225.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/25643225/pexels-photo-25643225.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=768 768w, https://images.pexels.com/photos/25643225/pexels-photo-25643225.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
-              sizes="(max-width: 760px) 90vw, 46vw"
+            <img src="https://images.pexels.com/photos/9759916/pexels-photo-9759916.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960"
+              srcset="https://images.pexels.com/photos/9759916/pexels-photo-9759916.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/9759916/pexels-photo-9759916.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=768 768w, https://images.pexels.com/photos/9759916/pexels-photo-9759916.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+              sizes="(max-width: 900px) 85vw, 40vw"
               alt="" width="1200" height="1800" decoding="async" fetchpriority="high">
           </figure>
           <aside class="editorial-panel">
             <div class="editorial-panel-copy">
-              <div class="editorial-mark" aria-hidden="true"><span class="logo-mark"></span></div>
+              <div class="editorial-symbol" aria-hidden="true">
+                <svg viewBox="0 0 120 80" fill="none" focusable="false">
+                  <path d="M60 21V40M20 40H100M20 40V53M60 40V53M100 40V53" stroke="#465C99" stroke-width="1.8" stroke-linecap="round"/>
+                  <rect x="45" y="3" width="30" height="22" rx="5" fill="#202733"/>
+                  <path d="m53 14 5 5 9-10" stroke="#C4D2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="5" y="53" width="30" height="23" rx="5" stroke="#465C99" stroke-width="1.5"/>
+                  <rect x="45" y="53" width="30" height="23" rx="5" stroke="#465C99" stroke-width="1.5"/>
+                  <rect x="85" y="53" width="30" height="23" rx="5" stroke="#465C99" stroke-width="1.5"/>
+                  <path d="M12 65H28M52 65H68M92 65H108" stroke="#465C99" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
               <h2>One product.<br>One design<br>language.</h2>
-              <p>Make a design decision once. Apply it exactly where it belongs.</p>
+              <p>Approve a change once. Decide where it applies.</p>
               <button class="editorial-link" data-action="scroll" data-value="workflow">See how it works ${icon("arrow-down")}</button>
             </div>
           </aside>
