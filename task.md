@@ -24,6 +24,9 @@ Refine the original prototype preferred by the collaborator. Work in the prototy
 - [x] Replace rejected sculptural hero with a Raycast-inspired atmospheric single-photo hero.
 - [x] Replace rejected atmospheric laptop-photo hero with the supplied reference-inspired editorial portrait design.
 - [ ] Verify desktop and mobile rendering, first-screen CTA visibility, font and portrait loading, overlap/edge blending and reduced-motion behavior.
+- [x] Editorial hero accepted by user; full viewport QA remains pending.
+- [x] Reconstruct marketing footer with editorial brand signature and functional navigation.
+- [ ] Verify footer layout, link navigation and return-to-top on desktop and mobile.
 - [ ] Final collaborator review and approval.
 - [ ] React integration in the application repo, only after approval.
 
@@ -76,3 +79,9 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - User screenshot revealed oversized hero, visible rectangular photo edges, portrait intruding into the pale-blue panel and a mismatched preview image. Replaced the previous portrait with verified Ron Lach Pexels source 9759916 (https://www.pexels.com/photo/man-in-side-lit-on-the-black-background-9759916/). The exact previously surfaced preview image could not be identified; this is a disclosed substitute.
 - Compact viewport-aware stage; three-column desktop composition, protected text and panel stacking, stronger radial edge mask, more balanced title scale, centered panel with a small decision-propagation symbol, two-column tablet and single-column mobile layouts.
 - Source checks and inline JavaScript syntax passed; one hero image and both CTAs retained, all source below hero unchanged. Pending local visual verification: image loading, crop, mask, overlap, first-screen CTA visibility and responsive layout. No live merge/deployment.
+
+## Footer refinement
+- Code commit: 7e7f4c1e2ca0024359d58c3fc960016342e7f56f.
+- User approved the current hero; left all content before the footer unchanged. New footer uses existing logo, concise product description, Explore and Your studio navigation, return-to-hero control and oversized periwinkle QUIL. typography with restrained geometric artwork.
+- No fabricated social links, policies or endorsements. Existing anchors and authentication routes retained; no added dependencies. Responsive layout and reduced-motion rule included.
+- Source checks and inline JavaScript syntax passed. Actual desktop/mobile visual acceptance and navigation behavior remain pending. No merge or live deployment.
