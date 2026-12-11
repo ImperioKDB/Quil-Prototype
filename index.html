@@ -3409,6 +3409,67 @@ dialog p {
   .studio-entry .entry-ribbon-shape,.studio-directory .project-preview-inner { animation:none!important;transition:none!important; }
 }
 
+
+/* Product intake: readable step sequence, focused form and contextual blueprint. */
+.studio-intake { --display:"Bricolage Grotesque","Arial",sans-serif; --sans:"Archivo","Segoe UI",sans-serif; --mono:"IBM Plex Mono",monospace; font-family:var(--sans); }
+.studio-intake .intake { max-width:1120px; padding:clamp(26px,4vw,56px) clamp(20px,3.5vw,46px); }
+.studio-intake .intake-stepper { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:0; margin:0 0 38px; }
+.studio-intake .intake-stepper li { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:500; color:#C4C9D3; border-bottom:2px solid #354052; padding:0 0 14px; }
+.studio-intake .intake-stepper li.current { color:#F1F0EB; border-color:#8BA7FF; font-weight:650; }
+.studio-intake .intake-stepper li.done { border-color:#536DAE; }
+.studio-intake .step-indicator { display:grid; place-items:center; flex:0 0 28px; height:28px; border-radius:50%; background:#202733; color:#DDE5FF; font-size:13px; }
+.studio-intake .step-indicator svg { width:16px;height:16px; }
+.studio-intake .current .step-indicator { background:#C4D2FF;color:#090B0F; }
+.studio-intake .intake-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:clamp(22px,3vw,42px); align-items:start; }
+.studio-intake .intake-form { min-width:0; }
+.studio-intake .intake h1 { font-size:clamp(32px,3.6vw,48px); font-weight:650; letter-spacing:-.052em; margin:0 0 12px; }
+.studio-intake .intake-intro { font-size:16px; color:#C4C9D3; line-height:1.65; margin:0 0 26px; overflow-wrap:anywhere; }
+.studio-intake .field-label { font-size:15px;font-weight:600; }
+.studio-intake .field { background:#141820; border-color:#566179; min-height:48px;font-size:16px; }
+.studio-intake textarea.field { min-height:156px; resize:vertical; }
+.studio-intake .brief-hint { font-size:13px;color:#C4C9D3; margin-top:8px; }
+.studio-intake .intake-context { min-width:0; padding:24px; background:linear-gradient(145deg,#202733,#141820); border:1px solid #35486E; border-radius:9px; }
+.studio-intake .intake-context-art { margin:0 -6px 20px; }
+.studio-intake .intake-context-art svg { width:100%;height:auto;display:block; }
+.studio-intake .intake-context h2 { font-family:var(--display); font-size:24px; font-weight:600; letter-spacing:-.035em; margin:0 0 12px; overflow-wrap:anywhere; }
+.studio-intake .intake-context p,.studio-intake .intake-context dd { color:#C4C9D3; font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap; }
+.studio-intake .intake-context dt { color:#F1F0EB; font-size:14px;font-weight:600;margin:16px 0 5px; }
+.studio-intake .intake-context dd { margin:0; }
+.studio-intake .intake-options { gap:10px; }
+.studio-intake .intake-option { gap:14px;padding:14px;text-align:left;min-height:74px;color:#F1F0EB;border-color:#354052; }
+.studio-intake .intake-option.selected { background:#202F49;border-color:#8BA7FF;color:#F1F0EB; }
+.studio-intake .audience-icon,.studio-intake .blueprint-icon { width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;background:#202733;border-radius:6px;color:#C4D2FF; }
+.studio-intake .audience-copy { flex:1;min-width:0;display:flex;flex-direction:column;gap:5px; }
+.studio-intake .audience-copy strong { font-size:15px;font-weight:600; }
+.studio-intake .audience-copy > span { font-size:13px;line-height:1.45;color:#C4C9D3; }
+.studio-intake .intake-option > svg { flex-shrink:0;width:20px;color:#8BA7FF; }
+.studio-intake .intake-blueprint { border:1px solid #354052;border-radius:8px;background:#141820;padding:0 16px; }
+.studio-intake .blueprint-row { gap:12px; padding:18px 0; }
+.studio-intake .blueprint-row:last-child { border-bottom:0; }
+.studio-intake .blueprint-index { color:#C4C9D3;font-size:13px;font-family:var(--mono); }
+.studio-intake .blueprint-detail { flex:1;min-width:0; }
+.studio-intake .blueprint-detail strong { font-size:16px; }
+.studio-intake .blueprint-detail p { font-size:14px;color:#C4C9D3;line-height:1.5; }
+.studio-intake .blueprint-approval-note { display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.55;color:#C4D2FF;margin-top:18px; }
+.studio-intake .blueprint-approval-note svg { flex-shrink:0;width:18px;height:18px; }
+.studio-intake .intake-actions { gap:12px; padding-top:22px; border-top:1px solid var(--line); margin-top:28px; flex-wrap:wrap; }
+.studio-intake .intake-actions .btn { min-height:44px; }
+.studio-intake .intake-actions .btn-primary { background:#C4D2FF;color:#090B0F; }
+.studio-intake .intake-actions .btn-primary:hover { background:#DDE5FF; }
+@media(max-width:1050px) {
+  .studio-intake .intake-layout { grid-template-columns:minmax(0,1fr); }
+  .studio-intake .intake-context { padding:20px; }
+  .studio-intake .intake-context-art { display:none; }
+}
+@media(max-width:560px) {
+  .studio-intake .intake { padding:24px 16px; }
+  .studio-intake .intake-stepper { gap:8px;margin-bottom:26px; }
+  .studio-intake .intake-stepper li { flex-direction:column;align-items:flex-start;gap:8px;font-size:12px; }
+  .studio-intake .intake-option { padding:12px;gap:9px; }
+  .studio-intake .audience-icon { display:none; }
+  .studio-intake .intake-actions { margin-top:22px; }
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -5115,169 +5176,119 @@ function renameProjectDialog(id) {
 
 function intakePage() {
   const step = state.intakeStep;
-
+  const steps = ["Product brief", "Audience", "Blueprint"];
+  const pages = [
+    ["Home","Introduce the product and its primary action"],
+    ["About","Explain the product's purpose and approach"],
+    ["Collection","Present core offerings and selected work"]
+  ];
+  const audiences = [
+    ["Creative professionals","Designers, makers and independent creatives","palette"],
+    ["Founders and small teams","People building and growing a product","users"],
+    ["Design-conscious consumers","Customers who value thoughtful experiences","heart"],
+    ["A general audience","A broad group of everyday users","globe"]
+  ];
   let content = "";
 
   if (step===0) {
     content = `
-      <div class="eyebrow">01 / Product intent</div>
-
-      <h1>What are we designing?</h1>
-
-      <p>
-        Start with an idea. Give Quil the context it needs
-        to help structure your product.
-      </p>
-
+      <h1>Start with an idea.</h1>
+      <p class="intake-intro">Describe what you're building. Quil uses this brief to establish your product's direction.</p>
       <div class="intake-field">
-
-        <label class="field-label" for="project-title">
-          Project name
-        </label>
-
-        <input class="field" id="project-title"
-          maxlength="70"
-          placeholder="e.g. Forma Studio"
+        <label class="field-label" for="project-title">Project name</label>
+        <input class="field" id="project-title" maxlength="70" placeholder="e.g. Forma Studio"
           value="${escapeHTML(state.intake.name)}">
       </div>
-
       <div class="intake-field">
-
-        <label class="field-label" for="project-description">
-          Describe your product
-        </label>
-
-        <textarea class="field" id="project-description"
-          maxlength="1000"
-          placeholder="I'm building a digital experience for..."
-        >${escapeHTML(state.intake.description)}</textarea>
-
+        <label class="field-label" for="project-description">Product brief</label>
+        <textarea class="field" id="project-description" maxlength="1000"
+          placeholder="What are you building? What should it help people do?"
+          aria-describedby="brief-hint">${escapeHTML(state.intake.description)}</textarea>
+        <p class="brief-hint" id="brief-hint">Describe the purpose in at least 15 characters.</p>
       </div>
     `;
   }
 
   if (step===1) {
     content = `
-      <div class="eyebrow">02 / Audience</div>
-
       <h1>Who is it for?</h1>
-
-      <p>
-        Establish the primary audience for
-        ${escapeHTML(state.intake.name)}.
-      </p>
-
-      <div class="intake-options">
-
-        ${[
-          "Creative professionals",
-          "Founders and small teams",
-          "Design-conscious consumers",
-          "A general audience"
-        ].map(audience=>`
-          <button
-            class="intake-option
-              ${state.intake.audience===audience?"selected":""}"
-            data-action="audience"
-            data-value="${audience}">
-
-            ${audience}
-
-            ${icon(
-              state.intake.audience===audience
-                ? "check-circle-2" : "circle"
-            )}
-
+      <p class="intake-intro">Choose the primary audience for <strong>${escapeHTML(state.intake.name)}</strong>.</p>
+      <div class="intake-options" role="group" aria-label="Primary audience">
+        ${audiences.map(([audience,description,glyph])=>`
+          <button class="intake-option ${state.intake.audience===audience?"selected":""}"
+            data-action="audience" data-value="${audience}" aria-pressed="${state.intake.audience===audience}">
+            <span class="audience-icon">${icon(glyph)}</span>
+            <span class="audience-copy"><strong>${audience}</strong><span>${description}</span></span>
+            ${icon(state.intake.audience===audience?"check-circle-2":"circle")}
           </button>
         `).join("")}
-
       </div>
     `;
   }
 
   if (step===2) {
     content = `
-      <div class="eyebrow">03 / Blueprint</div>
-
-      <h1>Give your idea structure.</h1>
-
-      <p>
-        Review this sample blueprint before creating
-        your project.
-      </p>
-
-      <div class="prototype-note"
-        style="margin-bottom:25px">
-        This blueprint is generated from a deterministic
-        prototype fixture, not a live AI provider.
-      </div>
-
-      ${[
-        ["Home","Product introduction and primary action"],
-        ["About","Product story, purpose and approach"],
-        ["Collection","Core offerings and selected work"]
-      ].map(([name,description],i)=>`
-        <div class="blueprint-row">
-
-          <span class="label muted">0${i+1}</span>
-
-          ${icon("file")}
-
-          <div style="flex:1">
-            <strong>${name}</strong>
-            <p>${description}</p>
+      <h1>Review your blueprint.</h1>
+      <p class="intake-intro">Confirm the proposed pages before creating your project. This is a fixed demonstration structure, not a live AI result.</p>
+      <div class="intake-blueprint" aria-label="Proposed pages">
+        ${pages.map(([name,description],i)=>`
+          <div class="blueprint-row">
+            <span class="blueprint-index">${String(i+1).padStart(2,"0")}</span>
+            <span class="blueprint-icon">${icon("file")}</span>
+            <div class="blueprint-detail"><strong>${name}</strong><p>${description}</p></div>
           </div>
-
-          ${icon("check")}
-
-        </div>
-      `).join("")}
+        `).join("")}
+      </div>
+      <p class="blueprint-approval-note">${icon("info")} Approving creates a demo project with these three pages.</p>
     `;
   }
 
   return `
-    <div class="app-shell">
-
+    <div class="app-shell studio-intake">
       ${sidebar("new")}
-
       <main class="app-main" id="main-content">
-
         ${appTop("New project")}
-
         <section class="intake">
-
-          <div class="intake-progress"
-            aria-label="Step ${step+1} of 3">
-
-            ${[0,1,2].map(i=>`
-              <span class="${i<=step?"complete":""}"></span>
+          <ol class="intake-stepper" aria-label="Project creation progress">
+            ${steps.map((label,i)=>`
+              <li class="${i===step?"current":i<step?"done":""}" ${i===step?'aria-current="step"':""}>
+                <span class="step-indicator" aria-hidden="true">${i<step?icon("check"):i+1}</span>
+                <span>${label}</span>
+              </li>
             `).join("")}
-
+          </ol>
+          <div class="intake-layout">
+            <div class="intake-form">
+              ${content}
+              <div class="error-text" id="intake-error" role="alert" hidden></div>
+              <div class="intake-actions">
+                <button class="btn btn-ghost" data-action="intake-back">
+                  ${icon("arrow-left")} ${step===0?"Cancel":"Back"}
+                </button>
+                <button class="btn btn-primary" data-action="intake-next">
+                  ${step===2?"Approve and create":"Continue"} ${icon("arrow-right")}
+                </button>
+              </div>
+            </div>
+            <aside class="intake-context" aria-label="Project context">
+              <div class="intake-context-art" aria-hidden="true">
+                <svg viewBox="0 0 260 145" fill="none" focusable="false">
+                  <path d="M130 40V66M45 66H215M45 66V96M130 66V96M215 66V96" stroke="#8BA7FF" stroke-width="1.5"/>
+                  <rect x="94" y="10" width="72" height="34" rx="6" fill="#202733" stroke="#8BA7FF"/>
+                  <path d="M110 21H150M110 32H137" stroke="#C4D2FF" stroke-width="2.5" stroke-linecap="round"/>
+                  ${[20,105,190].map((x,i)=>`<rect x="${x}" y="96" width="50" height="34" rx="5" fill="${step===2?"#C4D2FF":"#202733"}" stroke="#8BA7FF"/><path d="M${x+10} 107H${x+40}M${x+10} 117H${x+31}" stroke="${step===2?"#465C99":"#8BA7FF"}" stroke-width="2" stroke-linecap="round"/>`).join("")}
+                </svg>
+              </div>
+              <h2>${step===0?"A clear starting point":escapeHTML(state.intake.name)}</h2>
+              ${step===0?`<p>Your brief becomes the foundation for the project's pages and design decisions.</p>`:`
+                <dl class="intake-context-details">
+                  <dt>Product brief</dt><dd>${escapeHTML(state.intake.description)}</dd>
+                  ${step===2?`<dt>Audience</dt><dd>${escapeHTML(state.intake.audience)}</dd><dt>Proposed pages</dt><dd>3 pages</dd>`:""}
+                </dl>
+              `}
+            </aside>
           </div>
-
-          ${content}
-
-          <div class="error-text" id="intake-error"
-            role="alert" hidden></div>
-
-          <div class="intake-actions">
-
-            <button class="btn btn-ghost"
-              data-action="intake-back">
-              ${icon("arrow-left")}
-              ${step===0?"Cancel":"Back"}
-            </button>
-
-            <button class="btn btn-primary"
-              data-action="intake-next">
-              ${step===2?"Approve and create":"Continue"}
-              ${icon("arrow-right")}
-            </button>
-
-          </div>
-
         </section>
-
       </main>
     </div>
   `;
