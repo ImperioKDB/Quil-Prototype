@@ -27,6 +27,12 @@ Refine the original prototype preferred by the collaborator. Work in the prototy
 - [x] Editorial hero accepted by user; full viewport QA remains pending.
 - [x] Replace oversized editorial footer with compact, layered-wave footer inspired by user's reference; retain functional navigation.
 - [ ] Verify footer layout, link navigation and return-to-top on desktop and mobile.
+- [x] Move from homepage refinement to authenticated prototype screens.
+- [x] Redesign sign-in, registration and simulated verification screens.
+- [x] Refine project directory while retaining search, grid/list, project actions and failure testing.
+- [ ] Browser acceptance for authentication and project directory.
+- [ ] Refine product intake, blueprint approval and workspace.
+- [ ] Refine synchronization, recovery and settings surfaces.
 - [ ] Final collaborator review and approval.
 - [ ] React integration in the application repo, only after approval.
 
@@ -92,3 +98,10 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - Desktop footer body uses a 218px minimum height with content-driven height; smaller screens reflow the links and keep artwork below interactive text. No new dependencies or animation loops. Reduced-motion rule included.
 - Static checks and inline JavaScript syntax passed: four wave paths, oversized wordmark removed, existing links preserved, mobile and reduced-motion styles present, all other homepage content and application source unchanged.
 - Pending actual browser checks: wave boundaries, text contrast and positioning, link navigation and desktop/mobile visual acceptance. No production merge or deployment.
+
+## Authenticated experience — current iteration
+- Code commit: 4ebe40ab4b1d0e1bd1ff072a6c47fd1b9a68047d.
+- User requested moving beyond homepage. The latest homepage and compact footer are preserved byte-for-byte in landing(). Authentication uses the established typography, a blue editorial side panel with original SVG artwork, clear headings and responsive form layout. Existing simulated email-code flow, IDs, validation, expiry, resend, session restoration and route guards retained.
+- Project directory has a compact live-at-render project count, clearer heading, improved search and view controls, refined project cards and a collapsible prototype testing area. Existing project handlers unchanged.
+- Source checks and inline JavaScript syntax passed; no new dependencies. Browser acceptance outstanding. No real emails or accounts are created. The current EO7dev/Quil engine exposes email/password signIn/signUp and no verified OTP method; real React integration must follow the actual approved engine contract rather than treating this prototype OTP as implemented backend functionality.
+- Next: product intake, blueprint approval and creative workspace. PR #1 remains unmerged.
