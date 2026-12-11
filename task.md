@@ -105,3 +105,9 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - Project directory has a compact live-at-render project count, clearer heading, improved search and view controls, refined project cards and a collapsible prototype testing area. Existing project handlers unchanged.
 - Source checks and inline JavaScript syntax passed; no new dependencies. Browser acceptance outstanding. No real emails or accounts are created. The current EO7dev/Quil engine exposes email/password signIn/signUp and no verified OTP method; real React integration must follow the actual approved engine contract rather than treating this prototype OTP as implemented backend functionality.
 - Next: product intake, blueprint approval and creative workspace. PR #1 remains unmerged.
+
+## Authentication visual refinement
+- Code commit: 9466d8fbe773e41fd022efe24a3a3d66f9602011.
+- User screenshot showed the oversized stacked-layer artwork and clipped display slogan. Replaced both with a lightweight original flowing periwinkle ribbon, smaller sentence-case heading and concise supporting copy.
+- Artwork positioned outside document flow; decorative panel stretches to the form's height rather than imposing its own viewport minimum. Added short-viewport adjustments; retained mobile form-first layout and reduced-motion support.
+- Source checks and inline JavaScript syntax passed; homepage, all other view templates and authentication handlers unchanged. No new network assets or dependencies. Actual browser rendering and authentication flow acceptance pending. PR #1 remains unmerged.
