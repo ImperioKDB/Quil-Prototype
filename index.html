@@ -3310,6 +3310,80 @@ dialog p {
   .flowing-footer *, .flowing-footer *::before { animation:none!important; transition:none!important; }
 }
 
+
+/* Authenticated prototype — coherent studio entry and project directory. */
+.studio-entry,.studio-directory { --display:"Bricolage Grotesque","Arial",sans-serif; --sans:"Archivo","Segoe UI",sans-serif; --mono:"IBM Plex Mono",monospace; font-family:var(--sans); }
+.studio-entry.auth-page { grid-template-columns:minmax(0,1fr) minmax(0,.94fr); padding:12px; gap:12px; }
+.studio-entry .auth-main { min-width:0; padding:clamp(20px,3.5vw,50px) clamp(20px,4vw,64px) 20px; }
+.studio-entry .auth-content { width:min(100%,400px); padding:40px 0; }
+.studio-entry .auth-content h1 { font-size:clamp(36px,4vw,54px); font-weight:650; line-height:1.05; margin:0 0 14px; letter-spacing:-.055em; }
+.studio-entry .auth-description { color:#C4C9D3; font-size:16px; line-height:1.6; margin-bottom:28px; overflow-wrap:anywhere; }
+.studio-entry .field-label { font-size:14px; font-weight:600; }
+.studio-entry .field { min-height:52px; font-size:16px; border-color:#566179; background:#141820; }
+.studio-entry .btn-primary { min-height:50px; background:#C4D2FF; color:#090B0F; font-size:15px; }
+.studio-entry .btn-primary:hover { background:#DDE5FF; }
+.studio-entry .auth-switch,.studio-entry .auth-switch .text-button { font-size:14px; }
+.studio-entry .prototype-note { font-size:13px; line-height:1.6; background:#141820; color:#C4C9D3; }
+.studio-entry .auth-footer { font-family:var(--sans); font-size:13px; color:#C4C9D3; }
+.studio-entry .studio-entry-art { position:relative; isolation:isolate; overflow:hidden; min-height:calc(100svh - 24px); border:0; border-radius:10px; padding:clamp(24px,4vw,56px); background:#172A52; justify-content:center; gap:24px; }
+.studio-entry .entry-field { position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 58% 34%,#36548F,transparent 65%),linear-gradient(150deg,#202F55,#10151F); }
+.studio-entry .entry-composition { width:min(100%,440px); height:auto; display:block; margin:auto; flex-shrink:0; }
+.studio-entry .entry-art-copy { margin-top:auto; }
+.studio-entry .entry-art-copy h2 { font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif; font-size:clamp(48px,6vw,88px); font-weight:700; line-height:.92; text-transform:uppercase; letter-spacing:-.018em; color:#F1F0EB; }
+.studio-entry .entry-art-copy p { font-size:16px; color:#DDE5FF; margin-top:15px; }
+@keyframes quil-entry-layer { from { transform:translateY(22px); opacity:.1; } to { transform:translateY(0); opacity:1; } }
+@media(prefers-reduced-motion:no-preference) {
+  .studio-entry .entry-layer { animation:quil-entry-layer .65s var(--ease) backwards; }
+  .studio-entry .entry-layer-middle { animation-delay:.13s; }
+  .studio-entry .entry-layer-top { animation-delay:.26s; }
+}
+.studio-directory .dashboard { padding-top:clamp(30px,4vw,54px); }
+.studio-directory .dashboard-heading { align-items:center; margin-bottom:24px; }
+.studio-directory .dashboard h1 { margin:0 0 10px; font-weight:650; letter-spacing:-.05em; }
+.studio-directory .dashboard-heading p { font-size:15px; color:#C4C9D3; }
+.studio-directory .dashboard-heading .btn-primary { background:#C4D2FF; color:#090B0F; min-height:44px; }
+.studio-directory .directory-summary { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; min-height:100px; padding:20px 26px; margin-bottom:24px; border:1px solid #35486E; border-radius:8px; background:linear-gradient(105deg,#141820,#202F52); }
+.studio-directory .directory-total { display:flex; align-items:center; flex-wrap:wrap; gap:16px; color:#F1F0EB; }
+.studio-directory .directory-total strong { font-family:var(--display); font-size:42px; line-height:1; color:#C4D2FF; }
+.studio-directory .directory-total span { font-size:15px; }
+.studio-directory .directory-summary-art { position:absolute; right:0; top:0; bottom:0; width:40%; z-index:-1; pointer-events:none; }
+.studio-directory .directory-summary-art svg { width:100%; height:100%; }
+.studio-directory .dashboard-toolbar { border:0; padding:0; margin-bottom:24px; }
+.studio-directory .search-field input { background:#141820; border-color:#47536A; font-size:14px; min-height:44px; }
+.studio-directory .view-switcher { background:#141820; border:1px solid #354052; border-radius:7px; padding:3px; }
+.studio-directory .view-switcher .icon-btn { width:38px; height:38px; }
+.studio-directory .project-preview { border-color:#354052; border-radius:9px; background:linear-gradient(135deg,#202733,#141820); }
+.studio-directory .project-preview-inner { box-shadow:none; }
+.studio-directory .project-meta { padding-top:12px; }
+.studio-directory .project-name strong { font-size:16px; font-weight:600; }
+.studio-directory .project-name small { font-size:12px; color:#C4C9D3; }
+.studio-directory .empty-state { background:#141820; padding:60px 20px; }
+.studio-directory .directory-demo-tools { margin-top:30px; color:#C4C9D3; border-top:1px solid var(--line); padding-top:16px; font-size:13px; }
+.studio-directory .directory-demo-tools summary { cursor:pointer; width:fit-content; padding:8px 0; }
+.studio-directory .directory-demo-tools p { margin:8px 0; line-height:1.6; }
+@media(max-width:900px) {
+  .studio-entry.auth-page { grid-template-columns:minmax(0,1fr); padding:0; }
+  .studio-entry .auth-main { min-height:100svh; padding:24px; }
+  .studio-entry .studio-entry-art { display:none; }
+}
+@media(max-width:560px) {
+  .studio-entry .auth-main { padding:20px; }
+  .studio-entry .auth-content { padding:36px 0; }
+  .studio-entry .otp-inputs { gap:5px; }
+  .studio-entry .otp-inputs input { font-size:21px; }
+  .studio-directory .dashboard { padding:24px 16px; }
+  .studio-directory .dashboard-heading { align-items:flex-start; gap:16px; }
+  .studio-directory .directory-summary { padding:16px; min-height:86px; }
+  .studio-directory .directory-total { gap:8px; }
+  .studio-directory .directory-total strong { font-size:32px; }
+  .studio-directory .directory-total span { font-size:14px; }
+  .studio-directory .directory-summary-art { width:30%; opacity:.4; }
+  .studio-directory .dashboard-toolbar { flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .studio-entry .entry-layer,.studio-directory .project-preview-inner { animation:none!important;transition:none!important; }
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -4151,29 +4225,48 @@ function landing() {
 
 function authVisual() {
   return `
-    <aside class="auth-visual" aria-hidden="true">
-      <div class="label muted">Quil / Design engineering</div>
-
-      <div class="auth-art">
-        <div class="auth-orbit"></div>
-        <div class="auth-orbit"></div>
-        <div class="auth-orbit"></div>
-        <div class="auth-glyph"></div>
-        <div class="orbit-point"></div>
-        <span class="auth-coordinate">01 / INTENT</span>
+    <aside class="auth-visual studio-entry-art" aria-hidden="true">
+      <div class="entry-field"></div>
+      <svg class="entry-composition" viewBox="0 0 480 420" fill="none" focusable="false">
+        <defs>
+          <linearGradient id="entry-plate" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#DDE5FF"/><stop offset="1" stop-color="#8BA7FF"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#8BA7FF" stroke-opacity=".22">
+          <circle cx="240" cy="210" r="178"/><circle cx="240" cy="210" r="142"/>
+          <path d="M62 210H418M240 32V388"/>
+        </g>
+        <g class="entry-layer entry-layer-base">
+          <path d="M83 270L240 187L397 270L240 353Z" fill="#202733" stroke="#8BA7FF" stroke-width="1.4"/>
+          <path d="M83 270V286L240 369L397 286V270" fill="#141820" stroke="#536DAE"/>
+          <path d="M119 270L240 206L361 270L240 334Z" stroke="#8BA7FF" stroke-opacity=".45"/>
+        </g>
+        <g class="entry-layer entry-layer-middle">
+          <path d="M83 205L240 122L397 205L240 288Z" fill="#536DAE" stroke="#C4D2FF" stroke-width="1.4"/>
+          <path d="M83 205V221L240 304L397 221V205" fill="#202733" stroke="#8BA7FF"/>
+          <path d="M119 205L240 141L361 205L240 269Z" stroke="#DDE5FF" stroke-opacity=".65"/>
+        </g>
+        <g class="entry-layer entry-layer-top">
+          <path d="M83 140L240 57L397 140L240 223Z" fill="url(#entry-plate)" stroke="#F1F0EB" stroke-width="1.4"/>
+          <path d="M83 140V156L240 239L397 156V140" fill="#536DAE" stroke="#8BA7FF"/>
+          <path d="M119 140L240 76L361 140L240 204Z" stroke="#465C99" stroke-opacity=".55"/>
+          <ellipse cx="232" cy="137" rx="29" ry="16" stroke="#202733" stroke-width="7"/>
+          <path d="M253 147L282 163" stroke="#202733" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g stroke="#C4D2FF" stroke-dasharray="3 7" stroke-opacity=".6"><path d="M83 140V270M397 140V270"/></g>
+      </svg>
+      <div class="entry-art-copy">
+        <h2>Make every<br>decision count.</h2>
+        <p>One product. One design language.</p>
       </div>
-
-      <h2>
-        Every great product begins
-        <span>with a decision.</span>
-      </h2>
     </aside>
   `;
 }
 
 function authPage(signup = false) {
   return `
-    <main class="auth-page" id="main-content">
+    <main class="auth-page studio-entry" id="main-content">
 
       <div class="auth-main">
 
@@ -4186,18 +4279,14 @@ function authPage(signup = false) {
 
         <div class="auth-content">
 
-          <div class="eyebrow enter">
-            ${signup ? "Begin your journey" : "Your design environment"}
-          </div>
-
           <h1 class="enter">
-            ${signup ? "Create with intention." : "Welcome back."}
+            ${signup ? "Create your account." : "Sign in to Quil."}
           </h1>
 
           <p class="auth-description enter">
             ${signup
-              ? "Establish your workspace and start designing products that grow."
-              : "Return to your projects and continue where you left off."
+              ? "Create a demo account to explore your personal studio."
+              : "Continue to your projects and design decisions."
             }
           </p>
 
@@ -4212,7 +4301,7 @@ function authPage(signup = false) {
               id="email"
               type="email"
               autocomplete="off"
-              placeholder="designer@example.com"
+              placeholder="designer@example.test"
               value="${escapeHTML(state.pendingEmail)}"
               aria-describedby="auth-note auth-error">
 
@@ -4234,17 +4323,15 @@ function authPage(signup = false) {
             </div>
 
             <div class="prototype-note" id="auth-note">
-              Interactive prototype. Use a fictional email
-              address. No email will be sent and no real
-              account will be created.
+              Demo only. Use a fictional email address. No email is sent and no real account is created.
             </div>
 
           </div>
         </div>
 
         <footer class="auth-footer">
-          <span>QUIL / STUDIO ACCESS</span>
-          <span>PROTOTYPE</span>
+          <span>© ${new Date().getFullYear()} Quil</span>
+          <span>Interactive prototype</span>
         </footer>
 
       </div>
@@ -4257,7 +4344,7 @@ function authPage(signup = false) {
 
 function otpPage() {
   return `
-    <main class="auth-page" id="main-content">
+    <main class="auth-page studio-entry" id="main-content">
 
       <div class="auth-main">
 
@@ -4270,12 +4357,10 @@ function otpPage() {
 
         <div class="auth-content enter">
 
-          <div class="eyebrow">Identity verification</div>
-
-          <h1>One last detail.</h1>
+          <h1>Verify your email.</h1>
 
           <p class="auth-description">
-            Enter the six-digit verification code for
+            Enter the six-digit demo verification code for
             <strong>${escapeHTML(state.pendingEmail)}</strong>.
           </p>
 
@@ -4321,8 +4406,8 @@ function otpPage() {
         </div>
 
         <footer class="auth-footer">
-          <span>QUIL / VERIFICATION</span>
-          <span>PROTOTYPE</span>
+          <span>© ${new Date().getFullYear()} Quil</span>
+          <span>Interactive prototype</span>
         </footer>
 
       </div>
@@ -4779,7 +4864,7 @@ function projectResults() {
 
 function dashboard() {
   return `
-    <div class="app-shell">
+    <div class="app-shell studio-directory">
 
       ${sidebar("projects")}
 
@@ -4792,15 +4877,29 @@ function dashboard() {
           <div class="dashboard-heading enter">
 
             <div>
-              <div class="eyebrow">Personal studio</div>
-              <h1>Your projects.</h1>
-              <p>Good ideas deserve room to grow.</p>
+              <h1>Projects</h1>
+              <p>Open a project or start something new.</p>
             </div>
 
             <a href="#/new" class="btn btn-primary">
               ${icon("plus")} New project
             </a>
 
+          </div>
+
+          <div class="directory-summary" aria-label="Project overview">
+            <div class="directory-total">
+              <strong>${state.projects.length}</strong>
+              <span>${state.projects.length===1?"Project":"Projects"} in your studio</span>
+            </div>
+            <div class="directory-summary-art" aria-hidden="true">
+              <svg viewBox="0 0 260 100" focusable="false"><g fill="none" stroke="#8BA7FF" stroke-opacity=".55">
+                <path d="M0 100C75 100 55 10 140 10S218 80 260 28"/>
+                <path d="M0 85C75 85 55 -5 140 -5S218 65 260 13"/>
+                <path d="M0 115C75 115 55 25 140 25S218 95 260 43"/>
+                <circle cx="140" cy="10" r="4" fill="#C4D2FF"/>
+              </g></svg>
+            </div>
           </div>
 
           <div class="dashboard-toolbar">
@@ -4842,16 +4941,11 @@ function dashboard() {
             ${projectResults()}
           </div>
 
-          <div class="prototype-note" style="margin-top:45px">
-            Projects belong to the current simulated account.
-            Data is stored in this browser tab's session storage.
-            <br>
-            <button class="text-button"
-              data-action="simulate-project-error"
-              style="margin-top:7px">
-              Test project loading failure
-            </button>
-          </div>
+          <details class="directory-demo-tools">
+            <summary>Prototype testing tools</summary>
+            <p>Projects are saved in this tab's session storage for the simulated account.</p>
+            <button class="text-button" data-action="simulate-project-error">Test project loading failure</button>
+          </details>
 
         </div>
 
