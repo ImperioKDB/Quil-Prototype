@@ -22,16 +22,17 @@ Refine the original prototype preferred by the collaborator. Work in the prototy
 - [x] Research Sentry, Resend, Raycast, Lusion, Readymag and Rive as inspiration; select Design Architecture with editorial motion.
 - [x] Reconstruct the first screen with a shorter product-specific headline, grouped supporting copy and CTAs, and bespoke layered decision sculpture.
 - [x] Replace rejected sculptural hero with a Raycast-inspired atmospheric single-photo hero.
-- [ ] Verify desktop and mobile rendering, first-screen CTA visibility, font and photo loading, edge blending and reduced-motion behavior.
+- [x] Replace rejected atmospheric laptop-photo hero with the supplied reference-inspired editorial portrait design.
+- [ ] Verify desktop and mobile rendering, first-screen CTA visibility, font and portrait loading, overlap/edge blending and reduced-motion behavior.
 - [ ] Final collaborator review and approval.
 - [ ] React integration in the application repo, only after approval.
 
 ## Current iteration acceptance
-- Raycast-inspired, original atmospheric background in Quil's periwinkle and obsidian palette, not a copied asset.
-- One diverse real developer photograph integrated into the hero; fade edges into the page on all sides. No sculpture, image cards or hero circuit-board decoration.
-- Compact product-specific headline, supporting copy and both existing CTA actions in a coherent reading area.
-- Keep Bricolage Grotesque and Archivo; remove unused experimental Instrument Serif font request.
-- Use responsive image sources, finite CSS choreography and static reduced-motion alternative. No new dependencies or continuous animation.
+- Use the supplied editorial portrait reference: oversized condensed headline, contrasting colour fields and a single overlapping portrait.
+- Adapt the composition to Quil's obsidian/periwinkle palette, not the reference's orange or branding.
+- No laptop-working imagery, stock workspace photo, hero sculpture or circuit-board background.
+- Keep the headline and CTA readable, the portrait decorative, and the pale-blue panel's copy honest (no invented endorsements).
+- Use responsive image sources, finite CSS animation and a static reduced-motion alternative. No new JavaScript dependencies.
 - Preserve the existing workflow, soft-blue decision continuity section, navigation anchors and authenticated application code.
 - Distinguish source checks from visual/runtime acceptance.
 
@@ -62,3 +63,10 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - Removed previous sculpture and its CSS, separate photo band and unused Instrument Serif font request. HTML source is 9,074 characters smaller.
 - JavaScript syntax and source preservation checks passed: exactly one hero image, both CTA actions, single Product anchor, existing soft-blue section, reduced-motion styles, and all source below the hero unchanged.
 - Browser visual acceptance remains pending; verify face visibility/crop, edge blending, readability, CTA positioning and motion at mobile and desktop widths. No deployment or merge.
+
+## Editorial hero — current iteration (supersedes atmospheric hero)
+- Code commit: 24c3b064a47c3c050d1d98f0e939bf6629b13052.
+- User-provided reference: split orange/white editorial composition, oversized condensed headline, overlapping central fashion portrait. Quil interpretation: deep blue and pale periwinkle fields, DESIGN. EVOLVE. headline, one portrait by Victor Velasco (Pexels 25643225: https://www.pexels.com/photo/man-in-sunglasses-25643225/), genuine product explanation instead of a fabricated testimonial.
+- Removed previous laptop photograph and atmospheric hero markup/CSS. Added Barlow Condensed 700 for hero display only; retained existing typography elsewhere. Responsive masked portrait, mobile stacked layout, finite staggered text and image animation, reduced-motion support.
+- Source checks passed: JavaScript syntax, one hero image, prior hero removed, both CTA actions, unique Product anchor, approved blue, reduced-motion rule and no new infinite animation. Everything below hero unchanged.
+- Pending rendered browser QA: portrait crop and mask, title fit, panel text clearance, CTA visibility, font/image loading, keyboard and mobile layout. No live merge/deployment.
