@@ -4019,6 +4019,8 @@ dialog p {
 
 
 .creative-workspace .object-dragging,.creative-workspace .object-dragging [data-object-id]{cursor:grabbing!important}.creative-workspace .object-dragging [data-object-id]{transition:none!important}
+
+@media(pointer:coarse){.creative-workspace .asset-card{touch-action:pan-y}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -4712,8 +4714,9 @@ function finishAssetDrag(e,cancel=false){
  if(ghost)ghost.hidden=true;board?.classList.remove("asset-drop-active");
  if(!d.moved)return;
  assetClickBlockedUntil=Date.now()+400;
+ if(cancel)return;
  const target=document.elementFromPoint(e.clientX,e.clientY);
- if(!cancel&&d.projectId===currentProject()?.id&&d.page===state.selectedPage&&canvas?.contains(target)&&board?.contains(target)){
+ if(d.projectId===currentProject()?.id&&d.page===state.selectedPage&&canvas?.contains(target)&&board?.contains(target)){
   insertAsset(d.id,{x:e.clientX,y:e.clientY});
  }
 }
