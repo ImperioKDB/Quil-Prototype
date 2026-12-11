@@ -3975,6 +3975,48 @@ dialog p {
 @media(pointer:coarse){.creative-workspace .object-resize-handle{width:18px;height:18px}.creative-workspace .object-tool,.creative-workspace .object-format summary{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){.creative-workspace .object-tools:not([hidden]){animation:quil-image-tools-in .15s ease-out both}}
 
+
+/* Floating asset library — no permanent canvas footprint. */
+.creative-workspace .workspace-assets{position:absolute;z-index:36;top:58px;left:12px;bottom:54px;width:min(294px,calc(100% - 24px));max-height:560px;display:flex;flex-direction:column;gap:12px;padding:15px;background:#141820;border:1px solid #536179;border-radius:14px;box-shadow:0 12px 32px #090B0F80;overflow:hidden}
+.creative-workspace .workspace-assets[hidden],.creative-workspace.canvas-focus-mode .workspace-assets{display:none!important}
+.creative-workspace .assets-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.creative-workspace .assets-heading h2{font-size:20px;letter-spacing:-.04em;margin:0 0 4px;color:#F1F0EB}
+.creative-workspace .assets-heading p,.creative-workspace .assets-note{font-size:12px;line-height:1.5;color:#C4C9D3;margin:0}
+.creative-workspace .assets-search{display:flex;align-items:center;gap:8px;background:#090B0F;border:1px solid #536179;border-radius:7px;padding:0 10px;min-height:40px;color:#C4D2FF}
+.creative-workspace .assets-search svg{width:16px;height:16px;flex-shrink:0}
+.creative-workspace .assets-search input{width:100%;min-width:0;background:none;border:0;color:#F1F0EB;font:inherit;font-size:13px;outline:0}
+.creative-workspace .assets-search:focus-within{border-color:#8BA7FF}
+.creative-workspace .assets-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.creative-workspace .assets-tabs button{font-size:12px;min-height:34px;padding:6px 9px;border-radius:6px;color:#C4C9D3}
+.creative-workspace .assets-tabs button[aria-pressed="true"]{background:#202733;color:#C4D2FF;box-shadow:inset 0 -2px #8BA7FF}
+.creative-workspace .asset-grid{min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start;padding:2px}
+.creative-workspace .asset-card{min-width:0;text-align:left;border:1px solid #354052;border-radius:8px;background:#202733;padding:5px;cursor:grab;touch-action:none;user-select:none;transition:border-color .16s ease,background .16s ease}
+.creative-workspace .asset-card:hover,.creative-workspace .asset-card:focus-visible{border-color:#8BA7FF;background:#293650}
+.creative-workspace .asset-card:active{cursor:grabbing}
+.creative-workspace .asset-card-preview{display:grid;place-items:center;height:65px;border-radius:4px;background:#0E1219;overflow:hidden;pointer-events:none}
+.creative-workspace .asset-card-preview img{width:100%;height:100%;object-fit:cover}
+.creative-workspace .asset-card-shape{width:46px;height:30px;border-radius:4px}
+.creative-workspace .asset-card-shape.ellipse{width:35px;height:35px;border-radius:50%}
+.creative-workspace .asset-card-shape.pill{width:53px;height:22px;border-radius:20px}
+.creative-workspace .asset-card-text{font-size:30px;color:#F1F0EB;font-family:Arial,sans-serif}
+.creative-workspace .asset-card-text.heading{font-family:Georgia,serif;font-weight:700}
+.creative-workspace .asset-card-label{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:7px 3px 3px;font-size:11px;color:#F1F0EB}
+.creative-workspace .asset-card-label svg{width:13px;height:13px;flex-shrink:0;color:#8BA7FF}
+.creative-workspace .asset-empty{grid-column:1/-1;font-size:13px;color:#C4C9D3;padding:12px 3px}
+.creative-workspace .assets-note{border-top:1px solid #354052;padding-top:10px;margin-top:auto}
+.creative-workspace .asset-drag-ghost{position:fixed;z-index:100;pointer-events:none;border:1px solid #8BA7FF;background:#202733;color:#F1F0EB;border-radius:8px;padding:10px 14px;font-size:13px;box-shadow:0 8px 22px #090B0F80}
+.creative-workspace .frame-document.asset-drop-active{outline:2px solid #8BA7FF;outline-offset:4px}
+.creative-workspace .asset-instance{position:absolute;z-index:4;pointer-events:none}
+.creative-workspace .asset-object{width:100%;min-height:var(--asset-height);pointer-events:auto}
+.creative-workspace .asset-instance .asset-text{min-height:0;max-width:100%;width:100%;font-size:16px;color:#172019;line-height:1.4}
+.creative-workspace .asset-instance .asset-heading{font-size:30px;line-height:1.12;font-family:Georgia,serif}
+.creative-workspace .asset-shape{background:#8BA7FF;height:var(--asset-height);border-radius:4px}
+.creative-workspace .asset-ellipse{border-radius:50%}
+.creative-workspace .asset-image{height:var(--asset-height);overflow:hidden}
+.creative-workspace .asset-image img{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:no-preference){.creative-workspace .workspace-assets:not([hidden]){animation:quil-context-in .2s cubic-bezier(.22,1,.36,1) both}}
+@media(max-width:650px){.creative-workspace .workspace-assets{top:50px;bottom:48px;width:min(255px,76vw);padding:10px;gap:8px}.creative-workspace .asset-card-preview{height:52px}.creative-workspace .asset-card-label{font-size:11px}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -4401,7 +4443,7 @@ function objectCSS(v={}){
  return css.join(";");
 }
 function objectAttrs(p,id,type){
- return ' data-object-id="'+escapeHTML(id)+'" data-object-type="'+type+'" tabindex="0" role="button" aria-pressed="false" aria-label="Select '+escapeHTML(objectNames[id]||"Shape")+'" style="'+escapeHTML(objectCSS(objectProps(p,id)))+'"';
+ return ' data-object-id="'+escapeHTML(id)+'" data-object-type="'+type+'" tabindex="0" role="button" aria-pressed="false" aria-label="Select '+escapeHTML(objectLabel(p,id))+'" style="'+escapeHTML(objectCSS(objectProps(p,id)))+'"';
 }
 function groupMembers(groups,id,individual=false){return individual?[id]:(groups.find(g=>Array.isArray(g)&&g.includes(id))||[id]);}
 function changeGroups(groups,ids,ungroup=false){
@@ -4440,8 +4482,8 @@ function chooseObject(id,toggle=false,individual=false){
 }
 function objectLayers(p){
  const d=canvasPageData(p,state.selectedPage);
- const ids=["brand","nav","heading","body","cta-shape","cta",...(d.image.deleted?[]:["image"]),...(state.selectedPage==="Collection"?["item1","item2"]:[]),...(objectPage(p).extraShapes||[]).map(x=>x.id)];
- return ids.map(id=>'<button class="layer layer-indent" data-action="object-layer" data-value="'+escapeHTML(id)+'" aria-pressed="false">'+icon(textKeys.includes(id)?"type":id==="image"?"image":"square")+" "+escapeHTML(objectNames[id]||"Shape")+"</button>").join("");
+ const ids=["brand","nav","heading","body","cta-shape","cta",...(d.image.deleted?[]:["image"]),...(state.selectedPage==="Collection"?["item1","item2"]:[]),...(objectPage(p).extraShapes||[]).map(x=>x.id),...(objectPage(p).extraAssets||[]).map(x=>x.id)];
+ return ids.map(id=>'<button class="layer layer-indent" data-action="object-layer" data-value="'+escapeHTML(id)+'" aria-pressed="false">'+icon(textKeys.includes(id)||extraAsset(p,id)?.kind==="text"?"type":id==="image"||extraAsset(p,id)?.kind==="image"?"image":"square")+" "+escapeHTML(objectLabel(p,id))+"</button>").join("");
 }
 function refreshObjectLayers(){const el=document.getElementById("object-layers"),p=currentProject();if(el&&p){el.innerHTML=objectLayers(p);refreshIcons();}}
 function objectOverlay(){
@@ -4470,7 +4512,7 @@ function objectToolbar(nodes,p){
  if(allShape)props+='<label>Corner radius<input type="number" min="0" max="100" data-object-property="radius" value="'+(v.radius??4)+'"></label>';
  props+='<label>Opacity<input type="range" min="10" max="100" step="5" data-object-property="opacity" value="'+Math.round((v.opacity??1)*100)+'"></label>';
  props+=select("effect","Effect",[["none","None"],["shadow","Soft shadow"]],v.effect||"none");
- return '<div class="object-toolbar-row"><span class="object-count" aria-live="polite">'+(one?escapeHTML(objectNames[id]||"Shape"):nodes.length+" objects")+'</span>'+
+ return '<div class="object-toolbar-row"><span class="object-count" aria-live="polite">'+(one?escapeHTML(objectLabel(p,id)):nodes.length+" objects")+'</span>'+
  (one&&type==="text"?button("object-edit-text","Edit text","type"):"")+
  (one&&type==="image"?button("canvas-image-replace","Replace","image")+button("canvas-image-edit","Edit","sliders-horizontal")+button("canvas-image-delete","Delete","trash-2"):"")+
  (nodes.length>1?button("object-group","Group","group"):"")+(grouped?button("object-ungroup","Ungroup","ungroup"):"")+
@@ -4535,11 +4577,13 @@ function nudgeObjects(dx,dy){
 function startObjectGesture(e,kind,handle){
  const p=currentProject(),shell=document.querySelector(".single-canvas-shell");if(!p||!shell||!ensureSession())return;
  const items=selectedNodes().map(n=>({node:n,id:n.dataset.objectId,rect:n.getBoundingClientRect(),style:objectProps(p,n.dataset.objectId),t:objectTransform(objectProps(p,n.dataset.objectId))}));
- objectGesture={kind,handle,id:e.pointerId,x:e.clientX,y:e.clientY,projectId:p.id,page:state.selectedPage,zoom:state.zoom/100,moved:false,shell,items,bounds:unionBounds(items.map(i=>i.rect)),additive:e.shiftKey||multiObjects,initial:new Set(selectedObjects)};
+ const canvas=document.getElementById("editor-canvas");
+ objectGesture={kind,handle,id:e.pointerId,x:e.clientX,y:e.clientY,projectId:p.id,page:state.selectedPage,zoom:state.zoom/100,moved:false,shell,canvas,scrollX:canvas?.scrollLeft||0,scrollY:canvas?.scrollTop||0,items,bounds:unionBounds(items.map(i=>i.rect)),additive:e.shiftKey||multiObjects,initial:new Set(selectedObjects)};
 }
 function moveObjectGesture(e){
  const g=objectGesture;if(!g||g.id!==e.pointerId)return;
- const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.moved&&Math.hypot(dx,dy)<4)return;
+ const rawX=e.clientX-g.x,rawY=e.clientY-g.y;
+ const dx=rawX+(g.kind==="marquee"?0:(g.canvas?.scrollLeft||0)-g.scrollX),dy=rawY+(g.kind==="marquee"?0:(g.canvas?.scrollTop||0)-g.scrollY);if(!g.moved&&Math.hypot(rawX,rawY)<4)return;
  g.moved=true;e.preventDefault();
  if(g.kind==="marquee"){
   const box=document.getElementById("object-marquee"),r=g.shell.getBoundingClientRect();
@@ -4564,6 +4608,138 @@ function endObjectGesture(e,cancel=false){
  syncObjects();return g.moved;
 }
 
+
+/* Asset catalogue adapter: replace this demo provider with the approved engine library later.
+   Records are self-contained instances, not links to a live shared asset. */
+function getDemoAssetCatalogue(){
+ return [
+  {id:"heading",kind:"text",label:"Heading",category:"Text",text:"Your next idea.",style:{weight:"700",font:"Georgia, serif"},width:240,height:50},
+  {id:"paragraph",kind:"text",label:"Paragraph",category:"Text",text:"Add a description that tells your story.",style:{font:"Arial, sans-serif"},width:240,height:60},
+  {id:"rectangle",kind:"shape",shape:"rectangle",label:"Rectangle",category:"Shapes",width:120,height:80,style:{fill:"#8BA7FF",radius:4}},
+  {id:"ellipse",kind:"shape",shape:"ellipse",label:"Ellipse",category:"Shapes",width:96,height:96,style:{fill:"#536DAE"}},
+  {id:"pill",kind:"shape",shape:"rectangle",label:"Pill",category:"Shapes",width:144,height:48,style:{fill:"#465C99",radius:48}},
+  {id:"architecture",kind:"image",label:"Architecture",category:"Images",src:photo.forma,width:200,height:140},
+  {id:"facade",kind:"image",label:"Facade",category:"Images",src:photo.about,width:200,height:140},
+  {id:"interior",kind:"image",label:"Interior",category:"Images",src:photo.collection,width:200,height:140}
+ ];
+}
+let assetPanelOpen=false,assetFilter="All",assetQuery="",assetDrag=null,assetClickBlockedUntil=0;
+function extraAsset(p,id,page=state.selectedPage){return p?.canvasEdits?.[page]?.extraAssets?.find(a=>a.id===id)}
+function objectLabel(p,id){return objectNames[id]||extraAsset(p,id)?.label||"Shape"}
+function extraAssetText(p,a){return objectPage(p)[a.id]??a.text??"New text"}
+function assetImage(p,page,id){
+ if(id==="image")return canvasPageData(p,page).image;
+ const a=extraAsset(p,id,page);
+ return a?.kind==="image"?{src:a.src,alt:a.alt??a.label,fit:a.fit==="contain"?"contain":"cover",position:["center","top","bottom","left","right"].includes(a.position)?a.position:"center",deleted:false}:null;
+}
+function assetImagePatch(p,page,id,image){
+ if(id==="image")return canvasPatch(p,page,"image",image);
+ const assets=p.canvasEdits?.[page]?.extraAssets||[];
+ if(!assets.some(a=>a.id===id&&a.kind==="image"))return null;
+ return canvasPatch(p,page,"extraAssets",image.deleted?assets.filter(a=>a.id!==id):assets.map(a=>a.id===id?{...a,...image}:a));
+}
+function assetNumber(v,fallback,min,max){return Number.isFinite(v)?Math.max(min,Math.min(max,v)):fallback;}
+function assetMarkup(p,a){
+ const id=escapeHTML(a.id),style=objectCSS(objectProps(p,a.id)),x=assetNumber(a.x,30,0,5000),y=assetNumber(a.y,30,0,5000),w=assetNumber(a.width,120,24,640),h=assetNumber(a.height,80,24,800);
+ // Geometry is on the wrapper, transformations on the independently selectable child.
+ const attrs=objectAttrs(p,a.id,a.kind);
+ let item="";
+ if(a.kind==="text")item='<div class="asset-object asset-text '+(a.catalogueId==="heading"?"asset-heading":"")+'"'+attrs+' data-edit-text="'+id+'">'+escapeHTML(extraAssetText(p,a))+"</div>";
+ else if(a.kind==="shape")item='<div class="asset-object asset-shape '+(a.shape==="ellipse"?"asset-ellipse":"")+'"'+attrs+'></div>';
+ else if(a.kind==="image"){
+  const image=assetImage(p,state.selectedPage,a.id);
+  item='<div class="asset-object asset-image" data-canvas-image'+attrs+'><img src="'+escapeHTML(image.src)+'" alt="'+escapeHTML(image.alt)+'" style="object-fit:'+image.fit+';object-position:'+image.position+'" draggable="false" loading="lazy"></div>';
+ }
+ return '<div class="asset-instance" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;min-height:'+h+'px;--asset-height:'+h+'px">'+item+"</div>";
+}
+function assetDropPosition(rect,zoom,x,y,width,height){
+ const z=Math.max(.1,zoom),w=rect.width/z,h=rect.height/z;
+ return {x:Math.max(0,Math.min(Math.max(0,w-width),(x-rect.left)/z-width/2)),y:Math.max(0,Math.min(Math.max(0,h-height),(y-rect.top)/z-height/2))};
+}
+function insertAsset(id,point=null){
+ const p=currentProject(),board=document.querySelector("#editor-canvas .frame-document"),canvas=document.getElementById("editor-canvas");
+ if(!p||!board||!canvas||!ensureSession())return;
+ const a=getDemoAssetCatalogue().find(a=>a.id===id);if(!a)return;
+ commitCanvasText();if(state.selectedTool==="hand")editorTool("pointer");
+ const rect=board.getBoundingClientRect(),view=canvas.getBoundingClientRect();
+ const center={x:(Math.max(rect.left,view.left)+Math.min(rect.right,view.right))/2,y:(Math.max(rect.top,view.top)+Math.min(rect.bottom,view.bottom))/2};
+ const pos=assetDropPosition(rect,state.zoom/100,point?.x??center.x,point?.y??center.y,a.width,a.height);
+ const assets=objectPage(p).extraAssets||[],instance={...a,...pos,catalogueId:a.id,id:"asset-"+(window.crypto?.randomUUID?.()||Date.now()+"-"+assets.length)};
+ delete instance.style;
+ const changes=canvasPatch(p,state.selectedPage,"extraAssets",[...assets,instance]);
+ changes.canvasEdits[state.selectedPage].objects={...(objectPage(p).objects||{}),[instance.id]:{...(a.style||{})}};
+ mutateProject(changes,false);
+ const template=document.createElement("template");template.innerHTML=assetMarkup(p,instance);board.append(template.content);
+ refreshObjectLayers();chooseObject(instance.id,false,true);
+ // Keep the catalogue available while adding multiple assets; the canvas never remounts.
+ const node=selectedNodes()[0];if(node)node.focus({preventScroll:true});
+ updateCanvasZoom();
+ toast(a.label+" added to "+state.selectedPage+".");
+}
+function filteredAssets(){
+ const query=assetQuery.trim().toLowerCase();
+ return getDemoAssetCatalogue().filter(a=>(assetFilter==="All"||a.category===assetFilter)&&[a.label,a.category,a.text||""].join(" ").toLowerCase().includes(query));
+}
+function assetCards(){
+ return filteredAssets().map(a=>{
+  const preview=a.kind==="image"?'<img src="'+escapeHTML(a.src)+'" alt="" loading="lazy" draggable="false">':a.kind==="text"?'<span class="asset-card-text '+(a.id==="heading"?"heading":"")+'">Aa</span>':'<span class="asset-card-shape '+(a.shape==="ellipse"?"ellipse":a.id==="pill"?"pill":"")+'" style="background:'+escapeHTML(a.style.fill)+'"></span>';
+  return '<button class="asset-card" data-action="asset-add" data-value="'+escapeHTML(a.id)+'" title="Drag onto canvas or click to add"><span class="asset-card-preview">'+preview+'</span><span class="asset-card-label">'+escapeHTML(a.label)+' '+icon("plus")+'</span></button>';
+ }).join("")||'<p class="asset-empty">No matching assets. Try another search.</p>';
+}
+function assetsPanel(){
+ return '<aside class="workspace-assets" id="workspace-assets" aria-label="Asset library" '+(assetPanelOpen&&!state.canvasFocus?"":"hidden")+'><div class="assets-heading"><div><h2>Assets</h2><p>Drag onto the canvas or click to add.</p></div><button class="icon-btn" data-action="assets-toggle" aria-label="Close assets">'+icon("x")+'</button></div><label class="assets-search">'+icon("search")+'<input id="asset-search" type="search" aria-label="Search assets" placeholder="Search assets…" value="'+escapeHTML(assetQuery)+'"></label><div class="assets-tabs" role="group" aria-label="Asset category">'+["All","Shapes","Text","Images"].map(k=>'<button data-action="asset-filter" data-value="'+k+'" aria-pressed="'+(assetFilter===k)+'">'+k+'</button>').join("")+'</div><div class="asset-grid" id="asset-grid">'+assetCards()+'</div><p class="assets-note">Sample library · project-local copies</p></aside><div id="asset-drag-ghost" class="asset-drag-ghost" hidden aria-hidden="true"></div>';
+}
+function refreshAssetCards(){
+ const grid=document.getElementById("asset-grid");if(grid){grid.innerHTML=assetCards();refreshIcons();}
+ document.querySelectorAll('[data-action="asset-filter"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.value===assetFilter)));
+}
+function toggleAssets(open=!assetPanelOpen){
+ if(!document.getElementById("editor-canvas")||!ensureSession())return;
+ assetPanelOpen=open;
+ const panel=document.getElementById("workspace-assets");
+ if(panel)panel.hidden=!open||state.canvasFocus;
+ document.querySelectorAll('[data-action="assets-toggle"]').forEach(b=>{if(b.hasAttribute("aria-expanded"))b.setAttribute("aria-expanded",String(open));});
+ if(open){document.getElementById("asset-search")?.focus({preventScroll:true});}
+}
+function finishAssetDrag(e,cancel=false){
+ const d=assetDrag;if(!d||d.pointerId!==e.pointerId)return;
+ assetDrag=null;
+ const ghost=document.getElementById("asset-drag-ghost"),board=document.querySelector("#editor-canvas .frame-document"),canvas=document.getElementById("editor-canvas");
+ if(ghost)ghost.hidden=true;board?.classList.remove("asset-drop-active");
+ if(!d.moved)return;
+ assetClickBlockedUntil=Date.now()+400;
+ const target=document.elementFromPoint(e.clientX,e.clientY);
+ if(!cancel&&d.projectId===currentProject()?.id&&d.page===state.selectedPage&&canvas?.contains(target)&&board?.contains(target)){
+  insertAsset(d.id,{x:e.clientX,y:e.clientY});
+ }
+}
+function setupAssetDrag(){
+ const panel=document.getElementById("workspace-assets");if(!panel||panel.dataset.bound)return;panel.dataset.bound="true";
+ panel.addEventListener("pointerdown",e=>{
+  const card=e.target.closest(".asset-card");if(!card||e.button!==0||!e.isPrimary)return;
+  assetDrag={id:card.dataset.value,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false,projectId:currentProject()?.id,page:state.selectedPage};
+  panel.setPointerCapture(e.pointerId);
+ });
+ panel.addEventListener("pointermove",e=>{
+  const d=assetDrag;if(!d||d.pointerId!==e.pointerId)return;
+  if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;
+  d.moved=true;e.preventDefault();
+  const ghost=document.getElementById("asset-drag-ghost"),board=document.querySelector("#editor-canvas .frame-document"),target=document.elementFromPoint(e.clientX,e.clientY);
+  if(ghost){ghost.hidden=false;ghost.textContent=getDemoAssetCatalogue().find(a=>a.id===d.id)?.label||"Asset";ghost.style.left=e.clientX+12+"px";ghost.style.top=e.clientY+12+"px";}
+  board?.classList.toggle("asset-drop-active",!!board.contains(target));
+ });
+ panel.addEventListener("pointerup",e=>{
+  const d=assetDrag;if(!d||d.pointerId!==e.pointerId)return;
+  if(!d.moved){
+   const target=document.elementFromPoint(e.clientX,e.clientY),card=target?.closest(".asset-card");
+   assetDrag=null;assetClickBlockedUntil=Date.now()+400;
+   if(card?.dataset.value===d.id)insertAsset(d.id);
+  }else finishAssetDrag(e);
+ });
+ panel.addEventListener("pointercancel",e=>finishAssetDrag(e,true));
+ panel.addEventListener("lostpointercapture",e=>finishAssetDrag(e,true));
+}
+
 function editorArtboard(project) {
   const name=state.selectedPage,index=pageNames.indexOf(name),d=canvasPageData(project,name);
   const attr=(key)=>objectAttrs(project,key,"text")+' data-edit-text="'+key+'"';
@@ -4576,6 +4752,7 @@ function editorArtboard(project) {
         ${d.image.deleted?`<button class="canvas-image-placeholder" data-action="canvas-image-restore" aria-label="Add an image">${icon("image")} Add image</button>`:`<div class="frame-image ${index?"short":""}" data-canvas-image${objectAttrs(project,"image","image")}><img src="${escapeHTML(d.image.src)}" alt="${escapeHTML(d.image.alt)}" style="object-fit:${d.image.fit};object-position:${d.image.position}" draggable="false" loading="lazy"></div>`}
         ${index===2?`<div class="frame-list"><div${attr("item1")}>${escapeHTML(d.item1)}</div><div${attr("item2")}>${escapeHTML(d.item2)}</div></div>`:""}
         ${(objectPage(project).extraShapes||[]).map(shape=>`<div class="canvas-extra-shape ${shape.kind==="ellipse"?"ellipse":""}"${objectAttrs(project,shape.id,"shape")}></div>`).join("")}
+        ${(objectPage(project).extraAssets||[]).map(a=>assetMarkup(project,a)).join("")}
       </article>
     </div></div>`;
 }
@@ -4587,7 +4764,7 @@ function commitCanvasText(cancel=false) {
   activeCanvasEdit=null;
   const {node,projectId,page,key,original}=edit;
   const raw=node.textContent.trim();
-  const next=raw===original?original:raw.replace(/\s+/g," ").slice(0,key==="body"?500:key==="heading"?120:100);
+  const next=raw===original?original:raw.replace(/\s+/g," ").slice(0,key==="body"||key.startsWith("asset-")?500:key==="heading"?120:100);
   node.removeAttribute("contenteditable");node.classList.remove("text-editing");node.textContent=cancel||!next?original:next;
   positionObjects();
   if(cancel||!next||next===original)return;
@@ -4612,7 +4789,7 @@ function beginCanvasText(node) {
   if(activeCanvasEdit?.node===node)return;
   commitCanvasText();chooseObject(node.dataset.objectId,false,true);
   const project=currentProject(),page=state.selectedPage,key=node.dataset.editText;
-  if(!project||!["brand","nav","heading","body","cta","item1","item2"].includes(key))return;
+  if(!project||(!textKeys.includes(key)&&extraAsset(project,key)?.kind!=="text"))return;
   activeCanvasEdit={node,projectId:project.id,page,key,original:node.textContent.trim()};
   node.setAttribute("contenteditable","plaintext-only");node.classList.add("text-editing");
   node.focus({preventScroll:true});
@@ -4641,8 +4818,9 @@ function openCanvasImageDialog(kind) {
   if(!ensureSession())return;
   const project=currentProject(),page=state.selectedPage;
   if(!project)return;
-  const d=canvasPageData(project,page).image;
-  canvasImageDialog={projectId:project.id,page,kind};
+  const id=selectedCanvasImage?.dataset.objectId||"image";
+  const d=assetImage(project,page,id);if(!d)return;
+  canvasImageDialog={projectId:project.id,page,kind,id};
   const choices=[["Architecture",photo.forma],["Landscape",photo.atlas],["Objects",photo.objects],["Interior",photo.collection],["Facade",photo.about]];
   let fields="";
   if(kind==="replace"){
@@ -4668,7 +4846,7 @@ function checkCanvasImage(url) {
 async function confirmCanvasImage() {
   const target=canvasImageDialog,project=currentProject();
   if(!target||!modal.open||!ensureSession()||project?.id!==target.projectId||state.selectedPage!==target.page)return;
-  const current=canvasPageData(project,target.page).image;
+  const current=assetImage(project,target.page,target.id);if(!current)return;
   let image={...current};
   if(target.kind==="replace"){
     const url=validCanvasImageURL(document.getElementById("canvas-image-url")?.value.trim());
@@ -4689,8 +4867,8 @@ async function confirmCanvasImage() {
   }else if(target.kind==="delete"){image.deleted=true;}
   else return;
   canvasImageDialog=null;modal.close();clearCanvasImage();
-  const changes=canvasPatch(project,target.page,"image",image);
-  if(image.deleted){const page=changes.canvasEdits[target.page];page.groups=(page.groups||[]).map(g=>g.filter(id=>id!=="image")).filter(g=>g.length>1);}
+  const changes=assetImagePatch(project,target.page,target.id,image);if(!changes)return;
+  if(image.deleted){const page=changes.canvasEdits[target.page];page.groups=(page.groups||[]).map(g=>g.filter(id=>id!==target.id)).filter(g=>g.length>1);}
   mutateProject(changes);
   toast(target.kind==="delete"?"Image removed. Undo to restore.":"Image updated.");
 }
@@ -4714,18 +4892,19 @@ function setupCanvasInteractions() {
   if(handle){e.preventDefault();startObjectGesture(e,"resize",handle.dataset.objectResize);if(objectGesture)shell.setPointerCapture(e.pointerId);return;}
   if(!canvas.contains(e.target)||e.target.closest("[contenteditable],button:not([data-object-id])"))return;
   const n=hit(e);
-  down={x:e.clientX,y:e.clientY,id:e.pointerId,node:n,touch:e.pointerType==="touch",toggle:e.shiftKey||multiObjects,individual:e.ctrlKey||e.metaKey};
+  down={x:e.clientX,y:e.clientY,id:e.pointerId,node:n,touch:e.pointerType==="touch",toggle:e.shiftKey||multiObjects,shift:e.shiftKey,individual:e.ctrlKey||e.metaKey};
   if(!n&&e.pointerType!=="touch"){startObjectGesture(e,"marquee");}
  });
  shell.addEventListener("pointermove",e=>{
-  if(!objectGesture&&down?.id===e.pointerId&&down.node&&!down.toggle&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>=4&&(!down.touch||selectedObjects.has(down.node.dataset.objectId))){
+  if(!objectGesture&&down?.id===e.pointerId&&down.node&&!down.shift&&(!down.toggle||selectedObjects.has(down.node.dataset.objectId))&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>=4&&(!down.touch||selectedObjects.has(down.node.dataset.objectId))){
    if(!selectedObjects.has(down.node.dataset.objectId)||down.individual)chooseObject(down.node.dataset.objectId,false,down.individual);
    startObjectGesture({...e,pointerId:e.pointerId,clientX:down.x,clientY:down.y,shiftKey:e.shiftKey},"move");
-   shell.setPointerCapture(e.pointerId);
+   if(objectGesture)shell.setPointerCapture(e.pointerId);
   }
   if(objectGesture){moveObjectGesture(e);if(objectGesture?.moved&&!shell.hasPointerCapture(e.pointerId))shell.setPointerCapture(e.pointerId);}
  });
  shell.addEventListener("pointerup",e=>{
+  if(objectGesture?.moved)moveObjectGesture(e);
   const moved=endObjectGesture(e);if(moved){suppressClickUntil=Date.now()+350;lastTap=null;down=null;return;}
   if(down?.id!==e.pointerId)return;
   const tap=down;down=null;
@@ -4738,6 +4917,7 @@ function setupCanvasInteractions() {
   }else lastTap={target,time:now,x:e.clientX,y:e.clientY};
  });
  shell.addEventListener("pointercancel",e=>{endObjectGesture(e,true);down=null;lastTap=null;});
+ shell.addEventListener("lostpointercapture",e=>{endObjectGesture(e,true);down=null;});
  canvas.addEventListener("click",e=>{
   if(Date.now()<suppressClickUntil||state.selectedTool==="hand"||e.target.closest("[contenteditable]"))return;
   const n=hit(e);if(n){commitCanvasText();chooseObject(n.dataset.objectId,e.shiftKey||multiObjects,e.ctrlKey||e.metaKey);}
@@ -6517,6 +6697,7 @@ function pageThumbnail(project,name,index) {
 function workspaceViewControls() {
   const options=[["left","Pages and layers"],["right","Inspector"],["header","Project bar"],["modes","Mode bar"],["tools","Editing tools"],["pages","Page thumbnails"],["status","Status bar"]];
   return `<div class="canvas-view-dock">
+    <button class="view-control" data-action="assets-toggle" aria-expanded="${assetPanelOpen}" aria-controls="workspace-assets">${icon("shapes")} Assets</button>
     <button class="view-control focus-control" data-action="canvas-focus" aria-pressed="${state.canvasFocus}" title="Toggle focus mode (Shift+F)">${icon("maximize-2")} <span>${state.canvasFocus?"Exit focus":"Focus"}</span></button>
     <details class="workspace-view-menu" ${state.canvasFocus?"hidden":""}>
       <summary class="view-control">${icon("sliders-horizontal")} View</summary>
@@ -6534,10 +6715,12 @@ function editorSurface(project) {
           <div class="canvas-content" id="active-canvas-content">${artboards(project)}</div>
         </div>
         ${canvasImageToolbar()}
+        ${assetsPanel()}
         <div class="edge-island bottom-island" id="bottom-island" data-island="bottom">
           <div class="island-expanded" id="bottom-island-content" inert>
         <div class="canvas-tools-dock" id="canvas-tools-dock" ${state.editorChrome.tools?"":"hidden"}>
           ${canvasToolbar()}
+          <button class="view-control" data-action="assets-toggle" aria-expanded="${assetPanelOpen}" aria-controls="workspace-assets">${icon("shapes")} Assets</button>
           <button class="view-control" data-action="object-multi" aria-pressed="${multiObjects}" title="Additive selection">${icon("layers")} Multi</button><button class="view-control" data-action="object-insert" data-value="rectangle" title="Add rectangle">${icon("square")}</button><button class="view-control" data-action="object-insert" data-value="ellipse" title="Add ellipse">${icon("circle")}</button>
           <div class="canvas-zoom-controls">
             <button class="view-control" data-action="canvas-width" aria-pressed="${state.canvasFit&&state.canvasFitMode==="width"}" title="Fit page width">Width</button>
@@ -7250,6 +7433,7 @@ function toggleWorkspaceVisibility(key) {
 function toggleCanvasFocus() {
   if(state.mode!=="Design"||!document.getElementById("editor-canvas"))return;
   state.canvasFocus=!state.canvasFocus;
+  if(state.canvasFocus)toggleAssets(false);
   closeWorkspaceContext();
   syncWorkspaceView();
   closeEdgeIslands();
@@ -7304,7 +7488,7 @@ function navigateCanvasPage(name) {
   const project=currentProject();
   if(!project)return;
   if(state.mode==="Design"&&name===state.selectedPage)return;
-  commitCanvasText();clearObjectSelection(true);
+  commitCanvasText();objectGesture=null;assetDrag=null;clearObjectSelection(true);
   state.selectedPage=name;
   const content=document.getElementById("active-canvas-content");
   if(state.mode!=="Design"||!content){state.mode="Design";render();return}
@@ -7649,7 +7833,7 @@ function commandPalette() {
    ========================================================= */
 
 function render() {
-  commitCanvasText();objectGesture=null;clearObjectSelection(true);
+  commitCanvasText();objectGesture=null;assetDrag=null;clearObjectSelection(true);
   renderVersion++;
 
   clearInterval(otpTimer);
@@ -7657,7 +7841,7 @@ function render() {
   canvasResizeObserver?.disconnect();
 
   const path=route();
-  if(!path.startsWith("/p/"))state.workspaceContext=null;
+  if(!path.startsWith("/p/")){state.workspaceContext=null;assetPanelOpen=false;assetQuery="";assetFilter="All";}
 
   if(state.restoring) {
 
@@ -7762,6 +7946,7 @@ function render() {
       clearTimeout(syncTimer);
 
       state.currentId=id;
+      assetPanelOpen=false;assetQuery="";assetFilter="All";
       state.mode="Design";
       state.workspaceContext=null;
       state.selectedPage="Home";
@@ -7788,6 +7973,7 @@ function render() {
     setupResize();
     setupCanvasFit();
     setupCanvasInteractions();
+    setupAssetDrag();
     setupEdgeIslands();
     if(state.workspaceContext&&!state.canvasFocus)requestAnimationFrame(positionWorkspaceContext);
 
@@ -8113,6 +8299,12 @@ document.addEventListener("click",event=>{
       break;
     }
 
+    case "assets-toggle":
+      toggleAssets();break;
+    case "asset-filter":
+      if(["All","Shapes","Text","Images"].includes(value)){assetFilter=value;refreshAssetCards();}break;
+    case "asset-add":
+      if(Date.now()>=assetClickBlockedUntil)insertAsset(value);break;
     case "object-layer":
       chooseObject(value,event.shiftKey||multiObjects,true);break;
     case "object-edit-text":
@@ -8127,8 +8319,9 @@ document.addEventListener("click",event=>{
       clearObjectSelection(true);break;
     case "object-insert":
       insertShape(value);break;
-    case "canvas-image-replace":
     case "canvas-image-restore":
+      clearObjectSelection();openCanvasImageDialog("replace");break;
+    case "canvas-image-replace":
       openCanvasImageDialog("replace");break;
     case "canvas-image-edit":
       openCanvasImageDialog("edit");break;
@@ -8301,6 +8494,7 @@ document.addEventListener("click",event=>{
 });
 
 document.addEventListener("input",event=>{
+  if(event.target.id==="asset-search"){assetQuery=event.target.value;refreshAssetCards();return;}
   if(event.target.id==="project-title"||event.target.id==="project-description")updateIntakeDraft(event.target);
   if(event.target.id==="intake-search")filterIntakePrompts(event.target.value);
 
@@ -8339,6 +8533,8 @@ document.addEventListener("change",event=>{
 });
 
 document.addEventListener("keydown",event=>{
+  if(!modal.open&&!palette.open&&event.key==="Escape"&&assetDrag){finishAssetDrag({pointerId:assetDrag.pointerId},true);event.preventDefault();return;}
+  if(!modal.open&&!palette.open&&event.key==="Escape"&&assetPanelOpen&&event.target.closest("#workspace-assets")){toggleAssets(false);event.preventDefault();return;}
   if(!modal.open&&!palette.open&&event.key==="Escape"&&objectGesture){endObjectGesture({pointerId:objectGesture.id},true);event.preventDefault();return;}
   if(!modal.open&&!palette.open&&event.key==="Escape"&&selectedObjects.size){clearObjectSelection(true);event.preventDefault();return;}
   if(event.key==="Escape"&&document.querySelector(".workspace-view-menu[open]")){
