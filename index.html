@@ -4017,6 +4017,8 @@ dialog p {
 @media(prefers-reduced-motion:no-preference){.creative-workspace .workspace-assets:not([hidden]){animation:quil-context-in .2s cubic-bezier(.22,1,.36,1) both}}
 @media(max-width:650px){.creative-workspace .workspace-assets{top:50px;bottom:48px;width:min(255px,76vw);padding:10px;gap:8px}.creative-workspace .asset-card-preview{height:52px}.creative-workspace .asset-card-label{font-size:11px}}
 
+
+.creative-workspace .object-dragging,.creative-workspace .object-dragging [data-object-id]{cursor:grabbing!important}.creative-workspace .object-dragging [data-object-id]{transition:none!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -4585,6 +4587,7 @@ function moveObjectGesture(e){
  const rawX=e.clientX-g.x,rawY=e.clientY-g.y;
  const dx=rawX+(g.kind==="marquee"?0:(g.canvas?.scrollLeft||0)-g.scrollX),dy=rawY+(g.kind==="marquee"?0:(g.canvas?.scrollTop||0)-g.scrollY);if(!g.moved&&Math.hypot(rawX,rawY)<4)return;
  g.moved=true;e.preventDefault();
+ g.shell.classList.add("object-dragging");
  if(g.kind==="marquee"){
   const box=document.getElementById("object-marquee"),r=g.shell.getBoundingClientRect();
   if(box){box.hidden=false;Object.assign(box.style,{left:Math.min(g.x,e.clientX)-r.left+"px",top:Math.min(g.y,e.clientY)-r.top+"px",width:Math.abs(dx)+"px",height:Math.abs(dy)+"px"});}
@@ -4601,7 +4604,7 @@ function moveObjectGesture(e){
 }
 function endObjectGesture(e,cancel=false){
  const g=objectGesture;if(!g||g.id!==e.pointerId)return false;
- objectGesture=null;const marquee=document.getElementById("object-marquee");if(marquee)marquee.hidden=true;
+ objectGesture=null;g.shell.classList.remove("object-dragging");const marquee=document.getElementById("object-marquee");if(marquee)marquee.hidden=true;
  const p=currentProject();
  if(cancel){g.items.forEach(i=>i.node.style.cssText=objectCSS(i.style));if(g.kind==="marquee")selectedObjects=g.initial;}
  else if(g.moved&&g.updates&&authenticated()&&p?.id===g.projectId&&state.selectedPage===g.page)mutateProject(patchObjects(p,g.updates),false);
@@ -4640,7 +4643,7 @@ function assetImagePatch(p,page,id,image){
 }
 function assetNumber(v,fallback,min,max){return Number.isFinite(v)?Math.max(min,Math.min(max,v)):fallback;}
 function assetMarkup(p,a){
- const id=escapeHTML(a.id),style=objectCSS(objectProps(p,a.id)),x=assetNumber(a.x,30,0,5000),y=assetNumber(a.y,30,0,5000),w=assetNumber(a.width,120,24,640),h=assetNumber(a.height,80,24,800);
+ const id=escapeHTML(a.id),x=assetNumber(a.x,30,0,5000),y=assetNumber(a.y,30,0,5000),w=assetNumber(a.width,120,24,640),h=assetNumber(a.height,80,24,800);
  // Geometry is on the wrapper, transformations on the independently selectable child.
  const attrs=objectAttrs(p,a.id,a.kind);
  let item="";
@@ -4700,6 +4703,7 @@ function toggleAssets(open=!assetPanelOpen){
  if(panel)panel.hidden=!open||state.canvasFocus;
  document.querySelectorAll('[data-action="assets-toggle"]').forEach(b=>{if(b.hasAttribute("aria-expanded"))b.setAttribute("aria-expanded",String(open));});
  if(open){document.getElementById("asset-search")?.focus({preventScroll:true});}
+ else {if(assetDrag)finishAssetDrag({pointerId:assetDrag.pointerId},true);if(panel?.contains(document.activeElement))document.querySelector("#top-island .island-handle")?.focus({preventScroll:true});}
 }
 function finishAssetDrag(e,cancel=false){
  const d=assetDrag;if(!d||d.pointerId!==e.pointerId)return;
@@ -4725,8 +4729,8 @@ function setupAssetDrag(){
   if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;
   d.moved=true;e.preventDefault();
   const ghost=document.getElementById("asset-drag-ghost"),board=document.querySelector("#editor-canvas .frame-document"),target=document.elementFromPoint(e.clientX,e.clientY);
-  if(ghost){ghost.hidden=false;ghost.textContent=getDemoAssetCatalogue().find(a=>a.id===d.id)?.label||"Asset";ghost.style.left=e.clientX+12+"px";ghost.style.top=e.clientY+12+"px";}
-  board?.classList.toggle("asset-drop-active",!!board.contains(target));
+  if(ghost){ghost.hidden=false;ghost.textContent=getDemoAssetCatalogue().find(a=>a.id===d.id)?.label||"Asset";ghost.style.left=Math.min(e.clientX+12,window.innerWidth-ghost.offsetWidth-8)+"px";ghost.style.top=Math.min(e.clientY+12,window.innerHeight-ghost.offsetHeight-8)+"px";}
+  board?.classList.toggle("asset-drop-active",!!board?.contains(target));
  });
  panel.addEventListener("pointerup",e=>{
   const d=assetDrag;if(!d||d.pointerId!==e.pointerId)return;
@@ -4887,7 +4891,8 @@ function setupCanvasInteractions() {
  }
  canvas.addEventListener("dblclick",e=>{if(Date.now()-lastTouch>600)doubleAction(e);});
  shell.addEventListener("pointerdown",e=>{
-  if(state.selectedTool==="hand"||e.button!==0||!e.isPrimary)return;
+  if(!e.isPrimary){if(objectGesture)endObjectGesture({pointerId:objectGesture.id},true);down=null;lastTap=null;return;}
+  if(state.selectedTool==="hand"||e.button!==0)return;
   const handle=e.target.closest("[data-object-resize]");
   if(handle){e.preventDefault();startObjectGesture(e,"resize",handle.dataset.objectResize);if(objectGesture)shell.setPointerCapture(e.pointerId);return;}
   if(!canvas.contains(e.target)||e.target.closest("[contenteditable],button:not([data-object-id])"))return;
@@ -7488,7 +7493,7 @@ function navigateCanvasPage(name) {
   const project=currentProject();
   if(!project)return;
   if(state.mode==="Design"&&name===state.selectedPage)return;
-  commitCanvasText();objectGesture=null;assetDrag=null;clearObjectSelection(true);
+  commitCanvasText();if(objectGesture)endObjectGesture({pointerId:objectGesture.id},true);if(assetDrag)finishAssetDrag({pointerId:assetDrag.pointerId},true);clearObjectSelection(true);
   state.selectedPage=name;
   const content=document.getElementById("active-canvas-content");
   if(state.mode!=="Design"||!content){state.mode="Design";render();return}
