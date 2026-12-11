@@ -33,7 +33,10 @@ Refine the original prototype preferred by the collaborator. Work in the prototy
 - [ ] Browser acceptance for authentication and project directory.
 - [x] Refine product intake and blueprint approval.
 - [ ] Browser acceptance for intake and blueprint approval.
-- [ ] Refine creative workspace, page specifications, proposals and rules.
+- [x] Add collapsible desktop/tablet navigation sidebar across projects, intake and settings.
+- [x] Refine creative workspace chrome, canvas, pages/layers and inspector with independent panel toggles.
+- [ ] Browser acceptance for navigation and creative workspace.
+- [ ] Refine page specifications, proposals and rules.
 - [ ] Refine synchronization, recovery and settings surfaces.
 - [ ] Final collaborator review and approval.
 - [ ] React integration in the application repo, only after approval.
@@ -120,3 +123,10 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - Review stage explicitly identifies the deterministic fixture as a demo rather than live AI output. Existing Home/About/Collection blueprint, approval action, project creation, validation and route guards unchanged. No invented page editing or provider capabilities.
 - Scoped styling, mobile reflow, accessible current step and selection semantics; no added network assets or dependencies.
 - Source preservation and inline JavaScript syntax checks passed. Homepage, auth, dashboard, workspace and all intake handlers unchanged. Browser acceptance remains pending for 320/360/390/768/1024/1440px, required-field validation, back/forward, audience selection, approval and navigation to workspace. Next: creative workspace and review surfaces.
+
+## Collapsible navigation and creative workspace
+- Code commit: eb9ae71b000619b90dd215ef65e9cd17cea73657.
+- Desktop/tablet app sidebar collapses to a labelled accessible icon rail and expands from the top-bar toggle. Retains navigation to Projects, New project, Settings, command menu and sign out. Mobile retains existing bottom navigation. Preferences are stored in tab session storage and survive route changes/refresh within that tab.
+- Workspace Pages/Layers and Inspector independently hide/show from the mode bar, allowing a wider canvas. No full render on toggles; preserve existing DOM/input values and resize widths. Focusing the headline reopens Inspector. Mobile can now reveal the previously hidden pages/layers panel.
+- Improved workspace typography, selected states, canvas background, artboard alignment and inspector hierarchy. Existing project edits, proposals, save/sync handlers and homepage/auth/intake views preserved. No new dependencies.
+- Inline JS syntax and source checks passed. Five isolated mocked-DOM assertions passed: collapse, expand, both panels closed, reopen preserving draft and invalid panel ignored. These are not browser acceptance tests. Pending desktop/tablet/mobile visual QA, keyboard navigation, native scroll/pan/zoom and resize tests, route/refresh persistence in browser and end-to-end editing/sync verification. No production merge or deployment.
