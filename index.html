@@ -3917,6 +3917,31 @@ dialog p {
 @media(max-width:480px){.studio-directory .dashboard{padding:22px 16px}.studio-directory .directory-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}.studio-directory .dashboard-toolbar{flex-wrap:wrap}.studio-directory .search-field{width:100%;flex-basis:100%}.studio-directory .directory-toolbar-actions{margin-left:0;width:100%;justify-content:space-between}.studio-directory .projects-grid:not(.list){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.studio-directory .projects-grid:not(.list) .project-preview-inner{padding:8px}.studio-directory .projects-grid:not(.list) .project-preview-inner h3{font-size:15px}.studio-directory .project-name strong{font-size:14px}.studio-directory .project-name small{font-size:11px}.studio-directory .gallery-open{width:24px;height:24px;right:4px;top:4px}}
 @media(prefers-reduced-motion:reduce){.studio-directory .launchpad-main,.studio-directory .launchpad-art,.studio-directory .launchpad-starter,.studio-directory .gallery-open,.creative-workspace .workspace-context{animation:none!important;transition:none!important}}
 
+
+/* Direct canvas manipulation: scoped to authenticated workspace, never marketing. */
+.creative-workspace [data-edit-text] { cursor:text; outline:1px solid transparent;outline-offset:3px; white-space:pre-wrap;overflow-wrap:anywhere; }
+.creative-workspace [data-edit-text]:hover,.creative-workspace [data-edit-text]:focus-visible { outline-color:#536DAE; }
+.creative-workspace [data-edit-text].text-editing { outline:2px solid #8BA7FF; outline-offset:4px; border-radius:2px; user-select:text; cursor:text; }
+.creative-workspace [data-canvas-image] { cursor:pointer;outline:2px solid transparent;outline-offset:3px; }
+.creative-workspace [data-canvas-image]:hover,.creative-workspace [data-canvas-image]:focus-visible { outline-color:#536DAE; }
+.creative-workspace [data-canvas-image].image-selected { outline-color:#8BA7FF; }
+.creative-workspace [data-canvas-image] img { width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none; }
+.creative-workspace .canvas-image-tools { position:absolute;z-index:35;display:flex;align-items:center;gap:3px;max-width:calc(100% - 16px);padding:5px;background:#141820;border:1px solid #536DAE;border-radius:10px;box-shadow:0 8px 24px #090B0F80; }
+.creative-workspace .canvas-image-tools button { display:flex;align-items:center;gap:6px;min-height:36px;padding:7px 10px;border-radius:6px;font-size:12px;font-weight:600;color:#F1F0EB;transition:background .16s ease,transform .16s ease; }
+.creative-workspace .canvas-image-tools button:hover { background:#202733; }
+.creative-workspace .canvas-image-tools button:active { transform:scale(.96); }
+.creative-workspace .canvas-image-tools svg { width:15px;height:15px;flex-shrink:0; }
+.creative-workspace .canvas-image-tools .image-delete { color:#F29B9B; }
+.creative-workspace .canvas-image-placeholder { display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 36px);min-height:90px;margin:0 18px 18px;border:1px dashed #66766B;border-radius:5px;color:#25372B;background:transparent;font-size:14px; }
+.canvas-image-dialog .field-label { display:block;margin:14px 0 7px; }
+.canvas-image-dialog .field { width:100%; }
+.canvas-image-dialog .brief-hint { font-size:12px;line-height:1.5;margin-top:8px;color:#C4C9D3; }
+.canvas-image-edit-preview { aspect-ratio:4/3;max-height:190px;overflow:hidden;background:#090B0F;border-radius:8px;margin-top:12px; }
+.canvas-image-edit-preview img { width:100%;height:100%; }
+@keyframes quil-image-tools-in { from{opacity:0;transform:translateY(4px) scale(.97)}to{opacity:1;transform:none} }
+@media(prefers-reduced-motion:no-preference){.creative-workspace .canvas-image-tools:not([hidden]){animation:quil-image-tools-in .18s cubic-bezier(.22,1,.36,1) both}}
+@media(max-width:650px){.creative-workspace .canvas-image-tools button{min-height:44px;padding:7px 8px;font-size:11px;gap:4px}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -4293,7 +4318,211 @@ const photo = {
     "https://htmlhost.co/photo/landscape/modernist-building-geometric-facade"
 };
 
+
+/* Direct manipulation model: optional page overrides, compatible with existing projects. */
+function canvasPageData(project,name) {
+  const i=pageNames.indexOf(name),custom=project.canvasEdits?.[name]||{};
+  const image=custom.image||{};
+  return {
+    brand:custom.brand??(project.name.split(" ")[0]+"."),
+    nav:custom.nav??"Studio   Work",
+    heading:i===0?project.title:custom.heading??(i===1?"A considered approach.":"Spaces with meaning."),
+    body:custom.body??["Thoughtful design for the way we live.","Materials, people and the spaces between.","A collection of our selected work."][i],
+    cta:custom.cta??["Explore our work","Our philosophy","View collection"][i],
+    item1:custom.item1??"01 — Residential",item2:custom.item2??"02 — Interiors",
+    image:{src:image.src??(i===0?(photo[project.theme||"forma"]||photo.forma):i===1?photo.about:photo.collection),
+      alt:image.alt??["Architectural concept","Geometric architecture","Considered interior materials"][i],
+      fit:image.fit==="contain"?"contain":"cover",position:["top","center","bottom","left","right"].includes(image.position)?image.position:"center",deleted:image.deleted===true}
+  };
+}
+function canvasPatch(project,page,key,value) {
+  if(!pageNames.includes(page))return null;
+  if(key==="heading"&&page==="Home")return {title:value};
+  const previous=project.canvasEdits||{};
+  return {canvasEdits:{...previous,[page]:{...previous[page],[key]:value}}};
+}
+function editorArtboard(project) {
+  const name=state.selectedPage,index=pageNames.indexOf(name),d=canvasPageData(project,name);
+  const attr=(key)=>' data-edit-text="'+key+'" tabindex="0" aria-label="Edit '+key+' (Enter or double-click)"';
+  return `<div class="artboards single-artboard" id="artboards" style="zoom:${state.zoom/100}">
+    <div class="frame active" data-frame="${name}">
+      <div class="frame-name"><span>${name}</span><span>0${index+1}</span></div>
+      <article class="frame-document" style="--project-accent:${escapeHTML(project.accent)}">
+        <div class="frame-header"><span class="frame-brand"${attr("brand")}>${escapeHTML(d.brand)}</span><span class="frame-nav"${attr("nav")}>${escapeHTML(d.nav)}</span></div>
+        <div class="frame-copy"><h3${attr("heading")}>${escapeHTML(d.heading)}</h3><p${attr("body")}>${escapeHTML(d.body)}</p><span class="frame-cta"${attr("cta")}>${escapeHTML(d.cta)}</span></div>
+        ${d.image.deleted?`<button class="canvas-image-placeholder" data-action="canvas-image-restore" aria-label="Add an image">${icon("image")} Add image</button>`:`<div class="frame-image ${index?"short":""}" data-canvas-image tabindex="0" role="button" aria-pressed="false" aria-label="Select image"><img src="${escapeHTML(d.image.src)}" alt="${escapeHTML(d.image.alt)}" style="object-fit:${d.image.fit};object-position:${d.image.position}" draggable="false" loading="lazy"></div>`}
+        ${index===2?`<div class="frame-list"><div${attr("item1")}>${escapeHTML(d.item1)}</div><div${attr("item2")}>${escapeHTML(d.item2)}</div></div>`:""}
+      </article>
+    </div></div>`;
+}
+function canvasImageToolbar() {
+  return `<div class="canvas-image-tools" id="canvas-image-tools" role="group" aria-label="Selected image actions" hidden>
+    <button data-action="canvas-image-replace">${icon("image")} Replace</button>
+    <button data-action="canvas-image-edit">${icon("sliders-horizontal")} Edit</button>
+    <button data-action="canvas-image-delete" class="image-delete">${icon("trash-2")} Delete</button>
+    <button data-action="canvas-image-deselect" aria-label="Deselect image" title="Deselect">${icon("x")}</button>
+  </div>`;
+}
+let activeCanvasEdit=null,selectedCanvasImage=null,canvasImageDialog=null;
+function commitCanvasText(cancel=false) {
+  const edit=activeCanvasEdit;
+  if(!edit)return;
+  activeCanvasEdit=null;
+  const {node,projectId,page,key,original}=edit;
+  const next=node.textContent.replace(/\s+/g," ").trim().slice(0,key==="body"?500:key==="heading"?120:100);
+  node.removeAttribute("contenteditable");node.classList.remove("text-editing");node.textContent=cancel||!next?original:next;
+  if(cancel||!next||next===original)return;
+  const project=currentProject();
+  if(!authenticated()||project?.id!==projectId||route()!=="/p/"+projectId){node.textContent=original;return;}
+  const changes=canvasPatch(project,page,key,next);
+  if(!changes)return;
+  const inspector=document.getElementById("headline-input");
+  const syncHeadline=page==="Home"&&key==="heading"&&inspector?.value===original;
+  mutateProject(changes,false);
+  if(syncHeadline)inspector.value=next;
+  const thumbnail=document.querySelector('.page-thumbnail[data-value="'+page+'"]');
+  if(thumbnail) {
+    const template=document.createElement("template");
+    template.innerHTML=pageThumbnail(project,page,pageNames.indexOf(page));
+    thumbnail.querySelector(".thumbnail-preview").replaceWith(template.content.querySelector(".thumbnail-preview"));
+  }
+  updateCanvasZoom();
+}
+function beginCanvasText(node) {
+  if(!node||!ensureSession()||state.selectedTool==="hand")return;
+  if(activeCanvasEdit?.node===node)return;
+  commitCanvasText();clearCanvasImage();
+  const project=currentProject(),page=state.selectedPage,key=node.dataset.editText;
+  if(!project||!["brand","nav","heading","body","cta","item1","item2"].includes(key))return;
+  activeCanvasEdit={node,projectId:project.id,page,key,original:node.textContent.trim()};
+  node.setAttribute("contenteditable","plaintext-only");node.classList.add("text-editing");
+  node.focus({preventScroll:true});
+  const range=document.createRange();range.selectNodeContents(node);
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+}
+function clearCanvasImage() {
+  if(selectedCanvasImage){selectedCanvasImage.classList.remove("image-selected");selectedCanvasImage.setAttribute("aria-pressed","false");}
+  selectedCanvasImage=null;
+  const toolbar=document.getElementById("canvas-image-tools");if(toolbar)toolbar.hidden=true;
+}
+function positionCanvasImageTools() {
+  const toolbar=document.getElementById("canvas-image-tools"),canvas=document.getElementById("editor-canvas");
+  if(!selectedCanvasImage?.isConnected||!toolbar||!canvas)return;
+  const image=selectedCanvasImage.getBoundingClientRect(),bounds=canvas.getBoundingClientRect(),shell=toolbar.parentElement.getBoundingClientRect();
+  const visible=image.bottom>bounds.top&&image.top<bounds.bottom&&image.right>bounds.left&&image.left<bounds.right;
+  toolbar.hidden=!visible;if(!visible)return;
+  const w=toolbar.offsetWidth,h=toolbar.offsetHeight;
+  toolbar.style.left=Math.max(8,Math.min(shell.width-w-8,(image.left+image.right-w)/2-shell.left))+"px";
+  toolbar.style.top=Math.max(8,Math.min(shell.height-h-8,image.top-shell.top-h-8))+"px";
+}
+function selectCanvasImage(node) {
+  if(!node||state.selectedTool==="hand"||!ensureSession())return;
+  commitCanvasText();clearCanvasImage();
+  selectedCanvasImage=node;node.classList.add("image-selected");node.setAttribute("aria-pressed","true");
+  positionCanvasImageTools();
+}
+function zoomAtCanvasPoint(x,y) {
+  const canvas=document.getElementById("editor-canvas"),board=document.getElementById("artboards");
+  if(!canvas||!board||state.selectedTool==="hand")return;
+  const before=board.getBoundingClientRect(),previous=state.zoom;
+  state.canvasFit=false;state.zoom=Math.min(150,Math.max(10,Math.round(previous*1.25)));
+  updateCanvasZoom();
+  const after=board.getBoundingClientRect(),ratio=state.zoom/previous;
+  canvas.scrollLeft+=after.left+(x-before.left)*ratio-x;
+  canvas.scrollTop+=after.top+(y-before.top)*ratio-y;
+  positionCanvasImageTools();
+}
+function validCanvasImageURL(raw) {
+  try{const url=new URL(raw);return url.protocol==="https:"&&!url.username&&!url.password?url.href:null;}catch{return null;}
+}
+function openCanvasImageDialog(kind) {
+  if(!ensureSession())return;
+  const project=currentProject(),page=state.selectedPage;
+  if(!project)return;
+  const d=canvasPageData(project,page).image;
+  canvasImageDialog={projectId:project.id,page,kind};
+  const choices=[["Architecture",photo.forma],["Landscape",photo.atlas],["Objects",photo.objects],["Interior",photo.collection],["Facade",photo.about]];
+  let fields="";
+  if(kind==="replace"){
+    fields=`<p>Choose a sample image or enter an HTTPS image URL.</p><label class="field-label" for="canvas-image-source">Sample images</label><select class="field" id="canvas-image-source"><option value="">Custom image URL</option>${choices.map(([label,url])=>`<option value="${escapeHTML(url)}">${label}</option>`).join("")}</select><label class="field-label" for="canvas-image-url">Image URL</label><input class="field" id="canvas-image-url" type="url" placeholder="https://example.com/image.jpg" value="${escapeHTML(d.src)}"><p class="brief-hint">External images must be publicly accessible. No upload is performed.</p>`;
+  }else if(kind==="edit"){
+    fields=`<div class="canvas-image-edit-preview"><img src="${escapeHTML(d.src)}" alt="" style="object-fit:${d.fit};object-position:${d.position}"></div><label class="field-label" for="canvas-image-fit">Image fit</label><select class="field" id="canvas-image-fit"><option value="cover" ${d.fit==="cover"?"selected":""}>Fill (crop to frame)</option><option value="contain" ${d.fit==="contain"?"selected":""}>Fit entire image</option></select><label class="field-label" for="canvas-image-position">Focal position</label><select class="field" id="canvas-image-position">${["center","top","bottom","left","right"].map(v=>`<option value="${v}" ${d.position===v?"selected":""}>${v[0].toUpperCase()+v.slice(1)}</option>`).join("")}</select><label class="field-label" for="canvas-image-alt">Alternative text</label><input class="field" id="canvas-image-alt" maxlength="200" value="${escapeHTML(d.alt)}">`;
+  }else{
+    fields="<p>Remove the image from this page? You can restore it using Undo or Add image.</p>";
+  }
+  openModal(`<div class="canvas-image-dialog"><h2>${kind==="replace"?"Replace image":kind==="edit"?"Edit image":"Delete image?"}</h2>${fields}<p id="canvas-image-error" class="error-text" role="alert" hidden></p><div class="dialog-actions"><button class="btn btn-secondary" data-action="close-modal">Cancel</button><button class="btn ${kind==="delete"?"btn-danger":"btn-primary"}" data-action="canvas-image-confirm">${kind==="delete"?"Delete image":"Apply changes"}</button></div></div>`);
+}
+function confirmCanvasImage() {
+  const target=canvasImageDialog,project=currentProject();
+  if(!target||!ensureSession()||project?.id!==target.projectId||state.selectedPage!==target.page)return;
+  const current=canvasPageData(project,target.page).image;
+  let image={...current};
+  if(target.kind==="replace"){
+    const url=validCanvasImageURL(document.getElementById("canvas-image-url")?.value.trim());
+    if(!url){showError("canvas-image-error","Enter a valid HTTPS image URL.");return;}
+    image={...image,src:url,deleted:false};
+  }else if(target.kind==="edit"){
+    image.fit=document.getElementById("canvas-image-fit")?.value==="contain"?"contain":"cover";
+    const pos=document.getElementById("canvas-image-position")?.value;
+    image.position=["center","top","bottom","left","right"].includes(pos)?pos:"center";
+    image.alt=(document.getElementById("canvas-image-alt")?.value||"").slice(0,200);
+  }else if(target.kind==="delete"){image.deleted=true;}
+  else return;
+  canvasImageDialog=null;modal.close();clearCanvasImage();
+  mutateProject(canvasPatch(project,target.page,"image",image));
+  toast(target.kind==="delete"?"Image removed. Undo to restore.":"Image updated.");
+}
+function setupCanvasInteractions() {
+  const canvas=document.getElementById("editor-canvas");
+  if(!canvas||canvas.dataset.directBound)return;
+  canvas.dataset.directBound="true";
+  canvas.style.touchAction="manipulation";
+  let down=null,lastTap=null,lastTouch=0;
+  function doubleAction(event) {
+    if(state.selectedTool==="hand")return;
+    const node=event.target.closest("[data-edit-text]");
+    if(node){event.preventDefault();beginCanvasText(node);}
+    else if(!event.target.closest("[data-canvas-image],button,[contenteditable]")){event.preventDefault();clearCanvasImage();zoomAtCanvasPoint(event.clientX,event.clientY);}
+  }
+  canvas.addEventListener("dblclick",event=>{if(Date.now()-lastTouch>600)doubleAction(event);});
+  canvas.addEventListener("pointerdown",event=>{if(event.pointerType==="touch")down={x:event.clientX,y:event.clientY,id:event.pointerId};});
+  canvas.addEventListener("pointercancel",()=>{down=null;lastTap=null;});
+  canvas.addEventListener("pointerup",event=>{
+    if(event.pointerType!=="touch"||!down||down.id!==event.pointerId)return;
+    const moved=Math.hypot(event.clientX-down.x,event.clientY-down.y)>10;down=null;
+    if(moved||state.selectedTool==="hand"){lastTap=null;return;}
+    const target=event.target.closest("[data-edit-text],[data-canvas-image],button")||canvas,now=Date.now();
+    if(lastTap&&now-lastTap.time<330&&lastTap.target===target&&Math.hypot(event.clientX-lastTap.x,event.clientY-lastTap.y)<28){
+      lastTap=null;lastTouch=now;doubleAction(event);
+    }else lastTap={target,time:now,x:event.clientX,y:event.clientY};
+  });
+  canvas.addEventListener("click",event=>{
+    if(state.selectedTool==="hand")return;
+    const image=event.target.closest("[data-canvas-image]");
+    if(image)selectCanvasImage(image);
+    else if(!event.target.closest("[contenteditable]"))clearCanvasImage();
+  });
+  canvas.addEventListener("focusout",event=>{if(activeCanvasEdit?.node===event.target)commitCanvasText();});
+  canvas.addEventListener("keydown",event=>{
+    const edit=activeCanvasEdit;
+    if(edit?.node===event.target){
+      event.stopPropagation();
+      if(event.isComposing)return;
+      if(event.key==="Escape"||event.key==="Enter"){
+        event.preventDefault();commitCanvasText(event.key==="Escape");
+      }
+      return;
+    }
+    if(event.key==="Enter"||event.key===" "){
+      const text=event.target.closest("[data-edit-text]"),image=event.target.closest("[data-canvas-image]");
+      if(text||image){event.preventDefault();event.stopPropagation();if(text)beginCanvasText(text);else{selectCanvasImage(image);document.querySelector("#canvas-image-tools button")?.focus();}}
+    }
+  });
+  canvas.addEventListener("scroll",positionCanvasImageTools,{passive:true});
+}
+
 function artboards(project, marketing = false) {
+  if(!marketing)return editorArtboard(project);
   const accent = marketing ? state.demoAccent : project.accent;
   const selected = marketing ? state.demoPage : state.selectedPage;
   const theme = project.theme || "forma";
@@ -5273,6 +5502,7 @@ function appTop(title) {
 }
 
 function projectCard(project) {
+  const home=canvasPageData(project,"Home");
   return `
     <article class="project-card">
 
@@ -5289,12 +5519,7 @@ function projectCard(project) {
           <h3>${escapeHTML(project.title)}</h3>
           <span class="gallery-preview-cta" style="background:${escapeHTML(project.accent)}" aria-hidden="true"></span>
 
-          <div class="preview-image">
-            <img
-              src="${photo[project.theme] || photo.forma}"
-              alt=""
-              loading="lazy">
-          </div>
+          ${home.image.deleted?"":`<div class="preview-image"><img src="${escapeHTML(home.image.src)}" alt="" loading="lazy" style="object-fit:${home.image.fit};object-position:${home.image.position}"></div>`}
 
         </div>
         <span class="gallery-open" aria-hidden="true">${icon("arrow-up-right")}</span>
@@ -6047,14 +6272,13 @@ function bannerMarkup() {
 }
 
 function pageThumbnail(project,name,index) {
-  const heading=index===0?project.title:index===1?"A considered approach.":"Spaces with meaning.";
-  const source=index===0?(photo[project.theme||"forma"]||photo.forma):index===1?photo.about:photo.collection;
+  const d=canvasPageData(project,name),heading=d.heading,source=d.image.src;
   return `<button class="page-thumbnail ${state.selectedPage===name?"selected":""}" data-action="page" data-value="${name}" aria-pressed="${state.selectedPage===name}" aria-label="Page ${index+1}: ${name}">
     <span class="thumbnail-preview" style="--thumb-accent:${escapeHTML(project.accent)}" aria-hidden="true">
-      <span class="thumbnail-brand">${escapeHTML(project.name.split(" ")[0])}.</span>
+      <span class="thumbnail-brand">${escapeHTML(d.brand)}</span>
       <span class="thumbnail-title">${escapeHTML(heading)}</span>
       <span class="thumbnail-cta"></span>
-      <img src="${escapeHTML(source)}" alt="" loading="lazy" decoding="async">
+      ${d.image.deleted?"":`<img src="${escapeHTML(source)}" alt="" loading="lazy" decoding="async" style="object-fit:${d.image.fit};object-position:${d.image.position}">`}
     </span>
     <span class="thumbnail-label"><span>${index+1}</span> ${name}</span>
   </button>`;
@@ -6078,6 +6302,7 @@ function editorSurface(project) {
         <div class="canvas" id="editor-canvas" tabindex="0" aria-label="Design canvas. Scroll to explore the current page. Page Up and Page Down switch pages.">
           <div class="canvas-content" id="active-canvas-content">${artboards(project)}</div>
         </div>
+        ${canvasImageToolbar()}
         <div class="edge-island bottom-island" id="bottom-island" data-island="bottom">
           <div class="island-expanded" id="bottom-island-content" inert>
         <div class="canvas-tools-dock" id="canvas-tools-dock" ${state.editorChrome.tools?"":"hidden"}>
@@ -6458,7 +6683,7 @@ function refreshStatus() {
   refreshIcons();
 }
 
-function mutateProject(changes) {
+function mutateProject(changes,refresh=true) {
   if (!ensureSession()) return;
 
   const project = currentProject();
@@ -6473,7 +6698,7 @@ function mutateProject(changes) {
   project.updated="Just edited";
 
   simulateSave();
-  render();
+  if(refresh)render();
 }
 
 function simulateSave() {
@@ -6561,7 +6786,7 @@ function undoRedo(redo=false) {
   const previous=JSON.parse(source.pop());
   const revision=project.revision+1;
 
-  Object.assign(project,previous,{revision});
+  Object.assign(project,previous,{revision,canvasEdits:previous.canvasEdits||{}});
 
   simulateSave();
   render();
@@ -6820,6 +7045,7 @@ function updateCanvasZoom() {
   const boards=document.getElementById("artboards");
   if(!boards?.classList.contains("single-artboard"))return;
   boards.style.zoom=String(state.zoom/100);
+  positionCanvasImageTools();
   const value=document.getElementById("canvas-zoom-value");
   if(value)value.textContent=state.zoom+"%";
   const project=currentProject(),status=document.getElementById("workspace-revision");
@@ -6862,6 +7088,7 @@ function navigateCanvasPage(name) {
   const project=currentProject();
   if(!project)return;
   if(state.mode==="Design"&&name===state.selectedPage)return;
+  commitCanvasText();clearCanvasImage();
   state.selectedPage=name;
   const content=document.getElementById("active-canvas-content");
   if(state.mode!=="Design"||!content){state.mode="Design";render();return}
@@ -6889,7 +7116,7 @@ function navigateCanvasPage(name) {
 }
 
 function editorTool(value) {
-  if(value!=="zoom-in"&&value!=="zoom-out")state.selectedTool=value;
+  if(value!=="zoom-in"&&value!=="zoom-out"){commitCanvasText();clearCanvasImage();state.selectedTool=value;}
 
   if(value==="zoom-in"||value==="zoom-out"){
     state.canvasFit=false;
@@ -7205,6 +7432,7 @@ function commandPalette() {
    ========================================================= */
 
 function render() {
+  commitCanvasText();clearCanvasImage();
   renderVersion++;
 
   clearInterval(otpTimer);
@@ -7342,6 +7570,7 @@ function render() {
 
     setupResize();
     setupCanvasFit();
+    setupCanvasInteractions();
     setupEdgeIslands();
     if(state.workspaceContext&&!state.canvasFocus)requestAnimationFrame(positionWorkspaceContext);
 
@@ -7569,6 +7798,7 @@ document.addEventListener("click",event=>{
     }
 
     case "close-modal":
+      canvasImageDialog=null;
       modal.close();
       break;
 
@@ -7665,6 +7895,18 @@ document.addEventListener("click",event=>{
       if(island){setEdgeIsland(island,!island.classList.contains("is-open"));}
       break;
     }
+
+    case "canvas-image-replace":
+    case "canvas-image-restore":
+      openCanvasImageDialog("replace");break;
+    case "canvas-image-edit":
+      openCanvasImageDialog("edit");break;
+    case "canvas-image-delete":
+      openCanvasImageDialog("delete");break;
+    case "canvas-image-confirm":
+      confirmCanvasImage();break;
+    case "canvas-image-deselect":
+      clearCanvasImage();break;
 
     case "apply-headline": {
 
@@ -7839,6 +8081,12 @@ document.addEventListener("input",event=>{
 });
 
 document.addEventListener("change",event=>{
+  if(event.target.id==="canvas-image-source"){
+    const field=document.getElementById("canvas-image-url");if(field&&event.target.value)field.value=event.target.value;return;
+  }
+  if(event.target.id==="canvas-image-fit"||event.target.id==="canvas-image-position"){
+    const preview=document.querySelector(".canvas-image-edit-preview img");if(preview){preview.style.objectFit=document.getElementById("canvas-image-fit").value;preview.style.objectPosition=document.getElementById("canvas-image-position").value;}return;
+  }
   if(event.target.id==="project-order"){
     state.projectOrder=event.target.value==="name"?"name":"default";
     refreshProjects(true);return;
@@ -7859,6 +8107,8 @@ document.addEventListener("change",event=>{
 });
 
 document.addEventListener("keydown",event=>{
+  if(modal.open||palette.open)return;
+  if(event.key==="Escape"&&selectedCanvasImage){clearCanvasImage();event.preventDefault();return;}
   if(event.key==="Escape"&&document.querySelector(".workspace-view-menu[open]")){
     const menu=document.querySelector(".workspace-view-menu[open]");menu.open=false;menu.querySelector("summary")?.focus();event.preventDefault();return;
   }
@@ -7903,7 +8153,7 @@ document.addEventListener("keydown",event=>{
 
   if(
     !route().startsWith("/p/") ||
-    event.target.matches("input,textarea,select") ||
+    event.target.matches("input,textarea,select,[contenteditable]") ||
     modal.open ||
     palette.open
   ) return;
