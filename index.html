@@ -3639,6 +3639,38 @@ dialog p {
 @media(max-width:560px){.studio-intake .intake{padding:20px 16px}.studio-intake .intake-stepper{gap:8px;margin-bottom:24px}.studio-intake .intake-context{padding:16px}}
 @media(prefers-reduced-motion:reduce){.app-shell,.studio-intake *,.studio-intake *::before,.studio-intake *::after{animation:none!important;transition:none!important}}
 
+
+/* Guided intake: one question per step, immediate local name check, searchable starters. */
+.studio-intake .intake-stepper {grid-template-columns:repeat(4,minmax(0,1fr))}
+.studio-intake .intake-layout[data-step="0"] {align-items:center}
+.studio-intake .name-field .field {font-size:20px;min-height:58px}
+.studio-intake .name-availability {display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;line-height:1.45;color:#C4C9D3;min-height:22px}
+.studio-intake .name-availability::before {content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:currentColor}
+.studio-intake .name-availability.available {color:#8BC9A9}
+.studio-intake .name-availability.taken,.studio-intake .name-availability.invalid {color:#F29B9B}
+.studio-intake .name-availability.unknown {color:#F0D7AF}
+.studio-intake .name-alternatives {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#C4C9D3}
+.studio-intake .name-alternatives:empty {display:none}
+.studio-intake .name-choice {border:1px solid #536DAE;background:#202733;border-radius:7px;padding:8px 12px;color:#DDE5FF;font-size:13px;min-height:40px}
+.studio-intake .name-choice:hover {background:#30446E}
+.studio-intake .intake-key-hint {font-size:13px;color:#C4C9D3}
+.studio-intake .prompt-discovery {margin:0 0 22px}
+.studio-intake .prompt-search {position:relative}
+.studio-intake .prompt-search > svg {position:absolute;top:15px;left:12px;width:18px;height:18px;color:#C4D2FF;pointer-events:none}
+.studio-intake .prompt-search .field {padding-left:40px}
+.studio-intake .prompt-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.studio-intake .prompt-option {display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;padding:8px 10px;background:#141820;border:1px solid #354052;border-radius:7px;color:#F1F0EB;text-align:left;font-size:13px;transition:background 160ms ease,border-color 160ms ease,transform 160ms ease}
+.studio-intake .prompt-option[hidden] {display:none}
+.studio-intake .prompt-option > span:nth-child(2) {flex:1;min-width:0;overflow-wrap:anywhere}
+.studio-intake .prompt-option-icon {color:#8BA7FF;display:flex}
+.studio-intake .prompt-option svg {width:16px;height:16px;flex-shrink:0}
+.studio-intake .prompt-option > svg:last-child {color:#C4C9D3}
+.studio-intake .prompt-option:hover {background:#202733;border-color:#8BA7FF}
+.studio-intake .prompt-option:active {transform:scale(.98)}
+.studio-intake #prompt-no-results {font-size:14px;color:#C4C9D3;margin:12px 0}
+@media(max-width:560px){.studio-intake .intake-stepper{gap:6px}.studio-intake .intake-stepper li{font-size:12px}.studio-intake .prompt-options{gap:6px}.studio-intake .prompt-option{font-size:12px;padding:8px}.studio-intake .prompt-option > svg:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.studio-intake .prompt-option{transition:none!important}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -4877,6 +4909,7 @@ function expireSession() {
 
   state.session = null;
   state.projects = [];
+  resetIntakeDraft();
   state.currentId = null;
   state.proposal = null;
   state.history = [];
@@ -5350,9 +5383,78 @@ function renameProjectDialog(id) {
    NEW PROJECT INTAKE
    ========================================================= */
 
+const intakePrompts = [
+  ["portfolio","Portfolio website","creative architecture freelance personal work","Build a portfolio website to showcase selected work, explain my services and help prospective clients get in touch.","layout-template"],
+  ["store","Online store","ecommerce shop retail products fashion","Build an online store where customers can browse products, compare details, add items to a cart and complete purchases.","shopping-bag"],
+  ["dashboard","SaaS dashboard","software analytics admin management data","Build a software dashboard where users can manage their work, track important metrics and find key actions quickly.","layout-dashboard"],
+  ["landing","Product landing page","startup marketing launch waitlist business","Build a landing page that explains a product's value, demonstrates its key features and encourages visitors to sign up.","rocket"],
+  ["learning","Learning platform","education courses student school elearning","Build a learning platform where students can discover courses, access lessons and track their progress.","book-open"],
+  ["community","Community platform","social members forum events network","Build a community platform where members can discover discussions, share resources and participate in events.","users"],
+  ["property","Real estate website","property agency listings houses apartments","Build a real estate website where visitors can browse property listings, filter by their needs and contact an agent.","house"],
+  ["booking","Booking platform","appointments reservations schedule services","Build a booking platform where customers can discover services, choose available appointments and manage reservations.","calendar"]
+];
+
+function intakeNameKey(value) {
+  return String(value||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
+}
+function intakeNameStatus(value) {
+  const key=intakeNameKey(value);
+  if(!key)return {kind:"empty",message:"Enter a project name to check availability."};
+  if(String(value).trim().length>70)return {kind:"invalid",message:"Use a name of no more than 70 characters."};
+  if(state.dashboardStatus!=="ready")return {kind:"unknown",message:"Cannot confirm availability. Return to Projects and retry loading."};
+  if(state.projects.some(p=>intakeNameKey(p.name)===key))return {kind:"taken",message:"That name is already used in your workspace."};
+  return {kind:"available",message:"This name is available in your workspace."};
+}
+function intakeNameAlternatives(value) {
+  if(intakeNameStatus(value).kind!=="taken")return "";
+  const base=value.trim().slice(0,62);
+  const options=[];
+  for(let i=2;i<=20&&options.length<3;i++){
+    const candidate=base+" "+i;
+    if(intakeNameStatus(candidate).kind==="available")options.push(candidate);
+  }
+  return options.length?`<span>Try instead</span>${options.map(name=>`<button class="name-choice" data-action="intake-name-choice" data-value="${escapeHTML(name)}">${escapeHTML(name)}</button>`).join("")}`:"";
+}
+function refreshIntakeName() {
+  const status=intakeNameStatus(state.intake.name);
+  const node=document.getElementById("name-availability");
+  if(node){
+    node.className="name-availability "+status.kind;
+    if(node.textContent!==status.message)node.textContent=status.message;
+  }
+  document.getElementById("project-title")?.setAttribute("aria-invalid",String(status.kind==="taken"||status.kind==="invalid"));
+  const options=document.getElementById("name-alternatives");
+  if(options)options.innerHTML=intakeNameAlternatives(state.intake.name);
+  return status;
+}
+function filterIntakePrompts(value) {
+  const query=value.trim().toLowerCase();
+  let count=0;
+  document.querySelectorAll(".studio-intake .prompt-option").forEach(button=>{
+    button.hidden=!query.split(/\s+/).every(word=>button.dataset.search.includes(word));
+    if(!button.hidden)count++;
+  });
+  const empty=document.getElementById("prompt-no-results");
+  if(empty)empty.hidden=count!==0;
+}
+function applyIntakePrompt(id) {
+  if(state.intakeStep!==1||!ensureSession())return;
+  const prompt=intakePrompts.find(item=>item[0]===id);
+  const field=document.getElementById("project-description");
+  if(!prompt||!field)return;
+  field.value=prompt[3];
+  updateIntakeDraft(field);
+  field.focus({preventScroll:true});
+}
+function resetIntakeDraft() {
+  state.intakeStep=0;
+  state.intake={name:"",description:"",audience:"Creative professionals"};
+}
+
 function intakePage() {
   const step = state.intakeStep;
-  const steps = ["Product brief", "Audience", "Blueprint"];
+  const steps = ["Name", "Brief", "Audience", "Blueprint"];
+  const nameStatus = intakeNameStatus(state.intake.name);
   const pages = [
     ["Home","Introduce the product and its primary action"],
     ["About","Explain the product's purpose and approach"],
@@ -5368,24 +5470,45 @@ function intakePage() {
 
   if (step===0) {
     content = `
-      <h1 tabindex="-1">Start with an idea.</h1>
-      <p class="intake-intro">Describe what you want to build and what it should help people do.</p>
-      <div class="intake-field">
+      <h1 tabindex="-1">What are we calling it?</h1>
+      <p class="intake-intro">Give your project a name. You can change it later.</p>
+      <div class="intake-field name-field">
         <label class="field-label" for="project-title">Project name</label>
         <input class="field" id="project-title" maxlength="70" placeholder="e.g. Forma Studio"
-          value="${escapeHTML(state.intake.name)}">
+          autocomplete="off" aria-describedby="name-availability name-scope" aria-invalid="${nameStatus.kind==="taken"||nameStatus.kind==="invalid"}" value="${escapeHTML(state.intake.name)}">
+        <div id="name-availability" class="name-availability ${nameStatus.kind}" role="status" aria-live="polite">${escapeHTML(nameStatus.message)}</div>
+        <p id="name-scope" class="brief-hint">Checked against projects in your demo account, not public names or domains.</p>
+        <div id="name-alternatives" class="name-alternatives">${intakeNameAlternatives(state.intake.name)}</div>
+      </div>
+      <p class="intake-key-hint">Press Enter or Continue when you're ready.</p>
+    `;
+  }
+
+  if (step===1) {
+    content = `
+      <h1 tabindex="-1">What do you want to build?</h1>
+      <p class="intake-intro">Start with a suggested prompt, search for an idea or describe your own.</p>
+      <div class="prompt-discovery">
+        <label class="field-label" for="intake-search">Find a starting point</label>
+        <div class="prompt-search">${icon("search")}<input class="field" id="intake-search" type="search" placeholder="Search portfolios, shops, apps…" autocomplete="off"></div>
+        <div class="prompt-options" role="group" aria-label="Starter prompts">
+          ${intakePrompts.map(([id,title,keywords,brief,glyph])=>`
+            <button class="prompt-option" data-action="intake-prompt" data-value="${id}" data-search="${escapeHTML((title+" "+keywords+" "+brief).toLowerCase())}">
+              <span class="prompt-option-icon">${icon(glyph)}</span><span>${title}</span>${icon("arrow-up-right")}
+            </button>`).join("")}
+        </div>
+        <p id="prompt-no-results" hidden>No matching starter. Describe your own idea below.</p>
+        <p class="brief-hint">Choosing a starter replaces the brief below. You can edit it freely.</p>
       </div>
       <div class="intake-field">
-        <label class="field-label" for="project-description">Product brief</label>
-        <textarea class="field" id="project-description" maxlength="1000"
-          placeholder="What are you building? What should it help people do?"
-          aria-describedby="brief-hint">${escapeHTML(state.intake.description)}</textarea>
+        <label class="field-label" for="project-description">Your product brief</label>
+        <textarea class="field" id="project-description" maxlength="1000" placeholder="Describe the product in your own words…" aria-describedby="brief-hint">${escapeHTML(state.intake.description)}</textarea>
         <div class="brief-meta"><p class="brief-hint" id="brief-hint">At least 15 characters.</p><span id="brief-count">${state.intake.description.length}/1000</span></div>
       </div>
     `;
   }
 
-  if (step===1) {
+  if (step===2) {
     content = `
       <h1 tabindex="-1">Who is it for?</h1>
       <p class="intake-intro">Choose the primary audience for <strong>${escapeHTML(state.intake.name)}</strong>.</p>
@@ -5402,7 +5525,7 @@ function intakePage() {
     `;
   }
 
-  if (step===2) {
+  if (step===3) {
     content = `
       <h1 tabindex="-1">Review your blueprint.</h1>
       <p class="intake-intro">Confirm the proposed pages before creating your project. This is a fixed demonstration structure, not a live AI result.</p>
@@ -5442,7 +5565,7 @@ function intakePage() {
                   ${icon("arrow-left")} ${step===0?"Cancel":"Back"}
                 </button>
                 <button class="btn btn-primary" data-action="intake-next">
-                  ${step===2?"Approve and create":"Continue"} ${icon("arrow-right")}
+                  ${step===3?"Approve and create":"Continue"} ${icon("arrow-right")}
                 </button>
               </div>
             </div>
@@ -5455,16 +5578,16 @@ function intakePage() {
                 <div class="context-preview-top"><span></span><span></span><span></span></div>
                 <div class="context-preview-body">
                   <div class="context-preview-title" id="context-name">${escapeHTML(state.intake.name)||"Untitled project"}</div>
-                  <p id="context-brief">${escapeHTML(state.intake.description)||"Your product brief will appear here as you type."}</p>
+                  <p id="context-brief">${escapeHTML(state.intake.description)||"Your brief will appear here in the next step."}</p>
                 </div>
                 <div class="context-preview-line"></div>
                 <div class="context-preview-line short"></div>
               </div>
-              <div class="context-status ${state.intake.name.trim()&&state.intake.description.trim().length>=15?"ready":""}">
+              <div class="context-status ${nameStatus.kind==="available"&&state.intake.description.trim().length>=15?"ready":""}">
                 <span class="context-status-dot"></span>
-                <span id="context-readiness">${state.intake.name.trim()&&state.intake.description.trim().length>=15?"Brief ready":"Draft in progress"}</span>
+                <span id="context-readiness">${nameStatus.kind==="available"&&state.intake.description.trim().length>=15?"Brief ready":"Draft in progress"}</span>
               </div>
-              ${step>=1?`<dl class="intake-context-details"><dt>Audience</dt><dd id="context-audience">${escapeHTML(state.intake.audience)}</dd>${step===2?"<dt>Proposed pages</dt><dd>3 demo pages</dd>":""}</dl>`:""}
+              ${step>=2?`<dl class="intake-context-details"><dt>Audience</dt><dd id="context-audience">${escapeHTML(state.intake.audience)}</dd>${step===3?"<dt>Proposed pages</dt><dd>3 demo pages</dd>":""}</dl>`:""}
             </aside>
           </div>
         </section>
@@ -5498,7 +5621,7 @@ function updateIntakeStep(direction) {
 }
 
 function selectIntakeAudience(button,value) {
-  if(state.intakeStep!==1||!ensureSession())return;
+  if(state.intakeStep!==2||!ensureSession())return;
   const group=button.closest(".intake-options");
   if(!group)return;
   state.intake.audience=value;
@@ -5512,41 +5635,58 @@ function selectIntakeAudience(button,value) {
 }
 
 function updateIntakeDraft(target) {
-  if(state.intakeStep!==0||!target.closest(".studio-intake"))return;
-  if(target.id==="project-title")state.intake.name=target.value;
-  else if(target.id==="project-description")state.intake.description=target.value;
+  if(!target.closest(".studio-intake"))return;
+  if(target.id==="project-title"&&state.intakeStep===0){state.intake.name=target.value;refreshIntakeName();}
+  else if(target.id==="project-description"&&state.intakeStep===1)state.intake.description=target.value;
   else return;
   const set=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value};
   set("context-name",state.intake.name.trim()||"Untitled project");
   set("context-brief",state.intake.description.trim()||"Your product brief will appear here as you type.");
   set("brief-count",state.intake.description.length+"/1000");
-  const ready=Boolean(state.intake.name.trim()&&state.intake.description.trim().length>=15);
+  const ready=intakeNameStatus(state.intake.name).kind==="available"&&state.intake.description.trim().length>=15;
   set("context-readiness",ready?"Brief ready":"Draft in progress");
   document.querySelector(".intake-context .context-status")?.classList.toggle("ready",ready);
   const error=document.getElementById("intake-error");
-  if(error&&ready)error.hidden=true;
+  if(error&&(state.intakeStep===0?intakeNameStatus(state.intake.name).kind==="available":ready))error.hidden=true;
 }
 
 function intakeNext() {
   if (!ensureSession()) return;
 
-  if (state.intakeStep===0) {
-    state.intake.name =
-      document.getElementById("project-title").value.trim();
-
-    state.intake.description =
-      document.getElementById("project-description").value.trim();
-
-    if (!state.intake.name || state.intake.description.length<15) {
-      showError("intake-error",
-        "Enter a project name and a description of at least 15 characters.");
+  if(state.intakeStep===0) {
+    state.intake.name=document.getElementById("project-title").value.trim();
+    const status=refreshIntakeName();
+    if(status.kind!=="available"){
+      showError("intake-error",status.message);
+      document.getElementById("project-title")?.focus();
       return;
     }
   }
-
-  if (state.intakeStep<2) {
+  if(state.intakeStep===1) {
+    state.intake.description=document.getElementById("project-description").value.trim();
+    if(state.intake.description.length<15){
+      showError("intake-error","Describe your product in at least 15 characters.");
+      document.getElementById("project-description")?.focus();
+      return;
+    }
+  }
+  if(state.intakeStep<3) {
     state.intakeStep++;
     updateIntakeStep("forward");
+    return;
+  }
+  // Recheck before creating, rather than relying on an earlier availability result.
+  const status=intakeNameStatus(state.intake.name);
+  if(status.kind!=="available"){
+    state.intakeStep=0;
+    updateIntakeStep("back");
+    showError("intake-error",status.message);
+    return;
+  }
+  if(state.intake.description.trim().length<15){
+    state.intakeStep=1;
+    updateIntakeStep("back");
+    showError("intake-error","Describe your product in at least 15 characters.");
     return;
   }
 
@@ -6942,6 +7082,19 @@ document.addEventListener("click",event=>{
 
       break;
 
+    case "intake-name-choice": {
+      const field=document.getElementById("project-title");
+      if(state.intakeStep!==0||!field||!ensureSession())break;
+      field.value=value;
+      updateIntakeDraft(field);
+      field.focus();
+      break;
+    }
+
+    case "intake-prompt":
+      applyIntakePrompt(value);
+      break;
+
     case "audience":
       selectIntakeAudience(button,value);
       break;
@@ -7069,6 +7222,7 @@ document.addEventListener("click",event=>{
 
       state.session=null;
       state.projects=[];
+      resetIntakeDraft();
       state.currentId=null;
       state.intended="/projects";
       state.history=[];
@@ -7118,6 +7272,7 @@ document.addEventListener("click",event=>{
 
 document.addEventListener("input",event=>{
   if(event.target.id==="project-title"||event.target.id==="project-description")updateIntakeDraft(event.target);
+  if(event.target.id==="intake-search")filterIntakePrompts(event.target.value);
 
   if(event.target.id==="project-search") {
     state.search=event.target.value;
@@ -7147,6 +7302,12 @@ document.addEventListener("keydown",event=>{
   if(event.key==="Escape" && state.menu) {
     state.menu=null;
     refreshProjects();
+  }
+
+  if(event.key==="Enter"&&!event.isComposing&&event.target.id==="project-title"&&route()==="/new"){
+    event.preventDefault();
+    intakeNext();
+    return;
   }
 
   if(event.key==="Enter" && event.target.id==="email") {
