@@ -70,3 +70,9 @@ Authentication and persistence are simulated. No real credentials, backend modif
 - Removed previous laptop photograph and atmospheric hero markup/CSS. Added Barlow Condensed 700 for hero display only; retained existing typography elsewhere. Responsive masked portrait, mobile stacked layout, finite staggered text and image animation, reduced-motion support.
 - Source checks passed: JavaScript syntax, one hero image, prior hero removed, both CTA actions, unique Product anchor, approved blue, reduced-motion rule and no new infinite animation. Everything below hero unchanged.
 - Pending rendered browser QA: portrait crop and mask, title fit, panel text clearance, CTA visibility, font/image loading, keyboard and mobile layout. No live merge/deployment.
+
+## Editorial refinement — current iteration
+- Code commit: 96825aa1e01cee3ef5021aa6e54b235f85b07728.
+- User screenshot revealed oversized hero, visible rectangular photo edges, portrait intruding into the pale-blue panel and a mismatched preview image. Replaced the previous portrait with verified Ron Lach Pexels source 9759916 (https://www.pexels.com/photo/man-in-side-lit-on-the-black-background-9759916/). The exact previously surfaced preview image could not be identified; this is a disclosed substitute.
+- Compact viewport-aware stage; three-column desktop composition, protected text and panel stacking, stronger radial edge mask, more balanced title scale, centered panel with a small decision-propagation symbol, two-column tablet and single-column mobile layouts.
+- Source checks and inline JavaScript syntax passed; one hero image and both CTAs retained, all source below hero unchanged. Pending local visual verification: image loading, crop, mask, overlap, first-screen CTA visibility and responsive layout. No live merge/deployment.
