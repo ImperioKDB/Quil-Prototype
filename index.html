@@ -4431,13 +4431,56 @@ function projectKey() {
   return "quil-demo-projects:" + state.session?.email;
 }
 
+let loadedKey = null;
+let loadedRecord = null;
+let pendingLocal = false;
+const recoveryByAccount = new Map();
+
 function loadProjects() {
-  state.projects = readStorage(projectKey(),defaultProjects());
+  const key = projectKey();
+  const recovery = recoveryByAccount.get(key);
+  if (recovery) {
+    state.projects = recovery.projects;
+    loadedRecord = recovery.record;
+    loadedKey = key;
+    pendingLocal = true;
+    state.dashboardStatus = "ready";
+    recoveryByAccount.delete(key);
+    return;
+  }
+  if (loadedKey === key && pendingLocal) {
+    state.dashboardStatus = "ready";
+    return;
+  }
+  try {
+    const raw = sessionStorage.getItem(key);
+    const rows = raw === null ? defaultProjects() : JSON.parse(raw);
+    if (!Array.isArray(rows) || rows.some(p => !p || typeof p.id !== "string" ||
+        typeof p.name !== "string" || typeof p.title !== "string") ||
+        new Set(rows.map(p => p.id)).size !== rows.length) throw Error("Invalid project collection");
+    state.projects = rows;
+    loadedKey = key;
+    loadedRecord = raw;
+    state.dashboardStatus = "ready";
+  } catch {
+    loadedKey = null;
+    state.projects = [];
+    state.dashboardStatus = "error";
+  }
 }
 
 function saveProjects() {
-  if (!authenticated()) return false;
-  return writeStorage(projectKey(),state.projects);
+  if (!authenticated() || loadedKey !== projectKey()) return false;
+  try {
+    if (sessionStorage.getItem(loadedKey) !== loadedRecord) return false;
+    const next = JSON.stringify(state.projects);
+    sessionStorage.setItem(loadedKey,next);
+    loadedRecord = next;
+    pendingLocal = false;
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function currentProject() {
@@ -5869,9 +5912,16 @@ function verifyOTP() {
       expires: Date.now()+3600000
     };
 
-    writeStorage("quil-demo-session",state.session);
+    if (!writeStorage("quil-demo-session",state.session)) {
+      state.session=null;
+      button.disabled=false;
+      button.textContent="Verify and continue";
+      showError("otp-error","Browser storage is unavailable. Enable storage and try again.");
+      return;
+    }
 
     loadProjects();
+    restoreIntakeDraft();
 
     const destination = safeDestination(state.intended);
     state.intended = "/projects";
@@ -5898,10 +5948,19 @@ function resendOTP() {
 }
 
 function expireSession() {
+  persistIntakeDraft();
   if (isProtected(route())) {
     state.intended = safeDestination(route());
   }
 
+  if (pendingLocal && loadedKey) {
+    recoveryByAccount.set(loadedKey, {projects:state.projects,record:loadedRecord});
+  }
+  pendingLocal = false;
+  loadedKey = null;
+  state.pendingEmail = "";
+  state.otpDeadline = 0;
+  state.search = "";
   state.session = null;
   state.projects = [];
   resetIntakeDraft();
@@ -6283,7 +6342,6 @@ function retryProjects() {
 
     loadProjects();
 
-    state.dashboardStatus = "ready";
     refreshProjects(true);
   },450);
 }
@@ -6351,7 +6409,8 @@ function renameProjectDialog(id) {
 
     <input class="field" id="rename-input"
       maxlength="70"
-      value="${escapeHTML(project.name)}">
+      aria-describedby="rename-error" value="${escapeHTML(project.name)}">
+    <p class="field-error" id="rename-error" role="alert" hidden></p>
 
     <div class="dialog-actions">
 
@@ -6388,12 +6447,12 @@ const intakePrompts = [
 function intakeNameKey(value) {
   return String(value||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
 }
-function intakeNameStatus(value) {
+function intakeNameStatus(value, exceptId=null) {
   const key=intakeNameKey(value);
   if(!key)return {kind:"empty",message:"Enter a project name to check availability."};
   if(String(value).trim().length>70)return {kind:"invalid",message:"Use a name of no more than 70 characters."};
   if(state.dashboardStatus!=="ready")return {kind:"unknown",message:"Cannot confirm availability. Return to Projects and retry loading."};
-  if(state.projects.some(p=>intakeNameKey(p.name)===key))return {kind:"taken",message:"That name is already used in your workspace."};
+  if(state.projects.some(p=>p.id!==exceptId&&intakeNameKey(p.name)===key))return {kind:"taken",message:"That name is already used in your workspace."};
   return {kind:"available",message:"This name is available in your workspace."};
 }
 function intakeNameAlternatives(value) {
@@ -6428,11 +6487,24 @@ function filterIntakePrompts(value) {
   const empty=document.getElementById("prompt-no-results");
   if(empty)empty.hidden=count!==0;
 }
-function applyIntakePrompt(id) {
-  if(state.intakeStep!==1||!ensureSession())return;
+function applyIntakePrompt(id, fromGallery=false, confirmed=false) {
+  if(!ensureSession()||(!fromGallery&&state.intakeStep!==1))return;
   const prompt=intakePrompts.find(item=>item[0]===id);
+  if(!prompt)return;
+  if(!confirmed && state.intake.description.trim() && state.intake.description!==prompt[3]){
+    openModal(`<h2>Replace the current brief?</h2><p>Your project name and audience will stay the same.</p>
+      <div class="dialog-actions"><button class="btn btn-secondary" data-action="close-modal" autofocus>Keep brief</button>
+      <button class="btn btn-primary" data-action="confirm-prompt" data-value="${id}">Use ${escapeHTML(prompt[1])}</button></div>`);
+    return;
+  }
+  if(fromGallery){
+    state.intake.description=prompt[3];
+    state.intakeStep=state.intake.name?1:0;
+    go("/new");
+    return;
+  }
   const field=document.getElementById("project-description");
-  if(!prompt||!field)return;
+  if(!field)return;
   field.value=prompt[3];
   updateIntakeDraft(field);
   field.focus({preventScroll:true});
@@ -6440,6 +6512,16 @@ function applyIntakePrompt(id) {
 function resetIntakeDraft() {
   state.intakeStep=0;
   state.intake={name:"",description:"",audience:"Creative professionals"};
+}
+function persistIntakeDraft() {
+  if(state.session && !state.restoring)writeStorage("quil-demo-brief:"+state.session.email,{step:state.intakeStep,...state.intake});
+}
+function restoreIntakeDraft() {
+  resetIntakeDraft();
+  const draft=readStorage("quil-demo-brief:"+state.session.email,null);
+  if(!draft||typeof draft.name!=="string"||typeof draft.description!=="string"||typeof draft.audience!=="string")return;
+  state.intake={name:draft.name.slice(0,70),description:draft.description.slice(0,1000),audience:draft.audience};
+  state.intakeStep=Number.isInteger(draft.step)?Math.min(3,Math.max(0,draft.step)):0;
 }
 
 function intakePage() {
@@ -6647,6 +6729,7 @@ function intakeNext() {
     return;
   }
   // Recheck before creating, rather than relying on an earlier availability result.
+  if(state.dashboardStatus==="ready")loadProjects();
   const status=intakeNameStatus(state.intake.name);
   if(status.kind!=="available"){
     state.intakeStep=0;
@@ -6677,15 +6760,13 @@ function intakeNext() {
   state.projects.unshift(project);
 
   if (!saveProjects()) {
-    toast("Project created in memory. Browser storage is unavailable.");
+    state.projects.shift();
+    showError("intake-error","Could not save this project. Your brief is still here. Check browser storage and try again.");
+    return;
   }
 
-  state.intakeStep=0;
-  state.intake={
-    name:"",
-    description:"",
-    audience:"Creative professionals"
-  };
+  resetIntakeDraft();
+  persistIntakeDraft();
 
   go("/p/"+project.id);
   toast("Blueprint approved. Your workspace is ready.");
@@ -7207,7 +7288,9 @@ function mutateProject(changes,refresh=true) {
 function simulateSave() {
   clearTimeout(syncTimer);
 
-  state.localStatus="saving";
+  pendingLocal = true;
+  const saved = state.scenario !== "local-error" && saveProjects();
+  state.localStatus = saved ? "saved" : "error";
 
   if (state.scenario!=="conflict") {
     state.cloudStatus="pending";
@@ -7225,17 +7308,6 @@ function simulateSave() {
       state.session?.email!==sessionEmail ||
       state.currentId!==projectId
     ) return;
-
-    if (state.scenario==="local-error") {
-      state.localStatus="error";
-      state.cloudStatus="pending";
-      refreshStatus();
-      return;
-    }
-
-    const saved = saveProjects();
-
-    state.localStatus=saved?"saved":"error";
 
     if (!saved) {
       state.cloudStatus="pending";
@@ -8061,8 +8133,8 @@ function render() {
       state.history=[];
       state.future=[];
       state.scenario="normal";
-      state.localStatus="saved";
-      state.cloudStatus="synced";
+      state.localStatus=pendingLocal?"error":"saved";
+      state.cloudStatus=pendingLocal?"pending":"synced";
       state.proposal=null;
 
     }
@@ -8226,15 +8298,14 @@ document.addEventListener("click",event=>{
       refreshProjects(true);
       break;
 
-    case "start-studio-prompt": {
-      if(!ensureSession())break;
-      const starter=intakePrompts.find(item=>item[0]===value);
-      if(!starter)break;
-      resetIntakeDraft();
-      state.intake.description=starter[3];
-      go("/new");
+    case "start-studio-prompt":
+      applyIntakePrompt(value,true);
       break;
-    }
+
+    case "confirm-prompt":
+      modal.close();
+      applyIntakePrompt(value,route()==="/projects",true);
+      break;
 
     case "open-project":
       if(ensureSession()) {
@@ -8291,7 +8362,13 @@ document.addEventListener("click",event=>{
       const project=state.projects.find(p=>p.id===id);
       const name=document.getElementById("rename-input")?.value.trim();
 
-      if(!project || !name) return;
+      if(!project) return;
+      const status=intakeNameStatus(name,id);
+      if(status.kind!=="available"){
+        showError("rename-error",status.message);
+        document.getElementById("rename-input").focus();
+        return;
+      }
 
       const previous=project.name;
 
@@ -8547,11 +8624,20 @@ document.addEventListener("click",event=>{
 
     case "confirm-sign-out":
 
-      if(authenticated() && !saveProjects()) {
+      if(pendingLocal && !saveProjects()) {
         toast("Local storage is unavailable. Sign-out paused to protect edits.");
         return;
       }
 
+      if(!writeStorage("quil-demo-session",null)){
+        toast("Could not clear the saved demo session. Check browser storage and retry.");
+        return;
+      }
+      persistIntakeDraft();
+      loadedKey=null;
+      state.search="";
+      state.pendingEmail="";
+      state.otpDeadline=0;
       state.session=null;
       state.projects=[];
       resetIntakeDraft();
@@ -8563,8 +8649,6 @@ document.addEventListener("click",event=>{
       state.proposal=null;
 
       clearTimeout(syncTimer);
-
-      writeStorage("quil-demo-session",null);
 
       modal.close();
 
@@ -8740,14 +8824,8 @@ window.addEventListener("hashchange",()=>{
 });
 
 window.addEventListener("pagehide",()=>{
-
-  if(
-    authenticated() &&
-    state.scenario!=="local-error"
-  ) {
-    saveProjects();
-  }
-
+  commitCanvasText();
+  persistIntakeDraft();
 });
 
 window.addEventListener("offline",()=>{
@@ -8787,6 +8865,7 @@ setTimeout(()=>{
 
   if(authenticated()) {
     loadProjects();
+    restoreIntakeDraft();
   } else {
     state.session=null;
     state.projects=[];
