@@ -210,3 +210,11 @@ Authentication and persistence are simulated. No real credentials, backend modif
 ## Dedicated Codex execution workspace
 - Branch: feat/codex-autonomous-frontend (child of design/homepage-refinement). Parent PR #1 and original EO7dev/Quil remain unchanged. The root source-of-truth documents and VS Code settings/tasks were verified present on the parent and inherited here.
 - First execution: open a dedicated Git worktree on the new branch; run the local preview and establish reproducible browser tests before expanding features. Existing isolated checks are historical evidence only. A01–A20 remain NOT RUN for this handoff until verified in browser. No local tool installation, authentication, browser tests or production deployment performed by this handoff.
+
+## Browser baseline on the autonomous branch
+
+Application revision `db9cd58`. The local harness serves the original HTML on loopback, signs in with a fictional address and captures the homepage, footer and workspace. Run `npm ci`, `npx playwright install chromium firefox webkit` and `npm run baseline`. Playwright and axe-core are pinned development tools. The page does not load either library.
+
+Chromium screenshots and JSON measurements are in the ignored `artifacts/baseline-fixture`, `artifacts/baseline-network` and `artifacts/baseline-connected-network` directories. Each run covered 320, 360, 390, 768, 1024 and 1440 CSS pixels including a 1024×600 desktop. The portrait and icons disappeared when external hosts were blocked. The synthetic image fixture exercises layout only. With approved network access the portrait decoded at five of six widths by capture time. No uncaught page errors or homepage document overflow appeared. Connected cold local lab LCP ranged from 1496 to 2588 ms at native CPU/network speed. Maximum observed CLS was 0.000012. Warm and throttled comparisons remain outstanding.
+
+The first code audit identified unconditional project writes on pagehide before restoration, delayed local writes, silent fallback on unreadable project collections and missing normalized rename validation. A02–A04 and A14 take priority. A01, A16, A18 and A19 have partial baseline evidence. The remaining acceptance rows retain their handoff status. Audit the real page and object model next. Preserve the approved palette, logo, portrait and footer throughout.
