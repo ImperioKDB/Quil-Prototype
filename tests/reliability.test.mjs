@@ -29,6 +29,55 @@ async function journey(t, path, run) {
 const key = 'quil-demo-projects:review@example.test';
 const projects = page => page.evaluate(k => JSON.parse(sessionStorage.getItem(k)), key);
 
+test('A05 page identity, migration, edits, order, history and last-page guard', t =>
+  journey(t, '/p/forma', async page => {
+    await login(page);
+    const canvas=page.locator('#editor-canvas');
+    const heading=canvas.locator('[data-edit-text="heading"]');
+    await canvas.waitFor();
+    const old=[{id:'forma',name:'Legacy document',title:'Original title',accent:'#45654f',revision:7,
+      rules:[],canvasEdits:{About:{heading:'Retained page',body:'A hand-written introduction.'}}}];
+    await page.evaluate(([k,data])=>sessionStorage.setItem(k,JSON.stringify(data)),[key,old]);
+    await page.reload();
+    await canvas.press('PageDown');
+    assert.equal(await heading.innerText(),'Retained page');
+    const view=page.locator('.workspace-view-menu summary');
+    await view.click();
+    await page.locator('[data-action="workspace-visibility"][data-value="left"]').click();
+    await view.click();
+    const manage=page.locator('#workspace-pages [data-action="manage-page"]');
+    const change=async (operation,name) => {
+      await manage.click();
+      if(name)await page.locator('#page-name').fill(name);
+      await page.locator('#modal [data-value="'+operation+'"]').click();
+      if(operation==='delete')await page.locator('#modal [data-value="confirm-delete"]').click();
+    };
+    await change('duplicate');
+    const copy=(await projects(page))[0].pages[2].id;
+    assert.equal(await heading.innerText(),'Retained page');
+    await change('rename','Interview notes');
+    await change('earlier');
+    await change('add');
+    const added=(await projects(page))[0].pages[2].id;
+    assert.notEqual(added,copy);
+    await change('delete');
+    await canvas.press('Control+z');
+    assert.equal((await projects(page))[0].pages[2].id,added);
+    await canvas.press('Control+Shift+z');
+    await page.reload();
+    await canvas.waitFor();
+    await page.locator('#workspace-pages [data-action="page"][data-value="'+copy+'"]').click();
+    assert.equal(await heading.innerText(),'Retained page');
+    assert.equal(await canvas.locator('.frame-name span').first().innerText(),'Interview notes');
+    assert.equal(await canvas.locator('.frame-document').count(),1);
+    await change('delete');
+    await change('delete');
+    await change('delete');
+    await manage.click();
+    assert.equal(await page.locator('#modal [data-value="delete"]').isDisabled(),true);
+    assert.equal((await projects(page))[0].pages.length,1);
+  }));
+
 test('A04 conversational intake protects drafts, rechecks availability and creates once', t =>
   journey(t, '/new', async page => {
     await login(page);

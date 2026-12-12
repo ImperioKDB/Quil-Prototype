@@ -4115,6 +4115,7 @@ dialog p {
   .creative-workspace.canvas-first .single-artboard .frame {animation:none!important;transition:none!important;}
 }
 
+.page-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
 </head>
@@ -4282,6 +4283,16 @@ let renderVersion = 0;
 let canvasResizeObserver;
 
 const pageNames = ["Home","About","Collection"];
+const initialPages = () => pageNames.map(id => ({id,name:id,template:id}));
+function pageInfo(project,id) {
+  return project.pages.find(page => page.id === id);
+}
+function validPages(pages) {
+  return Array.isArray(pages) && pages.length > 0 && pages.every(page =>
+    page && (pageNames.includes(page.id) || /^page-[a-zA-Z0-9-]+$/.test(page.id)) &&
+    typeof page.name === "string" && page.name.trim() && pageNames.includes(page.template)
+  ) && new Set(pages.map(page => page.id)).size === pages.length;
+}
 
 function refreshIcons() {
   if (window.lucide) {
@@ -4458,6 +4469,10 @@ function loadProjects() {
     if (!Array.isArray(rows) || rows.some(p => !p || typeof p.id !== "string" ||
         typeof p.name !== "string" || typeof p.title !== "string") ||
         new Set(rows.map(p => p.id)).size !== rows.length) throw Error("Invalid project collection");
+    for (const project of rows) {
+      if (!Object.hasOwn(project,"pages")) project.pages=initialPages();
+      if (!validPages(project.pages)) throw Error("Invalid pages");
+    }
     state.projects = rows;
     loadedKey = key;
     loadedRecord = raw;
@@ -4537,12 +4552,12 @@ const photo = {
 
 /* Direct manipulation model: optional page overrides, compatible with existing projects. */
 function canvasPageData(project,name) {
-  const i=pageNames.indexOf(name),custom=project.canvasEdits?.[name]||{};
+  const i=pageNames.indexOf(pageInfo(project,name).template),custom=project.canvasEdits?.[name]||{};
   const image=custom.image||{};
   return {
     brand:custom.brand??(project.name.split(" ")[0]+"."),
     nav:custom.nav??"Studio   Work",
-    heading:i===0?project.title:custom.heading??(i===1?"A considered approach.":"Spaces with meaning."),
+    heading:name==="Home"?project.title:custom.heading??(i===0?project.title:i===1?"A considered approach.":"Spaces with meaning."),
     body:custom.body??["Thoughtful design for the way we live.","Materials, people and the spaces between.","A collection of our selected work."][i],
     cta:custom.cta??["Explore our work","Our philosophy","View collection"][i],
     item1:custom.item1??"01 — Residential",item2:custom.item2??"02 — Interiors",
@@ -4552,7 +4567,7 @@ function canvasPageData(project,name) {
   };
 }
 function canvasPatch(project,page,key,value) {
-  if(!pageNames.includes(page))return null;
+  if(!pageInfo(project,page))return null;
   if(key==="heading"&&page==="Home")return {title:value};
   const previous=project.canvasEdits||{};
   return {canvasEdits:{...previous,[page]:{...previous[page],[key]:value}}};
@@ -4623,7 +4638,7 @@ function chooseObject(id,toggle=false,individual=false){
 }
 function objectLayers(p){
  const d=canvasPageData(p,state.selectedPage);
- const ids=["brand","nav","heading","body","cta-shape","cta",...(d.image.deleted?[]:["image"]),...(state.selectedPage==="Collection"?["item1","item2"]:[]),...(objectPage(p).extraShapes||[]).map(x=>x.id),...(objectPage(p).extraAssets||[]).map(x=>x.id)];
+ const ids=["brand","nav","heading","body","cta-shape","cta",...(d.image.deleted?[]:["image"]),...(pageInfo(p,state.selectedPage).template==="Collection"?["item1","item2"]:[]),...(objectPage(p).extraShapes||[]).map(x=>x.id),...(objectPage(p).extraAssets||[]).map(x=>x.id)];
  return ids.map(id=>'<button class="layer layer-indent" data-action="object-layer" data-value="'+escapeHTML(id)+'" aria-pressed="false">'+icon(textKeys.includes(id)||extraAsset(p,id)?.kind==="text"?"type":id==="image"||extraAsset(p,id)?.kind==="image"?"image":"square")+" "+escapeHTML(objectLabel(p,id))+"</button>").join("");
 }
 function refreshObjectLayers(){const el=document.getElementById("object-layers"),p=currentProject();if(el&&p){el.innerHTML=objectLayers(p);refreshIcons();}}
@@ -4816,7 +4831,7 @@ function insertAsset(id,point=null){
  // Keep the catalogue available while adding multiple assets; the canvas never remounts.
  const node=selectedNodes()[0];if(node)node.focus({preventScroll:true});
  updateCanvasZoom();
- toast(a.label+" added to "+state.selectedPage+".");
+ toast(a.label+" added to "+pageInfo(p,state.selectedPage).name+".");
 }
 function filteredAssets(){
  const query=assetQuery.trim().toLowerCase();
@@ -4885,11 +4900,11 @@ function setupAssetDrag(){
 }
 
 function editorArtboard(project) {
-  const name=state.selectedPage,index=pageNames.indexOf(name),d=canvasPageData(project,name);
+  const name=state.selectedPage,page=pageInfo(project,name),index=pageNames.indexOf(page.template),d=canvasPageData(project,name);
   const attr=(key)=>objectAttrs(project,key,"text")+' data-edit-text="'+key+'"';
   return `<div class="artboards single-artboard" id="artboards" style="zoom:${state.zoom/100}">
     <div class="frame active" data-frame="${name}">
-      <div class="frame-name"><span>${name}</span><span>0${index+1}</span></div>
+      <div class="frame-name"><span>${escapeHTML(page.name)}</span><span>${String(project.pages.indexOf(page)+1).padStart(2,"0")}</span></div>
       <article class="frame-document" style="--project-accent:${escapeHTML(project.accent)}">
         <div class="frame-header"><span class="frame-brand"${attr("brand")}>${escapeHTML(d.brand)}</span><span class="frame-nav"${attr("nav")}>${escapeHTML(d.nav)}</span></div>
         <div class="frame-copy"><h3${attr("heading")}>${escapeHTML(d.heading)}</h3><p${attr("body")}>${escapeHTML(d.body)}</p><span class="frame-cta-slot"><span class="frame-cta-shape"${objectAttrs(project,"cta-shape","shape")}></span><span class="frame-cta"${attr("cta")}>${escapeHTML(d.cta)}</span></span></div>
@@ -4923,7 +4938,7 @@ function commitCanvasText(cancel=false) {
   const thumbnail=document.querySelector('.page-thumbnail[data-value="'+page+'"]');
   if(thumbnail) {
     const template=document.createElement("template");
-    template.innerHTML=pageThumbnail(project,page,pageNames.indexOf(page));
+    template.innerHTML=pageThumbnail(project,page,project.pages.indexOf(pageInfo(project,page)));
     thumbnail.querySelector(".thumbnail-preview").replaceWith(template.content.querySelector(".thumbnail-preview"));
   }
   updateCanvasZoom();
@@ -6074,7 +6089,7 @@ function appTop(title) {
 }
 
 function projectCard(project) {
-  const home=canvasPageData(project,"Home");
+  const home=canvasPageData(project,project.pages[0].id);
   return `
     <article class="project-card">
 
@@ -6088,7 +6103,7 @@ function projectCard(project) {
 
           <small>${escapeHTML(project.name)}</small>
 
-          <h3>${escapeHTML(project.title)}</h3>
+          <h3>${escapeHTML(home.heading)}</h3>
           <span class="gallery-preview-cta" style="background:${escapeHTML(project.accent)}" aria-hidden="true"></span>
 
           ${home.image.deleted?"":`<div class="preview-image"><img src="${escapeHTML(home.image.src)}" alt="" loading="lazy" style="object-fit:${home.image.fit};object-position:${home.image.position}"></div>`}
@@ -6106,7 +6121,7 @@ function projectCard(project) {
           <strong>${escapeHTML(project.name)}</strong>
 
           <small>
-            3 pages · ${escapeHTML(project.updated)}
+            ${project.pages.length} ${project.pages.length===1?"page":"pages"} · ${escapeHTML(project.updated)}
           </small>
 
         </button>
@@ -6754,6 +6769,7 @@ function intakeNext() {
     theme: "forma",
     revision: 1,
     updated: "Just created",
+    pages: initialPages(),
     rules: []
   };
 
@@ -6867,14 +6883,15 @@ function bannerMarkup() {
 
 function pageThumbnail(project,name,index) {
   const d=canvasPageData(project,name),heading=d.heading,source=d.image.src;
-  return `<button class="page-thumbnail ${state.selectedPage===name?"selected":""}" data-action="page" data-value="${name}" aria-pressed="${state.selectedPage===name}" aria-label="Page ${index+1}: ${name}">
+  const label=escapeHTML(pageInfo(project,name).name);
+  return `<button class="page-thumbnail ${state.selectedPage===name?"selected":""}" data-action="page" data-value="${name}" aria-pressed="${state.selectedPage===name}" aria-label="Page ${index+1}: ${label}">
     <span class="thumbnail-preview" style="--thumb-accent:${escapeHTML(project.accent)}" aria-hidden="true">
       <span class="thumbnail-brand">${escapeHTML(d.brand)}</span>
       <span class="thumbnail-title">${escapeHTML(heading)}</span>
       <span class="thumbnail-cta"></span>
       ${d.image.deleted?"":`<img src="${escapeHTML(source)}" alt="" loading="lazy" decoding="async" style="object-fit:${d.image.fit};object-position:${d.image.position}">`}
     </span>
-    <span class="thumbnail-label"><span>${index+1}</span> ${name}</span>
+    <span class="thumbnail-label"><span>${index+1}</span> ${label}</span>
   </button>`;
 }
 function workspaceViewMenu() {
@@ -6892,6 +6909,7 @@ function workspaceViewControls() {
   return `<div class="canvas-view-dock"><button class="view-control" data-action="assets-toggle" aria-expanded="${assetPanelOpen}" aria-controls="workspace-assets">${icon("shapes")} Assets</button><button class="view-control focus-control" data-action="canvas-focus" aria-pressed="${state.canvasFocus}" title="Toggle focus mode (Shift+F)">${icon("maximize-2")} <span>${state.canvasFocus?"Exit focus":"Focus"}</span></button></div>`;
 }
 function editorSurface(project) {
+  const pageNames=project.pages.map(page=>page.id);
   if (state.mode==="Design") {
     return `
       <section class="single-canvas-shell" aria-label="Page workspace">
@@ -6916,6 +6934,7 @@ function editorSurface(project) {
         <nav class="page-navigator page-filmstrip" id="canvas-page-strip" aria-label="Canvas page navigation" ${state.editorChrome.pages?"":"hidden"}>
           <div class="page-strip-heading">
             <span id="page-position" class="page-position" aria-live="polite">Page ${pageNames.indexOf(state.selectedPage)+1} of ${pageNames.length}</span>
+            <button class="view-control" data-action="manage-page">Manage page</button>
             <button class="icon-btn dock-close" data-action="workspace-visibility" data-value="pages" aria-label="Hide page thumbnails" title="Hide page thumbnails">${icon("chevron-down")}</button>
           </div>
           <div class="page-strip-content">
@@ -6926,7 +6945,7 @@ function editorSurface(project) {
         </nav>
         ${workspaceStatusBar(project)}
           </div>
-          <button class="island-handle" data-action="edge-island" data-value="bottom" aria-expanded="false" aria-controls="bottom-island-content" aria-label="Show page navigation and editing tools"><span class="island-grip"></span><span id="island-page-label">${escapeHTML(state.selectedPage)} · ${pageNames.indexOf(state.selectedPage)+1}/${pageNames.length}</span>${icon("chevron-up")}</button>
+          <button class="island-handle" data-action="edge-island" data-value="bottom" aria-expanded="false" aria-controls="bottom-island-content" aria-label="Show page navigation and editing tools"><span class="island-grip"></span><span id="island-page-label">${escapeHTML(pageInfo(project,state.selectedPage).name)} · ${pageNames.indexOf(state.selectedPage)+1}/${pageNames.length}</span>${icon("chevron-up")}</button>
         </div>
       </section>
     `;
@@ -6942,14 +6961,14 @@ function workspaceContextContent(project,kind) {
 
         <p>${escapeHTML(project.description)}</p>
 
-        ${pageNames.map((name,i)=>`
+        ${project.pages.map(({id,name},i)=>`
           <div class="blueprint-row">
             <span class="label muted">0${i+1}</span>
             ${icon("file")}
-            <strong>${name}</strong>
+            <strong>${escapeHTML(name)}</strong>
             <button class="btn btn-ghost btn-small"
               style="margin-left:auto"
-              data-action="page" data-value="${name}">
+              data-action="page" data-value="${id}">
               Open ${icon("arrow-up-right")}
             </button>
           </div>
@@ -7156,17 +7175,18 @@ function workspace(project) {
             <button class="icon-btn dock-close" data-action="toggle-editor-panel" data-value="left" aria-label="Hide pages and layers" title="Hide pages and layers">${icon("x")}</button>
           </div>
 
-          ${pageNames.map(name=>`
+          ${project.pages.map(({id:name,name:label})=>`
             <button class="layer
               ${state.selectedPage===name?"selected":""}"
               data-action="page"
               data-value="${name}" aria-pressed="${state.selectedPage===name}">
-              ${icon("file")} ${name}
+              ${icon("file")} ${escapeHTML(label)}
             </button>
           `).join("")}
 
           <div class="panel-divider"></div>
 
+          <button class="layer" data-action="manage-page">${icon("files")} Manage page</button>
           <div class="panel-heading">Layers</div>
 
           <div id="object-layers">${objectLayers(project)}</div>
@@ -7654,15 +7674,76 @@ function setupCanvasFit() {
   document.fonts?.ready.then(()=>{if(document.getElementById("editor-canvas")===canvas)fitCanvasPage();});
 }
 
+function managePage() {
+  const project=currentProject();
+  if(!project||!ensureSession())return;
+  const page=pageInfo(project,state.selectedPage);
+  const index=project.pages.indexOf(page);
+  const control=(operation,label,disabled=false) =>
+    `<button class="btn btn-secondary btn-small" data-action="change-page" data-value="${operation}" ${disabled?"disabled":""}>${label}</button>`;
+  openModal(`<h2>Manage page</h2>
+    <p>Page ${index+1} of ${project.pages.length}</p>
+    <label class="field-label" for="page-name">Page name</label>
+    <input class="field" id="page-name" maxlength="70" value="${escapeHTML(page.name)}" autofocus>
+    <p class="error-text" id="page-name-error" role="alert" hidden></p>
+    <div class="page-actions">${control("rename","Save name")}${control("earlier","Move earlier",index===0)}${control("later","Move later",index===project.pages.length-1)}</div>
+    <div class="page-actions">${control("add","Add page")}${control("duplicate","Duplicate page")}${control("delete","Delete page",project.pages.length===1)}</div>
+    <div class="dialog-actions"><button class="btn btn-primary" data-action="close-modal">Done</button></div>`);
+}
+
+function changePage(operation) {
+  const project=currentProject();
+  if(!project||!modal.open||!ensureSession())return;
+  const pages=[...project.pages], page=pageInfo(project,state.selectedPage);
+  const index=pages.indexOf(page);
+  const changes={pages};
+  if(operation==="rename"){
+    const name=document.getElementById("page-name").value.trim();
+    if(!name){showError("page-name-error","Enter a page name.");return;}
+    if(name===page.name){modal.close();return;}
+    pages[index]={...page,name};
+  } else if(operation==="earlier"||operation==="later"){
+    const target=index+(operation==="earlier"?-1:1);
+    if(target<0||target>=pages.length)return;
+    [pages[index],pages[target]]=[pages[target],page];
+  } else if(operation==="duplicate"||operation==="add"){
+    const duplicate=operation==="duplicate";
+    const id="page-"+crypto.randomUUID();
+    const name=duplicate?page.name+" copy":"Untitled page";
+    pages.splice(index+1,0,{id,name,template:duplicate?page.template:"About"});
+    const edits=duplicate?structuredClone(project.canvasEdits?.[page.id]||{}):{};
+    edits.heading=duplicate?canvasPageData(project,page.id).heading:name;
+    changes.canvasEdits={...project.canvasEdits,[id]:edits};
+    state.selectedPage=id;
+  } else if(operation==="delete"||operation==="confirm-delete"){
+    if(pages.length===1)return;
+    if(operation==="delete"){
+      openModal(`<h2>Delete ${escapeHTML(page.name)}?</h2><p>You can restore this page with Undo.</p>
+        <div class="dialog-actions"><button class="btn btn-secondary" data-action="close-modal" autofocus>Cancel</button>
+        <button class="btn btn-danger" data-action="change-page" data-value="confirm-delete">Delete page</button></div>`);
+      return;
+    }
+    pages.splice(index,1);
+    changes.canvasEdits={...project.canvasEdits};
+    delete changes.canvasEdits[page.id];
+    state.selectedPage=pages[Math.min(index,pages.length-1)].id;
+  } else return;
+  modal.close();
+  mutateProject(changes);
+  document.getElementById("editor-canvas")?.focus({preventScroll:true});
+}
+
 function navigateAdjacentPage(delta) {
   if(delta!==1&&delta!==-1)return;
+  const pageNames=currentProject()?.pages.map(page=>page.id)||[];
   const next=pageNames[pageNames.indexOf(state.selectedPage)+delta];
   if(next)navigateCanvasPage(next);
 }
 function navigateCanvasPage(name) {
-  if(!pageNames.includes(name)||!ensureSession())return;
+  if(!ensureSession())return;
   const project=currentProject();
-  if(!project)return;
+  if(!project||!pageInfo(project,name))return;
+  const pageNames=project.pages.map(page=>page.id);
   if(state.mode==="Design"&&name===state.selectedPage)return;
   commitCanvasText();if(objectGesture)endObjectGesture({pointerId:objectGesture.id},true);if(assetDrag)finishAssetDrag({pointerId:assetDrag.pointerId},true);clearObjectSelection(true);
   state.selectedPage=name;
@@ -7674,7 +7755,7 @@ function navigateCanvasPage(name) {
   if(canvas){canvas.scrollTop=0;canvas.scrollLeft=0}
   const index=pageNames.indexOf(name);
   const label=document.getElementById("island-page-label");
-  if(label)label.textContent=name+" · "+(index+1)+"/"+pageNames.length;
+  if(label)label.textContent=pageInfo(project,name).name+" · "+(index+1)+"/"+pageNames.length;
   const position=document.getElementById("page-position");
   if(position)position.textContent="Page "+(index+1)+" of "+pageNames.length;
   const thumbnails=document.querySelectorAll(".page-thumbnails [data-action='page']");
@@ -8125,7 +8206,7 @@ function render() {
       assetPanelOpen=false;assetQuery="";assetFilter="All";
       state.mode="Design";
       state.workspaceContext=null;
-      state.selectedPage="Home";
+      state.selectedPage=project.pages[0].id;
       state.zoom=100;
       state.canvasFit=true;
       state.canvasFitMode="width";
@@ -8141,10 +8222,16 @@ function render() {
 
     const oldCanvas=document.getElementById("editor-canvas");
     const sameCanvas=oldCanvas&&oldCanvas.dataset.projectId===project.id;
+    if(!pageInfo(project,state.selectedPage))state.selectedPage=project.pages[0].id;
+    const oldHeadline=document.getElementById("headline-input");
+    const headlineDraft=sameCanvas&&oldHeadline?.value!==oldHeadline?.defaultValue?oldHeadline.value:null;
+    const panelWidths=sameCanvas?document.getElementById("editor-body").style.cssText:"";
     const previousScroll=sameCanvas?{top:oldCanvas.scrollTop,left:oldCanvas.scrollLeft}:null;
     const openChrome=sameCanvas?Array.from(document.querySelectorAll(".edge-island.is-open")).map(node=>node.id):[];
     const viewWasOpen=!!sameCanvas&&!!document.querySelector(".workspace-view-menu[open]");
     app.innerHTML=workspace(project);
+    if(headlineDraft!==null)document.getElementById("headline-input").value=headlineDraft;
+    if(panelWidths)document.getElementById("editor-body").style.cssText=panelWidths;
     const newCanvas=document.getElementById("editor-canvas");
     if(newCanvas){newCanvas.dataset.projectId=project.id;if(previousScroll){newCanvas.scrollTop=previousScroll.top;newCanvas.scrollLeft=previousScroll.left;}}
 
@@ -8492,6 +8579,10 @@ document.addEventListener("click",event=>{
       if(["All","Shapes","Text","Images"].includes(value)){assetFilter=value;refreshAssetCards();}break;
     case "asset-add":
       if(Date.now()>=assetClickBlockedUntil)insertAsset(value);break;
+    case "manage-page":
+      managePage();break;
+    case "change-page":
+      changePage(value);break;
     case "object-layer":
       chooseObject(value,event.shiftKey||multiObjects,true);break;
     case "object-edit-text":
