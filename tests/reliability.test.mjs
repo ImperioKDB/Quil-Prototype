@@ -264,6 +264,8 @@ test('A11 text and shape formatting, numeric geometry and layer operations',t=>j
   const record=(await projects(page))[0].canvasEdits.Home.objects;
   assert.deepEqual([record.heading.fontSize,record.heading.spacing,record.heading.angle,record.heading.color,record.heading.opacity],[28,2,15,'#663399',.1]);
   assert.equal(record.body,undefined);
+  assert.deepEqual(await title.evaluate(n=>[n.style.fontFamily,n.style.fontWeight,n.style.fontStyle,n.style.textDecoration,n.style.textAlign,n.style.letterSpacing]),['monospace','700','italic','underline','right','2px']);
+  assert.match(await title.evaluate(n=>n.style.filter),/drop-shadow/);
   near((await title.boundingBox()).width,220);near((await title.boundingBox()).height,52);
   await command('duplicate');
   const copy=page.locator('#editor-canvas [data-object-id^="asset-"]').first();
@@ -285,6 +287,11 @@ test('A11 text and shape formatting, numeric geometry and layer operations',t=>j
   assert.ok((await projects(page))[0].canvasEdits.Home.objects['cta-shape'].layer<0);
   assert.equal((await projects(page))[0].canvasEdits.Home.objects.body,undefined);
   assert.ok(await body.isVisible());
+  for(let change=0;change<3;change++)await canvas.press('Control+z');
+  assert.notEqual(await shape.evaluate(n=>n.style.borderRadius),'10px');
+  assert.equal(await shape.evaluate(n=>n.style.borderWidth),'3px');
+  await canvas.press('Control+Shift+z');
+  assert.equal(await shape.evaluate(n=>n.style.borderRadius),'10px');
 }));
 
 test('A09b overlapping layers pick the front object and grouped deletion cleans saved references',t=>journey(t,'/p/forma',async page=>{
@@ -424,6 +431,8 @@ test('A09 pointer transforms all eight handles on one and two objects with atomi
     assert.equal((await projects(page))[0].revision,before+1);
     await canvas.press('Shift+ArrowDown');
     near((await title.boundingBox()).y,original.y+34);
+    await canvas.press('ArrowRight');
+    near((await title.boundingBox()).x,original.x+38);
   }));
 
 test('A07 point zoom anchors scrollable content and snapping follows board coordinates at different zooms',t=>journey(t,'/p/forma',async page=>{
@@ -633,7 +642,12 @@ test('A14 unreadable storage stays intact across retry, navigation and reload', 
     assert.match(await page.locator('#name-availability').innerText(), /Cannot confirm/);
     await page.reload();
     assert.equal(await page.evaluate(k => sessionStorage.getItem(k), key), 'unfinished json');
+    const damaged=JSON.stringify([{id:'forma',name:'Earlier work',title:'Working title',canvasEdits:{Home:{extraAssets:[null]}}}]);
+    await page.evaluate(([k,data])=>sessionStorage.setItem(k,data),[key,damaged]);
     await page.goto(site.url+'/#/projects');
+    await page.reload();
+    await action(page,'retry-projects').waitFor();
+    assert.equal(await page.evaluate(k=>sessionStorage.getItem(k),key),damaged);
     await page.evaluate(k=>sessionStorage.setItem(k,'[]'),key);
     await action(page,'retry-projects').click();
     await page.waitForFunction(()=>!document.querySelector('[data-action="retry-projects"]')&&document.querySelector('#directory-project-count')?.textContent==='0');

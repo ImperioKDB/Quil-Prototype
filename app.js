@@ -261,13 +261,26 @@ let pendingLocal = false;
 let changedStorage = false;
 const recoveryByAccount = new Map();
 
+function recordValue(value){
+  return value!==null&&typeof value==="object"&&!Array.isArray(value);
+}
+function validPageEdits(edits){
+  if(!recordValue(edits))return false;
+  const hasId=item=>recordValue(item)&&typeof item.id==="string"&&item.id.length>0;
+  const list=(value,valid)=>value==null||(Array.isArray(value)&&value.every(valid));
+  return list(edits.extraAssets,hasId)&&list(edits.extraShapes,hasId)&&
+    list(edits.groups,group=>Array.isArray(group)&&group.every(id=>typeof id==="string"))&&
+    (edits.objects==null||(recordValue(edits.objects)&&Object.values(edits.objects).every(recordValue)));
+}
 function decodeProjects(raw){
   const rows=raw===null?defaultProjects():JSON.parse(raw);
   if(!Array.isArray(rows)||rows.some(p=>!p||typeof p.id!=="string"||typeof p.name!=="string"||typeof p.title!=="string")||
      new Set(rows.map(p=>p.id)).size!==rows.length)throw Error("Invalid project collection");
   for(const p of rows){
     if(!Object.hasOwn(p,"pages"))p.pages=initialPages();
-    if(!validPages(p.pages)||(p.rules!=null&&!Array.isArray(p.rules)))throw Error("Invalid project data");
+    if(!validPages(p.pages)||(p.rules!=null&&(!Array.isArray(p.rules)||!p.rules.every(recordValue))))throw Error("Invalid project data");
+    if(p.canvasEdits!=null&&(!recordValue(p.canvasEdits)||!Object.values(p.canvasEdits).every(validPageEdits)))throw Error("Invalid canvas data");
+    if(p.revision==null)p.revision=0;
   }
   return rows;
 }

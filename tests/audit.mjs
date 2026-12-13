@@ -16,6 +16,7 @@ try{
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
   const scan=async name=>{
     await page.evaluate(()=>document.fonts.ready);
+    await page.locator('#toast').waitFor({state:'hidden'});
     await page.screenshot({path:dir+'/'+width+'-'+name+'.png'});
     const inspect=width===320||width===1440;
     if(inspect&&!await page.evaluate(()=>Boolean(window.axe)))await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
