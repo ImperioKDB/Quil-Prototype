@@ -248,3 +248,90 @@ Direct selection and individual group-member access follow [CorelDRAW selection]
 Against editor commit `1cd7fa4`, the expanded Chromium suite passed 19 journeys. The coordinate distribution check now passes. Firefox passed 18 of 19 before the paste correction and then passed the focused A08 regression. The clipboard fixture populates the browser-created paste event directly. The editor accepts plain text and restores an insertion range inside the active text object if a browser loses the caret. Browser titles now identify the current route. H/V tool shortcuts apply when the canvas has focus.
 
 The narrow Blueprint screenshot exposed compressed progress circles. They now have an explicit width. Step changes scroll to the progress header. Mobile notifications clear the edge handle. The Chromium input audit exercised a 200% zoomed settings page with increased text spacing, visited session and appearance controls by Tab, and confirmed visible focus and a working skip link. A native touch-cancel event restored a live 28 × 32 px drag to its original bounds and left stored data unchanged. See `artifacts/review/keyboard-touch.json` and `settings-200-percent.png`. The clean checkout and performance reruns will provide the qualification record.
+
+## Frontend review record
+
+This record covers the standalone prototype for desktop and touch creators. The protected workflows are synthetic sign-in, private project access, editable briefs, direct canvas manipulation and recovery of local work. The comparison baseline is `db9cd58`. The editor and input qualification revisions are `1cd7fa4` and `450b940`. Revision `9bf8405` preserves spaces when the homepage heading unwraps on mobile. The final application revision is `bac2a34`. A valid JSON collection containing a damaged image entry previously stopped the gallery from rendering its recovery controls. The loader now validates nested canvas records before rendering. The A14 browser journey reproduced the failure, then passed with the stored record intact and Retry visible.
+
+### Running and reproducing the review
+
+Run `npm ci` on Node 22, then `npm run preview`. Open `http://127.0.0.1:4173/`. Use a fictional address such as `review@example.test` and demo code `123456`. The app serves static HTML, CSS, JavaScript and local media. All npm packages are development dependencies. The built-in flows require only the preview origin.
+
+Install the pinned browser builds with `npx playwright install chromium firefox webkit`. Run `npm run check`, `npm test`, `npm run audit`, `npm run perf` and `node tests/capture.mjs --live --label=review`. Chromium is the default. In PowerShell, set `$env:QUIL_BROWSER='firefox'` or `'webkit'` for the journey suite. Start a fresh shell for the Chromium-specific accessibility and performance audits. Firefox required approved execution outside this machine's Windows process sandbox. The test server binds to loopback on an ephemeral port. Output screenshots, JSON, traces and logs are ignored local artifacts. Open a failure trace with `npx playwright show-trace <trace.zip>`.
+
+### Acceptance evidence
+
+The A01–A15 journey names are searchable in `tests/reliability.test.mjs`. Unless a row specifies otherwise, desktop journeys use a 1280 × 720 viewport. A07 uses 1024 × 600 and A15 uses 390 × 844 with native browser touch input. The six-width visual set covers 320 × 640, 360 × 780, 390 × 844, 768 × 1024, 1024 × 600 and 1440 × 900. Screenshot paths below are relative to `artifacts/`.
+
+| ID | Status | Observed result and evidence |
+|---|---|---|
+| A01 | PASS | Compared `baseline-connected-network/{1440,390}-home.png` with the corresponding `review-network/` images. Portrait, logo, CTA, pale-blue panel and compact wave footer retained. Portrait decoded at all six widths. Header/footer anchors, keyboard entry and Back passed. A01 checks mobile word spacing. |
+| A02 | PASS | Guarded deep link showed the email form. A DOM observer detected no intervening canvas. Incorrect and expired codes, resend, sign-up, sign-in, reload, logout, automatic expiry during typing and two-account isolation passed. The suite observes outbound origins. |
+| A03 | PASS | A03, A04 and A14 exercised creation, open, rename, normalized duplicate rejection, both views, sort, search, no results, last deletion, empty state, failed write and cancellation. Directory retry recovered after the storage fixture became readable. |
+| A04 | PASS | One question at a time. Name alternatives and availability cover available, taken and unreadable inventory. Search, empty starters, edited prompt, Back, keyboard Continue, reload and final duplicate recheck passed. See `review/320-{intake,brief,audience,blueprint-intake}.png`. |
+| A05 | PASS | Migrated a legacy About edit, duplicated with a fresh ID, renamed, reordered, added, deleted, undid, redid and reopened. The page thumbnail and PageDown selected the right artboard. One editable document remained mounted and the last page was protected. |
+| A06 | PASS | View and canvas bounds stayed fixed through seven visibility toggles. View also retained its bounds through page change and selection changes. Focus restored panel visibility and inspector draft. Hover, Tab/Enter, wheel and touch recovered the edge controls. Blueprint, Review and Rules kept the same canvas node. |
+| A07 | PASS | Wheel scrolling, hand pan, width/full fit, 60–150% manual zoom, empty-space double gesture and point anchoring within scroll limits passed. Double-tapping editable text left zoom unchanged. Grid and drop checks measured board coordinates. |
+| A08 | PASS | Label and exposed CTA fill selected independently at three zooms. Changing stack order changed the object picked at the same coordinate. Layers selected the obscured object. Double gesture, caret, plain-text paste, Enter, blur and Escape passed. |
+| A09 | PASS | Tested eight handles for a single and a multiple selection, proportional scaling, 1 px and 10 px keyboard nudges, numeric geometry, angle, grid, align, distribute, order and reversible layer operations. The tests measure transformed bounds within 2 CSS px. Escape and real touch cancellation preserved the stored record. |
+| A10 | PASS | Shift add/remove, marquee, select-all, touch Multi, grouping, individual member access, grouped movement and proportional resizing passed. After deleting a member and reopening, the obsolete group was gone. |
+| A11 | PASS | Independent headline formatting included font, size, colour, weight, italic, underline, alignment, letter spacing, opacity and shadow. Shape fill, stroke thickness/colour and radius reached rendered styles. Undo restored the previous radius while preserving the stroke. Redo reapplied the radius. The neighboring body had no object override. |
+| A12 | PASS | Searched and filtered the catalogue. Keyboard, touch and drag created independent instances. Drop coordinates matched the target at normal and full-fit zoom. HTTP input and an unavailable HTTPS fixture yielded recoverable errors. Image replace, fit, focal point, alt text, delete and undo passed. |
+| A13 | PASS | Compared before/after swatches, rejected and restored a sample, refused unsupported page scope, approved a global rule and reopened it. Active page and canvas survived review. Undo and redo restored decision state. |
+| A14 | PASS | Simulated offline, failed, pending and conflict states were distinguishable from local saves. Retry and re-verification preserved work. Corrupt storage survived reload untouched. The stale-write test retained the other writer's original and saved a separately identified recovery copy. |
+| A15 | PASS | Touch and keyboard changed preferences, reopened them, cancelled sign-out with focus restored and completed sign-out. Re-verification restored an expired session's pending edit to the same account. |
+| A16 | PASS | Six widths × sixteen states in `review/` covered the public pages, authentication, gallery, four intake steps, settings and editor overlays. Zero document overflow. Compared full-size narrow and short-desktop shots for panel placement, readable controls and canvas visibility. The artboard and long controls have their own scrolling regions. |
+| A17 | PASS | The audit ran axe at 320 and 1440 across sixteen states each. Its only findings were target-size flags on canvas objects. The audit keeps the findings and checks the equivalent layer buttons by selection and measured size. See `review/audit.json`, `review/keyboard-touch.json`, `review/settings-200-percent.png` and the manual assessment below. |
+| A18 | PASS | The native, mobile and slow-network profiles met the lab LCP and CLS targets both cold and warm. The slowest final cold measurement was 1.348 s. Baseline, payload and cache evidence are below. Field p75 is unavailable. |
+| A19 | PASS | Clean, single-branch local clones installed the lockfile with `npm ci --offline --ignore-scripts --no-audit --no-fund` and ran the syntax and browser checks. All 19 distinct journeys passed on Chromium, Firefox and WebKit from a clean checkout at `bac2a34`. Chromium and Firefox each completed one full run. WebKit recorded 18 passing journeys before the process handle was lost. The remaining A14 storage journey passed on a separate run from the same checkout. Each journey checks uncaught page errors and unexpected outbound origins. |
+| A20 | PASS | This record provides the acceptance matrix, commands, browser and viewport coverage, screenshot locations, observed limitations and rollback procedure. The technical handoff is ready for owner visual review. |
+
+### Browser and performance record
+
+Windows, Node 22.20.0, Playwright 1.65.2, axe-core 4.14.1. The pinned engines are Chromium 159.0.8154.6, Firefox 159.0 and WebKit 27.2. Clean checkout logs are `artifacts/chromium-bac2a34.log`, `artifacts/firefox-bac2a34.log`, `artifacts/webkit-bac2a34.log` and `artifacts/webkit-bac2a34-storage.log`. The WebKit pass names across both logs match the complete Chromium list. Browser tests use real engine input, synthetic accounts and a fresh context per journey. Mocked external image failure is confined to A12. The separate live capture used actual local assets without request interception.
+
+Final homepage lab at `bac2a34`, 390 × 844, device pixel ratio 1. Each profile used a new context with one cold visit followed by one warm visit. Measurements include the portrait, script, fonts, sprite and document. The preview negotiates gzip for text resources and validates cached responses with ETags. Cold transfer was 230,011 bytes across nine requests. Warm transfer was 2,700 bytes. The complete per-run measurements are in `artifacts/review/performance.json`.
+
+| Profile | CPU | Simulated downlink and latency | Cold LCP | Warm LCP | Cold / warm CLS |
+|---|---|---|---:|---:|---:|
+| Native loopback | Native | Unthrottled | 128 ms | 56 ms | 0 / 0 |
+| Mobile | 4× slowdown | 4 Mbps, 80 ms | 1,176 ms | 376 ms | 0 / 0 |
+| Slow mobile | 4× slowdown | 1.6 Mbps, 150 ms | 1,348 ms | 588 ms | 0 / 0 |
+
+The six-width live captures used the same native browser and homepage measurement for baseline and final. LCP ranged from 1,496–2,588 ms with external assets on the original build, 352–752 ms at `9bf8405`, and 400–924 ms at `bac2a34` with the locally packaged originals. The original HTML was 338,100 decoded bytes. The final HTML was 158,494 decoded bytes with the application script transferred separately. The final live run had zero failed requests and zero page errors. See `artifacts/{baseline-connected-network,review-network,release-network}/report.json`. Lab results describe individual runs. Field INP, LCP and CLS at p75 are N/A because this prototype has no field telemetry.
+
+The pre-change screenshots covered the homepage, footer and canvas. For additional route comparisons, `node tests/capture.mjs --handoff` replays the original inline document directly from the immutable `db9cd58:index.html` blob on loopback. This retrospective capture adds sign-in, verification, gallery, intake and settings at all six widths. External images use local fixtures for that run. The original gallery lost icon affordances with external scripts unavailable. The final gallery shows the icons and project artwork from local assets. See `artifacts/handoff-routes-fixture/` and `artifacts/release-network/`. Reproduce the latter with `node tests/capture.mjs --live --label=release`.
+
+### Accessibility and PES assessment
+
+Reviewed landmarks, heading order, labels/accessible names, image alternatives, active and expanded states, control contrast, focus outlines, errors and status announcements. Keyboard checks cover skip navigation, history, dialog cancellation/return, page navigation, selection, object controls and session recovery. Pointer checks include overlapping targets, drag cancellation, keyboard and numeric alternatives to dragging, and large selection controls in Layers. Compared narrow reflow and horizontal overflow, increased text spacing and 200% zoom. Checked reduced-motion CSS and the device/explicit preference. The prototype contains no time-based media, audio, flashing sequences or essential motion. The demo OTP can be pasted or resent.
+
+The target-size findings are present in the raw report. Each flagged object has a Layers button with the same selection function. The measured buttons exceeded 24 × 24 CSS px at every audited width. The test fails if a finding lacks a matching measured equivalent, if an unrelated axe rule fails, or if the document overflows. This assesses the equivalent-control provision of [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html). The evidence is a prototype assessment. Physical-device, assistive-technology user studies and formal conformance certification are outside this review.
+
+| PES checklist item | Status | Evidence |
+|---|---|---|
+| Scope, audience, constraints and protected workflows | PASS | Scope at the start of this review record and A01–A20. |
+| Baseline and core regressions | PASS | Six-width before/after snapshots and clean browser logs. |
+| Critical defect, data integrity and authorization review | PASS | A02–A05 and A14 include account isolation, malformed storage, race recovery, failed writes and migration. No open critical defect in the verified flows. |
+| Brand, typography, hierarchy, spacing and icons | PASS | Compared the accepted hero and footer and inspected the gallery, page strip, artwork and editor overlays. Mobile heading spacing and step indicators were corrected after inspection. |
+| Control states and feedback | PASS | Focus, hover, selected handles/layers, disabled last-page deletion, submission errors, save indicators and verification pending states in A02–A15. |
+| Loading, empty, success, error, offline and recovery | PASS | A02–A04 and A14 exercise actual recovery routes and assert saved data. |
+| Motion | PASS | Direct object movement responds during the gesture. Cancellation restores the original geometry. Reduced-motion preference disables the island transition. |
+| Keyboard, touch, history and focus restoration | PASS | A01, A05–A10, A15 and input audit. |
+| Applicable WCAG manual assessment and axe | PASS | Assessment above, including equivalent controls. |
+| Visible focus, names and contrast | PASS | Axe checks in 32 route/viewport combinations, keyboard focus assertions and screenshot inspection. |
+| Mobile, tablet and desktop | PASS | A16 covered six viewport sizes with 96 screenshots. |
+| Zoom, text scaling and device constraints | PASS | 200% zoom with increased text spacing, 320 px reflow, short desktop and native touch emulation. |
+| Field Web Vitals | N/A | No field data or production traffic in scope. |
+| Constrained network, CPU and payload | PASS | A18 comparison above. The runtime uses no package dependencies. |
+| Syntax, tests and build | PASS | `npm run check` parses every JS entry and test script. The application runs directly from static source. Bundling, TypeScript and project-configured lint gates are N/A. |
+| Manual visual and interaction review | PASS | Reviewed full-size desktop/mobile images and contact sheets, then repeated captures after refinements. Subjective owner approval is pending. |
+| Rollback and release authority | PASS | Procedure below. Release or deployment requires a separate owner decision. |
+
+No PES exceptions were requested. The pass statuses apply to the recorded standalone prototype scope.
+
+### Migration, recovery and rollback
+
+Project collections live under account-scoped `quil-demo-projects:<email>` keys in tab session storage. A legacy collection is migrated on read and written only after a successful edit. Existing per-page overrides retain their keys. Browser storage rejection leaves pending changes in memory. Keep that tab open until retry succeeds or a recovery copy is saved. Closing the tab can discard session data. A user-supplied image still depends on its external host.
+
+For comparison or rollback, retain the original session-storage record before opening an older build. Older builds recognize only the three built-in pages. Use a separate tab with synthetic data to review the preserved parent. Roll back the relevant commits in reverse order on the handoff branch, with the script, media and entry point kept together at their matching revision. The owner retains merge, deployment and visual approval.
