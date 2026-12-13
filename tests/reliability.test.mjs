@@ -12,16 +12,29 @@ async function journey(t, path, run, options={}) {
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
   const errors = [];
+  const externalRequests = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('request',request=>{
+    const url=new URL(request.url());
+    if(url.protocol.startsWith('http')&&url.origin!==site.url)externalRequests.push(url.hostname);
+  });
   await context.tracing.start({ screenshots: true, snapshots: true });
   try {
     await offlineAssets(page, site.url);
+    await page.addInitScript(()=>{
+      window.canvasBeforeSignIn=false;
+      const observer=new MutationObserver(records=>{
+        if(records.some(record=>Array.from(record.addedNodes).some(node=>node.nodeType===1&&(node.id==='editor-canvas'||node.querySelector('#editor-canvas')))))window.canvasBeforeSignIn=true;
+      });
+      observer.observe(document,{childList:true,subtree:true});
+    });
     await page.goto(site.url + '/#' + path);
     await run(page);
     assert.deepEqual(errors, []);
+    assert.deepEqual([...new Set(externalRequests)],t.name.startsWith('A12 ')?['unavailable.example.test']:[]);
   } catch (error) {
     await mkdir('artifacts/traces', { recursive: true });
-    await context.tracing.stop({ path: 'artifacts/traces/' + t.name.split(' ')[0] + '.zip' });
+    await context.tracing.stop({ path: 'artifacts/traces/' + (process.env.QUIL_BROWSER||'chromium') + '-' + t.name.split(' ')[0] + '.zip' });
     throw error;
   } finally { await context.close(); }
 }
@@ -114,6 +127,9 @@ test('A15 touch and keyboard settings, canvas double tap, additive selection and
   assert.equal(await board.evaluate(n=>n.style.zoom),initial);
   await title.press('Escape');await page.touchscreen.tap(8,100);await page.touchscreen.tap(8,100);
   assert.ok(Number(await board.evaluate(n=>n.style.zoom))>Number(initial));
+  await top.tap();await page.locator('#top-island [data-action="assets-toggle"]').tap();
+  await page.locator('#asset-grid [data-value="architecture"]').tap();
+  assert.equal(await page.locator('#editor-canvas .asset-image').count(),1);
   await page.goto(site.url+'/#/settings');await leave.tap();await action(page,'confirm-sign-out').tap();
   await page.locator('#email').waitFor();
 },{viewport:{width:390,height:844},hasTouch:true}));
@@ -139,8 +155,10 @@ test('A08 precise picking, caret, paste, zoom, hand pan and keyboard navigation'
   assert.equal((await projects(page))[0].canvasEdits.Home.cta,'Read the catalogue');
   await label.dblclick();await label.press('End');
   await label.evaluate(n=>{
-    const data=new DataTransfer();data.setData('text/html','<b> today</b>');data.setData('text/plain',' today');
-    n.dispatchEvent(new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:data}));
+    const paste=new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:new DataTransfer()});
+    paste.clipboardData.setData('text/html','<b> today</b>');
+    paste.clipboardData.setData('text/plain',' today');
+    n.dispatchEvent(paste);
   });
   assert.equal(await label.innerText(),'Read the catalogue today');assert.equal(await label.locator('b').count(),0);
   await label.press('Enter');
@@ -291,6 +309,8 @@ test('A13 compare, reject, approve and undo a scoped sample while keeping the ca
   const click=name=>review.locator('[data-action="'+name+'"]').click();
   await click('generate-proposal');assert.equal(await review.locator('.color-chip').count(),2);
   await click('reject-proposal');assert.match(await review.innerText(),/No pending/);
+  await canvas.press('Control+z');assert.equal((await projects(page))[0].proposal.value,'#465C99');
+  await canvas.press('Control+Shift+z');assert.equal((await projects(page))[0].proposal,null);
   await click('generate-proposal');await page.locator('#editor-scope').selectOption('page');
   await click('approve-proposal');assert.match(await page.locator('#toast').innerText(),/Only global/);
   await page.locator('#editor-scope').selectOption('global');
@@ -340,6 +360,7 @@ test('A06 overlays preserve the View anchor, artboard, inspector draft and focus
     await view.click();
     await page.locator('#headline-input').fill('Unapplied headline');
     await canvas.press('PageDown');
+    assert.deepEqual(await view.boundingBox(),anchor);
     assert.equal(await page.locator('#headline-input').inputValue(),'Unapplied headline');
     await canvas.press('Shift+F');
     assert.equal(await view.isVisible(),false);
@@ -363,6 +384,9 @@ test('A06 overlays preserve the View anchor, artboard, inspector draft and focus
     assert.equal(await bottom.getAttribute('aria-expanded'),'true');
     await page.keyboard.press('Escape');
     assert.equal(await bottom.getAttribute('aria-expanded'),'false');
+    await bottom.hover();await page.keyboard.press('Escape');
+    await page.mouse.wheel(0,80);
+    await page.waitForFunction(()=>document.querySelector('#bottom-island .island-handle').getAttribute('aria-expanded')==='true');
   }));
 
 test('A09 pointer transforms all eight handles on one and two objects with atomic undo', t =>
@@ -395,6 +419,8 @@ test('A09 pointer transforms all eight handles on one and two objects with atomi
     await drag(page,center(original),37,24);
     near((await title.boundingBox()).x,original.x+37);
     assert.equal((await projects(page))[0].revision,before+1);
+    await canvas.press('Shift+ArrowDown');
+    near((await title.boundingBox()).y,original.y+34);
   }));
 
 test('A07 point zoom anchors scrollable content and snapping follows board coordinates at different zooms',t=>journey(t,'/p/forma',async page=>{
@@ -463,7 +489,9 @@ test('A05 page identity, migration, edits, order, history and last-page guard', 
     await canvas.press('Control+Shift+z');
     await page.reload();
     await canvas.waitFor();
-    await page.locator('#workspace-pages [data-action="page"][data-value="'+copy+'"]').click();
+    await island(page,'bottom');
+    await page.locator('.page-thumbnail[data-value="'+copy+'"]').click();
+    await page.keyboard.press('Escape');
     assert.equal(await heading.innerText(),'Retained page');
     assert.equal(await canvas.locator('.frame-name span').first().innerText(),'Interview notes');
     assert.equal(await canvas.locator('.frame-document').count(),1);
@@ -535,6 +563,7 @@ test('A02 protected entry, invalid and expired OTP, resend, restore, logout and 
   journey(t, '/p/forma', async page => {
     await page.locator('#email').waitFor();
     assert.equal(await page.locator('#editor-canvas').count(), 0);
+    assert.equal(await page.evaluate(()=>window.canvasBeforeSignIn),false);
     await page.locator('#email').fill('review@example.test');
     await page.locator('#email').press('Enter');
     await verifyCode(page, '000001');
@@ -601,4 +630,8 @@ test('A14 unreadable storage stays intact across retry, navigation and reload', 
     assert.match(await page.locator('#name-availability').innerText(), /Cannot confirm/);
     await page.reload();
     assert.equal(await page.evaluate(k => sessionStorage.getItem(k), key), 'unfinished json');
+    await page.goto(site.url+'/#/projects');
+    await page.evaluate(k=>sessionStorage.setItem(k,'[]'),key);
+    await action(page,'retry-projects').click();
+    await page.waitForFunction(()=>!document.querySelector('[data-action="retry-projects"]')&&document.querySelector('#directory-project-count')?.textContent==='0');
   }));

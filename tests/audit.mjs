@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
 import { action, launch, preview, verifyCode } from './browser.mjs';
 
 const require=createRequire(import.meta.url);
@@ -20,7 +21,9 @@ try{
     if(inspect&&!await page.evaluate(()=>Boolean(window.axe)))await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
     const sample=await page.evaluate(async inspect=>{
       const violations=inspect?(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations:[];
-      return {overflow:document.documentElement.scrollWidth-innerWidth,violations:violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))};
+      return {overflow:document.documentElement.scrollWidth-innerWidth,violations:violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({
+        target:n.target,objectId:document.querySelector(n.target[0])?.closest('#editor-canvas [data-object-id]')?.dataset.objectId,summary:n.failureSummary
+      }))}))};
     },inspect);
     results.push({width,height,name,...sample});
   };
@@ -77,4 +80,16 @@ try{
   await writeFile(dir+'/audit.json',JSON.stringify({browser:browser.version(),results,errors,equivalents},null,2));
  }
  console.log(results.filter(r=>r.overflow||r.violations.length).map(r=>[r.width,r.name,r.overflow,r.violations.map(v=>v.id)]),errors);
+ assert.deepEqual(errors,[]);
+ for(const sample of results){
+   assert.equal(sample.overflow,0,sample.width+' '+sample.name);
+   for(const issue of sample.violations){
+     assert.equal(issue.id,'target-size',sample.name+' '+issue.id);
+     for(const node of issue.nodes){
+       const target=equivalents.find(e=>e.width===sample.width).targets.find(t=>t.id===node.objectId);
+       assert.ok(target?.width>=24&&target?.height>=24&&target.selected==='true',JSON.stringify(node));
+     }
+   }
+ }
+
 }finally{await browser.close();site.close();}

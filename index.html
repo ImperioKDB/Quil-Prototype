@@ -3420,7 +3420,7 @@ dialog p {
 .studio-intake .intake-stepper li { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:500; color:#C4C9D3; border-bottom:2px solid #354052; padding:0 0 14px; }
 .studio-intake .intake-stepper li.current { color:#F1F0EB; border-color:#8BA7FF; font-weight:650; }
 .studio-intake .intake-stepper li.done { border-color:#536DAE; }
-.studio-intake .step-indicator { display:grid; place-items:center; flex:0 0 28px; height:28px; border-radius:50%; background:#202733; color:#DDE5FF; font-size:13px; }
+.studio-intake .step-indicator { display:grid; place-items:center; flex:0 0 28px; width:28px; height:28px; border-radius:50%; background:#202733; color:#DDE5FF; font-size:13px; }
 .studio-intake .step-indicator svg { width:16px;height:16px; }
 .studio-intake .current .step-indicator { background:#C4D2FF;color:#090B0F; }
 .studio-intake .intake-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:clamp(22px,3vw,42px); align-items:start; }
@@ -4151,6 +4151,7 @@ dialog p {
 .toast { pointer-events:none; }
 @media (max-width:700px) {
   body:has(.app-shell) .toast { bottom:calc(72px + env(safe-area-inset-bottom)); }
+  body:has(.creative-workspace) .toast { bottom:calc(52px + env(safe-area-inset-bottom)); }
 }
 .thumbnail-tile { flex:0 0 94px;min-width:0;position:relative;padding:4px;border-radius:6px;background:var(--surface); }
 .thumbnail-tile:has([aria-pressed="true"]) { box-shadow:inset 0 0 0 1px var(--accent); }

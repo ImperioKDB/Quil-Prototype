@@ -3,9 +3,9 @@
   "private": true,
   "scripts": {
     "preview": "node scripts/preview.mjs",
-    "audit": "node tests/audit.mjs",
+    "audit": "node tests/audit.mjs && node tests/input-audit.mjs",
     "perf": "node tests/performance.mjs",
-    "check": "node --check app.js",
+    "check": "node --check app.js && node --check scripts/preview.mjs && node --check tests/audit.mjs && node --check tests/input-audit.mjs && node --check tests/performance.mjs && node --check tests/reliability.test.mjs && node --check tests/browser.mjs && node --check tests/capture.mjs",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
     "baseline": "node tests/capture.mjs"
   },

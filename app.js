@@ -1132,11 +1132,13 @@ function setupCanvasInteractions() {
  canvas.addEventListener("focusout",e=>{if(activeCanvasEdit?.node===e.target)commitCanvasText();});
  canvas.addEventListener("paste",event=>{
   if(activeCanvasEdit?.node!==event.target||!event.clipboardData)return;
-  const selection=window.getSelection();
-  if(!selection.rangeCount)return;
-  const range=selection.getRangeAt(0);
-  if(!event.target.contains(range.commonAncestorContainer))return;
   event.preventDefault();
+  const selection=window.getSelection();
+  let range=selection.rangeCount?selection.getRangeAt(0):null;
+  if(!range||!event.target.contains(range.commonAncestorContainer)){
+    range=document.createRange();
+    range.selectNodeContents(event.target);range.collapse(false);
+  }
   const text=document.createTextNode(event.clipboardData.getData("text/plain").replace(/\s+/g," "));
   range.deleteContents();range.insertNode(text);range.setStartAfter(text);range.collapse(true);
   selection.removeAllRanges();selection.addRange(range);
@@ -4118,6 +4120,10 @@ function render() {
     return;
   }
 
+  const titles={"/sign-in":"Sign in","/sign-up":"Create an account","/verify-email":"Verify email","/projects":"Projects","/new":"New project","/settings":"Settings"};
+  const title=path.startsWith("/p/")?state.projects.find(project=>project.id===path.slice(3))?.name||"Project unavailable":titles[path];
+  document.title=title?title+" · Quil":"Quil — The Design Engineering Studio";
+
   if(path==="/") {
 
     app.innerHTML=landing();
@@ -4924,12 +4930,9 @@ document.addEventListener("keydown",event=>{
     event.preventDefault();toggleCanvasFocus();return;
   }
 
-  if(event.key.toLowerCase()==="v") {
-    editorTool("pointer");
-  }
-
-  if(event.key.toLowerCase()==="h") {
-    editorTool("hand");
+  if(event.target.closest("#editor-canvas")&&!event.ctrlKey&&!event.altKey&&!event.metaKey){
+    if(event.key.toLowerCase()==="v")editorTool("pointer");
+    if(event.key.toLowerCase()==="h")editorTool("hand");
   }
 
 });
