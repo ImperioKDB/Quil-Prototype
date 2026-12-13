@@ -502,7 +502,21 @@ test('A05 page identity, migration, edits, order, history and last-page guard', 
     await page.reload();
     await canvas.waitFor();
     await island(page,'bottom');
-    await page.locator('.page-thumbnail[data-value="'+copy+'"]').click();
+    // Real pointer coordinates on artwork, not a locator's potentially caption-only hit box.
+    const card=page.locator('.thumbnail-tile').filter({has:page.locator('.page-thumbnail[data-value="'+copy+'"]')});
+    await card.scrollIntoViewIfNeeded();
+    const artwork=await card.locator('.thumbnail-art').boundingBox();
+    assert.ok(artwork&&artwork.width>0&&artwork.height>0);
+    const point={x:artwork.x+artwork.width/2,y:artwork.y+artwork.height/2};
+    assert.equal(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('[data-action="page"]')?.dataset.value,point),copy);
+    await page.mouse.click(point.x,point.y);
+    assert.equal(await card.locator('.page-thumbnail').getAttribute('aria-pressed'),'true');
+    assert.equal(await heading.innerText(),'Retained page');
+    const other=page.locator('.page-thumbnail').first();
+    await other.press('Enter');
+    assert.equal(await other.getAttribute('aria-pressed'),'true');
+    await card.locator('.page-thumbnail').press('Space');
+    assert.equal(await card.locator('.page-thumbnail').getAttribute('aria-pressed'),'true');
     await page.keyboard.press('Escape');
     assert.equal(await heading.innerText(),'Retained page');
     assert.equal(await canvas.locator('.frame-name span').first().innerText(),'Interview notes');
