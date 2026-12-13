@@ -4,13 +4,9 @@
     {
       "label": "Quil: local preview",
       "type": "shell",
-      "command": "npx",
+      "command": "node",
       "args": [
-        "--yes",
-        "serve",
-        ".",
-        "-l",
-        "4173"
+        "scripts/preview.mjs"
       ],
       "options": {
         "cwd": "${workspaceFolder}"

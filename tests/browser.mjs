@@ -1,22 +1,5 @@
-import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+export { preview } from '../scripts/preview.mjs';
 import { chromium, firefox, webkit } from 'playwright';
-
-export async function preview() {
-  const html = await readFile(new URL('../index.html', import.meta.url));
-  const server = createServer((req, res) => {
-    if (!['/', '/index.html'].includes(req.url)) {
-      res.writeHead(404).end();
-      return;
-    }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(html);
-  });
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  return {
-    url: 'http://127.0.0.1:' + server.address().port,
-    close: () => server.close()
-  };
-}
 
 export function launch() {
   return ({ chromium, firefox, webkit })[process.env.QUIL_BROWSER || 'chromium'].launch();

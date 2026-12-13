@@ -2,6 +2,10 @@
   "name": "quil-prototype",
   "private": true,
   "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "audit": "node tests/audit.mjs",
+    "perf": "node tests/performance.mjs",
+    "check": "node --check app.js",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
     "baseline": "node tests/capture.mjs"
   },
