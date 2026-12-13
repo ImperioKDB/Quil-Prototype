@@ -4153,11 +4153,19 @@ dialog p {
   body:has(.app-shell) .toast { bottom:calc(72px + env(safe-area-inset-bottom)); }
   body:has(.creative-workspace) .toast { bottom:calc(52px + env(safe-area-inset-bottom)); }
 }
-.thumbnail-tile { flex:0 0 94px;min-width:0;position:relative;padding:4px;border-radius:6px;background:var(--surface); }
-.thumbnail-tile:has([aria-pressed="true"]) { box-shadow:inset 0 0 0 1px var(--accent); }
-.thumbnail-tile .page-thumbnail { width:100%;border:0;min-height:24px; }
-.thumbnail-tile .page-thumbnail::before { content:"";position:absolute;inset:0;border-radius:6px; }
+/* The real button covers the artwork and caption, not just the caption's box. */
+.thumbnail-tile { flex:0 0 94px;min-width:0;position:relative;padding:4px 4px 30px;border-radius:6px;background:var(--surface);isolation:isolate;transition:background-color 160ms ease,box-shadow 160ms ease; }
+.thumbnail-tile:hover { background:#202733; }
+.thumbnail-tile:has([aria-pressed="true"]) { background:#202733;box-shadow:inset 0 0 0 1px var(--accent); }
+.creative-workspace .thumbnail-tile .page-thumbnail {
+  position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;
+  width:100%;height:100%;min-height:44px;padding:4px;border:0;border-radius:6px;background:transparent;cursor:pointer;touch-action:manipulation;
+}
+.creative-workspace .thumbnail-tile .page-thumbnail:hover,.creative-workspace .thumbnail-tile .page-thumbnail.selected { background:transparent; }
+.creative-workspace .thumbnail-tile .page-thumbnail::before { content:none; }
+.creative-workspace .thumbnail-tile .page-thumbnail .thumbnail-label { min-height:22px;align-items:center; }
 .thumbnail-tile:focus-within { outline:2px solid var(--accent);outline-offset:-2px; }
+@media(prefers-reduced-motion:reduce){.thumbnail-tile{transition:none;}}
 @media(max-width:650px){.thumbnail-tile{flex-basis:76px;}}
 @media(pointer:coarse){
   .creative-workspace .handle-n,.creative-workspace .handle-nw,.creative-workspace .handle-ne{top:-9px;}
