@@ -101,6 +101,9 @@ test('A01 homepage links, loaded portrait and keyboard entry',t=>journey(t,'/',a
   await page.locator('.editorial-main a').press('Enter');await page.locator('#email').waitFor();
   assert.equal(new URL(page.url()).hash,'#/sign-up');
   await page.goBack();await page.locator('.editorial-title').waitFor();
+  await page.setViewportSize({width:390,height:844});
+  const aside=page.getByRole('heading',{name:/One product/});
+  assert.match(await aside.innerText(),/One product\.\s+One design\s+language\./);
 }));
 
 test('A15 touch and keyboard settings, canvas double tap, additive selection and island recovery',t=>journey(t,'/settings',async page=>{

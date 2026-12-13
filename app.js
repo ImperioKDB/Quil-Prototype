@@ -1387,7 +1387,7 @@ function landing() {
                   <path d="M12 65H28M52 65H68M92 65H108" stroke="#465C99" stroke-width="3" stroke-linecap="round"/>
                 </svg>
               </div>
-              <h2>One product.<br>One design<br>language.</h2>
+              <h2>One product. <br>One design <br>language.</h2>
               <p>Approve a change once. Decide where it applies.</p>
               <button class="editorial-link" data-action="scroll" data-value="workflow">See how it works ${icon("arrow-down")}</button>
             </div>
