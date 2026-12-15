@@ -65,7 +65,7 @@ export function createWaitlist(c,{fetcher=fetch,limit=createLimiter()}={}){
       const token=await verify.json();
       if(!token.success||token.hostname!==c.hostname||token.action!=='quil_waitlist')return response(400,'Security verification failed. Please try again.');
       // Reserve before provider operations to stop concurrent duplicate submissions in this process.
-      if(!limit('email:'+digest(email),1,900000))return success();
+      if(!limit('email:'+digest(email),1,900000))return response(429,'A request was recently received. Check your inbox or try again in 15 minutes.');
       const headers={'api-key':c.apiKey,'Accept':'application/json'};
       const existing=await request('https://api.brevo.com/v3/contacts/'+encodeURIComponent(email),{headers});
       if(existing.ok){
