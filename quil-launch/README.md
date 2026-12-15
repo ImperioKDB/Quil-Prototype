@@ -7,7 +7,7 @@ From EO7dev/Quil root, once the original local marketing assets have been copied
 ```powershell
 npm ci
 npx tsc -p quil-launch/tsconfig.json
-npx vitest run quil-launch/tests/api.test.ts --root quil-launch
+npx vitest run --root quil-launch tests/api.test.ts
 npx vite --config quil-launch/vite.config.ts
 ```
 
