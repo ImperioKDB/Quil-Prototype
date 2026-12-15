@@ -42,7 +42,7 @@ export default function Landing() {
     </header>
   
 
-    <main id="main-content" className="marketing-content">
+    <main id="main-content" className="marketing-content" tabIndex={-1}>
 
       <section className="hero editorial-hero container" id="product">
         <div className="editorial-stage">
@@ -59,7 +59,7 @@ export default function Landing() {
           
           <figure className="editorial-portrait" aria-hidden="true">
             <img src="/assets/images/portrait-768.webp"
-              srcSet="/assets/images/portrait-480.webp 480w, assets/images/portrait-768.webp 768w, assets/images/portrait-1200.webp 1200w"
+              srcSet="/assets/images/portrait-480.webp 480w, /assets/images/portrait-768.webp 768w, /assets/images/portrait-1200.webp 1200w"
               sizes="(max-width: 900px) 85vw, 40vw"
               alt="" width="1200" height="1800" decoding="async" fetchPriority="high" />
           </figure>
