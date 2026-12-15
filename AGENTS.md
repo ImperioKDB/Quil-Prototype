@@ -1,3 +1,9 @@
+# Quil pre-launch branch — scope override
+
+Work only on feat/prelaunch-waitlist. The application branch is an immutable comparison baseline for this phase; preserve the approved landing design. Read prelaunch/README.md, DESIGN_STANDARD.md, PES_CHECKLIST.md and task.md before changes. The public artifact is prelaunch/server.mjs and its allowlisted static files, not the root prototype. No live provider requests, real credentials, production deployment, DNS changes, merge, or email delivery without separate authorization. Use synthetic local tests only. Maintain W01–W06 evidence in task.md; prior prototype acceptance does not certify the waitlist.
+
+The remaining original frontend contract below is historical context for the parent branch and does not authorize app development from this branch.
+
 # Quil — autonomous frontend development contract
 
 ## Start here
