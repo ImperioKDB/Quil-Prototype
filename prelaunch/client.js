@@ -25,8 +25,8 @@
     const button = e.target.closest('button[data-action="scroll"]');
     if (button) document.getElementById(button.dataset.value)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   });
-  if(location.hash === '#privacy') revealPrivacy();
-  window.addEventListener('hashchange', () => { if(location.hash === '#privacy') revealPrivacy(); });
+  const locationNotice = () => { if(location.hash === '#privacy') revealPrivacy(); if(location.hash === '#confirmation') { message('If your email confirmation was accepted, no further action is needed.'); document.querySelector('#waitlist').scrollIntoView({behavior:'instant'}); } };
+  locationNotice(); window.addEventListener('hashchange', locationNotice);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     const observer = new IntersectionObserver(entries => {
       for(const entry of entries) if(entry.isIntersecting){
