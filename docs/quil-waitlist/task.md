@@ -4,7 +4,7 @@
 
 **Deliverable** — One draft PR from `feat/prelaunch-frontend` into `EO7dev/Quil:main` with the isolated landing page, waitlist UI and verification evidence.
 
-**Next action** — Inspect the existing checkout and check for a remote PR. If the React folder is intact, run `npx --no-install tsc -p quil-launch/tsconfig.json` from the target root.
+**Next action** — Remote F2 checks complete; reconcile the original local checkout (branch, HEAD, staged/unstaged/untracked files, origin and assets), then run the dedicated `npx --no-install tsc -p quil-launch/tsconfig.json` from the target root. The current chat runtime cannot access the laptop. Do not reconstruct or publish the branch before reconciling local work.
 
 **Working instructions** — [Open the integration guide](QUIL_WAITLIST_GUIDE.md).
 
@@ -17,7 +17,7 @@ All dates are **proposed planning targets**. No launch date or owner deadline ha
 | ID | Target in WAT | Owner | Status | Completion evidence |
 | --- | --- | --- | --- | --- |
 | F1 | 16 Dec 2026 | Frontend | Verified on GitHub | React source and proposed API contract located at [37c8751](https://github.com/ImperioKDB/Quil-Prototype/commit/37c875113ae0d8c4452274a49af8e046e1d1fc06). |
-| F2 | 17 Dec 2026, 10 am | Frontend | Next | Identify local branch, HEAD, changes, remote branch and any existing PR. Reconcile assets and original work. |
+| F2 | 17 Dec 2026, 10 am | Frontend | Partial — remote verified, local blocked | Identify local branch, HEAD, changes, remote branch and any existing PR. Reconcile assets and original work. |
 | F3 | 17 Dec 2026, noon | Frontend | Partial | Dedicated typecheck exits 0. Record the isolated test and build results for the exact candidate and compare with prior evidence. |
 | F4 | 17 Dec 2026, 4 pm | Frontend | Partial | Record responsive widths, keyboard, reduced motion, assets, form scenarios, accessibility findings and screenshots at 360 and 1280 px. |
 | F5 | 18 Dec 2026, 11 am | Frontend | Pending | Review staged files, licences, secrets, isolated output and target regressions. Record candidate SHA and full checks, including unresolved failures. |
@@ -58,5 +58,12 @@ Keep original evidence when updating a row. Mark a pass only with the command, r
 | --- | --- | --- | --- |
 | 15 Dec 2026 | F3–F4 · local SHA unknown | Six tests passed, Vite built, user confirmed responsive preview. | Frontend to capture typecheck and remaining evidence. |
 | 16 Dec 2026 | F1 · 37c8751 | Verified source, target baseline, asset paths and ignore rule. | Frontend to resume at F2 and preserve all local changes. |
+| 16 Dec 2026, ~21:00 | F2/F5 preliminary · target main `c6414c7`, source `37c8751` | Read both pinned handoff docs and current tracker. GitHub main still at baseline; exact branch search returned no matches, all-state PR query for `EO7dev:feat/prelaunch-frontend` returned `[]`. Target metadata reports push permission, not a successful write. Source tree lists 13 React files and 22 selected assets; 11 binary assets retrieved as base64 with expected byte counts and WebP/WOFF2 signatures. Seven OFL 1.1 licence files read (permission and disclaimer present); Lucide licence blob exactly matches upstream 0.468.0. Pexels source and licence located; avoid implied endorsement and confirm actual local portrait. Current Lucide licence explicitly lists Feather-derived icons and MIT notice; review inclusion of full Feather notice for redistribution. All referenced sprite symbols exist; static source includes noindex, local assets, reduced-motion and focus-visible rules. No runtime or visual qualification claimed. | Local checkout unavailable in chat's Linux runtime; direct read-only `git ls-remote` failed (exit 128: could not resolve host github.com). Preserve unpublished work. Frontend contributor to run original checkout inspection, asset comparison, isolated TypeScript/tests/build and then browser/regression checks. No product branch write or PR attempted. |
+
+### Preliminary source-review follow-ups (not final-candidate defects)
+
+- The pinned API tests mock fetch and cover malformed configuration, missing consent, invalid email, strict acknowledgement, invalid responses and HTTP errors. They do not demonstrate actual timeout, delayed/offline POST, duplicate UI submission or all browser states. Add/run adversarial tests against the reconciled local candidate before claiming W02/W03.
+- Check strict `GET` HTTP 200 semantics (pinned client currently uses `response.ok`) against the proposed contract. Review successful response content handling and timeout behaviour; do not change the proposed endpoints or backend.
+- [Pexels source](https://www.pexels.com/photo/man-in-side-lit-on-the-black-background-9759916/) · [Pexels licence](https://www.pexels.com/license/) · [Lucide 0.468.0 licence](https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE) · [current Lucide licence and Feather MIT notice](https://lucide.dev/license). Source-file audit is not proof of local asset identity, rendered accessibility or release clearance.
 
 For each update append the time, milestone, SHA, command or observation, exact result, evidence link, unresolved issues and next owner. Record any revised deadline here. Exclude subscriber details, credentials and personal machine paths.
